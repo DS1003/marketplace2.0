@@ -37,10 +37,10 @@ export function FeaturedProducts({
     id: p.id,
     name: p.name,
     price: p.price,
-    originalPrice: p.price * 1.2, // mock original price
+    originalPrice: typeof p.price === 'number' ? p.price * 1.2 : null,
     rating: p.avgRating || 0,
     reviews: p.reviewCount || 0,
-    image: p.images?.[0] || "/images/product-1.jpg",
+    image: (Array.isArray(p.images) && p.images[0]) ? p.images[0] : "/images/product-1.jpg",
     seller: p.shop?.name || "Artisan Premium",
     badge: "Tendance",
   }))
@@ -61,6 +61,10 @@ export function FeaturedProducts({
   }, [initialProducts])
 
   const handleAddToCart = (product: any) => {
+    if (!product.price) {
+      toast.info("Ce produit est en cours de tarification pour la collection 2026-2027.")
+      return
+    }
     addItem({
         id: product.id.toString(),
         name: product.name,

@@ -237,10 +237,10 @@ export async function getProductFullDetails(id: string) {
   }
 }
 
-export async function getPublicSellerById(id: string) {
+export async function getPublicSellerById(idOrSlug: string) {
   try {
-    const shop = await prisma.shop.findUnique({
-      where: { id },
+    let shop = await prisma.shop.findUnique({
+      where: { id: idOrSlug },
       include: {
         owner: {
           select: {
@@ -252,10 +252,38 @@ export async function getPublicSellerById(id: string) {
           include: {
             category: true,
             reviews: { select: { rating: true } } as any
-          }
+          },
+          orderBy: { createdAt: "asc" }
         }
       }
     })
+
+    if (!shop) {
+      shop = await prisma.shop.findFirst({
+        where: {
+          OR: [
+            { name: { equals: idOrSlug, mode: "insensitive" } },
+            { name: { equals: idOrSlug.replace(/-/g, " "), mode: "insensitive" } },
+            { name: { equals: idOrSlug.replace(/-/g, ""), mode: "insensitive" } },
+          ]
+        },
+        include: {
+          owner: {
+            select: {
+              name: true,
+              image: true
+            }
+          },
+          products: {
+            include: {
+              category: true,
+              reviews: { select: { rating: true } } as any
+            },
+            orderBy: { createdAt: "asc" }
+          }
+        }
+      })
+    }
     
     if (!shop) return { success: false, error: "Shop not found" }
     

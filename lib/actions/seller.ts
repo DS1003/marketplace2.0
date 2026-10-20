@@ -384,9 +384,18 @@ export async function uploadImage(formData: FormData) {
 
   const result = await cloudinary.uploader.upload(base64String, {
     folder: "moomel_marketplace",
+    transformation: [
+      { quality: "auto", fetch_format: "auto" }
+    ],
   });
 
-  return result.secure_url;
+  // Ensure optimized delivery url with f_auto,q_auto
+  let optimizedUrl = result.secure_url;
+  if (optimizedUrl.includes("/upload/") && !optimizedUrl.includes("/f_auto,q_auto/")) {
+    optimizedUrl = optimizedUrl.replace("/upload/", "/upload/f_auto,q_auto/");
+  }
+
+  return optimizedUrl;
 }
 export async function updateOrderStatus(orderId: string, status: string) {
     const session = await auth()

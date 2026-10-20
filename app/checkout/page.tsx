@@ -134,7 +134,7 @@ function CheckoutPageContent() {
                             <span className="italic text-primary font-medium tracking-normal font-jakarta">Votre Rituel arrive bientôt.</span>
                         </h1>
                         <p className="text-xl text-muted-foreground max-w-2xl mx-auto italic leading-relaxed">
-                            Merci d'avoir choisi Moomel. Votre commande a été enregistrée avec succès. Nos artisans préparent vos produits avec le plus grand soin.
+                            Merci d'avoir choisi Moomel. Votre commande a été enregistrée avec succès. Notre équipe officielle prépare vos soins avec le plus grand soin.
                         </p>
                     </div>
 

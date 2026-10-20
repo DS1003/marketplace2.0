@@ -44,9 +44,15 @@ export async function createOrder(props: z.infer<typeof CreateOrderSchema>) {
       return { success: false, error: `Produit(s) introuvable(s) ou inactif(s): ${missing.join(", ")}` }
     }
 
-    // 3. Verify stock availability
+    // 3. Verify stock availability and confirmed price
     for (const item of items) {
       const dbProduct = dbProducts.find(p => p.id === item.id)!
+      if (dbProduct.price === null || dbProduct.price === undefined || dbProduct.price <= 0) {
+        return {
+          success: false,
+          error: `Le produit "${dbProduct.name}" n'a pas de prix confirmé et ne peut pas être commandé.`
+        }
+      }
       if (dbProduct.stock < item.quantity) {
         return { 
           success: false, 
@@ -58,7 +64,7 @@ export async function createOrder(props: z.infer<typeof CreateOrderSchema>) {
     // 4. Recalculate total server-side from DB prices (never trust client total)
     const subtotal = items.reduce((acc, item) => {
       const dbProduct = dbProducts.find(p => p.id === item.id)!
-      return acc + dbProduct.price * item.quantity
+      return acc + (dbProduct.price || 0) * item.quantity
     }, 0)
     const shipping = 2500 // Fixed shipping fee in FCFA
     const tax = Math.round(subtotal * 0.05)
@@ -83,7 +89,7 @@ export async function createOrder(props: z.infer<typeof CreateOrderSchema>) {
               return {
                 productId: item.id,
                 quantity: item.quantity,
-                price: dbProduct.price, // Use DB price, not client price
+                price: dbProduct.price ?? 0, // Use DB price, not client price
               }
             })
           }
@@ -109,7 +115,7 @@ export async function createOrder(props: z.infer<typeof CreateOrderSchema>) {
       const dbProduct = dbProducts.find(p => p.id === item.id)!
       const current = sellerMap.get(dbProduct.shop.ownerId) || { total: 0, shopName: dbProduct.shop.name }
       sellerMap.set(dbProduct.shop.ownerId, {
-        total: current.total + (dbProduct.price * item.quantity),
+        total: current.total + ((dbProduct.price ?? 0) * item.quantity),
         shopName: current.shopName
       })
     }
@@ -125,6 +131,24 @@ export async function createOrder(props: z.infer<typeof CreateOrderSchema>) {
       })
     }
 
+    // Direct Retailer / Reseller Mode: Always notify Platform Administrators
+    const admins = await prisma.user.findMany({
+      where: { role: { in: ["ADMIN", "SUPER_ADMIN"] } },
+      select: { id: true }
+    })
+    for (const adm of admins) {
+      if (!sellerMap.has(adm.id)) {
+        await (prisma as any).notification.create({
+          data: {
+            userId: adm.id,
+            title: "Nouvelle Commande Revendeur !",
+            message: `Nouvelle commande client #${order.id.slice(-6).toUpperCase()} d'un montant de ${serverTotal} FCFA (${items.length} soin(s)). Prête pour préparation et gestion des transactions.`,
+            type: "SUCCESS"
+          }
+        })
+      }
+    }
+
     // 7. Send rich order confirmation email to customer
     try {
       const user = await prisma.user.findUnique({
@@ -138,7 +162,7 @@ export async function createOrder(props: z.infer<typeof CreateOrderSchema>) {
           return {
             name: dbProduct.name,
             quantity: item.quantity,
-            price: dbProduct.price,
+            price: dbProduct.price ?? 0,
             image: dbProduct.images?.[0] || "",
             shopName: dbProduct.shop?.name || "",
           }

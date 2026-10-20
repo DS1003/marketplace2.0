@@ -5,7 +5,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function formatPrice(price: number | string) {
+export function formatPrice(price?: number | string | null) {
+  if (price === null || price === undefined || isNaN(Number(price))) {
+    return "Prix sur demande"
+  }
   const numericPrice = typeof price === 'string' ? parseFloat(price) : price;
   
   return new Intl.NumberFormat('fr-FR', {

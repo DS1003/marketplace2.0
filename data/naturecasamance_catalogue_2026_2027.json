@@ -1,0 +1,918 @@
+{
+  "brand": {
+    "name": "NatureCasamance",
+    "collection": "2026-2027",
+    "origin": "Casamance, Sénégal",
+    "laboratory": "Laboratoire NatureCasamance, Ziguinchor & Ferme à Bissary",
+    "website": "https://www.naturecasamance.org",
+    "email": "naturecasamance@gmail.com",
+    "whatsapp": "+221 77 386 43 01",
+    "source_pdf": "NC catalogue oct 26_compressed (1).pdf"
+  },
+  "import_notes": [
+    "Les prix, devises, stocks, SKU et images sont volontairement non renseignés.",
+    "Vérifier les notes de source avant import définitif.",
+    "Les offres professionnelles et services sur devis ne sont pas inclus dans les produits achetables."
+  ],
+  "products": [
+    {
+      "sku": null,
+      "name": "Mousse nettoyante aux fleurs d’hibiscus & acide salicylique",
+      "slug": "mousse-nettoyante-hibiscus-acide-salicylique",
+      "brand": "NatureCasamance",
+      "category": "Visage",
+      "subcategory": "Nettoyer",
+      "description": "Mousse nettoyante aux fleurs d’hibiscus et acide salicylique. Sans parfum. Formulée pour peaux sensibles et réactives.",
+      "size_value": 150,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "fleurs d’hibiscus",
+        "acide salicylique"
+      ],
+      "claimed_benefits": [
+        "nettoie en douceur",
+        "peaux sensibles et réactives"
+      ],
+      "scent": "Sans parfum",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 5,
+      "source_notes": "Nom et format relevés dans le catalogue."
+    },
+    {
+      "sku": null,
+      "name": "Masque Exfoliant 3-en-1 visage & corps au baobab & sidr",
+      "slug": "masque-exfoliant-3-en-1-baobab-sidr",
+      "brand": "NatureCasamance",
+      "category": "Visage",
+      "subcategory": "Traiter",
+      "description": "Masque exfoliant 3-en-1 visage et corps au baobab et sidr. Sans parfum. Sachet.",
+      "size_value": 30,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "baobab",
+        "sidr"
+      ],
+      "claimed_benefits": [
+        "exfoliant 3-en-1"
+      ],
+      "scent": "Sans parfum",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 5,
+      "source_notes": "Le catalogue indique un sachet de 30 g."
+    },
+    {
+      "sku": null,
+      "name": "Huile régénératrice au baobab, aloe vera & vitamine E",
+      "slug": "huile-regeneratrice-baobab-aloe-vera-vitamine-e",
+      "brand": "NatureCasamance",
+      "category": "Visage",
+      "subcategory": "Nourrir / Régénérer",
+      "description": "Complexe huileux au baobab, à l’aloe vera et à la vitamine E, parfumé aux fleurs de madd. Le catalogue la décrit comme un complexe huileux visage, peau et cheveux qui hydrate, répare et régénère.",
+      "size_value": 50,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "baobab",
+        "aloe vera",
+        "vitamine E"
+      ],
+      "claimed_benefits": [
+        "hydrate",
+        "répare",
+        "régénère"
+      ],
+      "scent": "Parfumée aux fleurs de madd",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 5,
+      "source_notes": "Le catalogue présente aussi cette référence dans les rituels botaniques (p. 7) et capillaires (p. 10). Dédupliquée pour le catalogue commercial."
+    },
+    {
+      "sku": null,
+      "name": "Crème Nectar — soin visage complet hydratant",
+      "slug": "creme-nectar-soin-visage-hydratant",
+      "brand": "NatureCasamance",
+      "category": "Visage",
+      "subcategory": "Hydrater",
+      "description": "Soin visage complet hydratant, éclat et protection. Aux extraits de miels, niacinamide et acide azélaïque.",
+      "size_value": 100,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "extraits de miels",
+        "niacinamide",
+        "acide azélaïque"
+      ],
+      "claimed_benefits": [
+        "hydratation",
+        "éclat",
+        "protection"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 5,
+      "source_notes": "Nom commercial « Crème nectar » relevé dans le catalogue."
+    },
+    {
+      "sku": null,
+      "name": "Baume léger — Hydratation intense",
+      "slug": "baume-leger-hydratation-intense",
+      "brand": "NatureCasamance",
+      "category": "Corps",
+      "subcategory": "Hydratation intense",
+      "description": "Baume léger au beurre de karité et huile de coton. Parfumé aux fleurs de frangipanier.",
+      "size_value": 175,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "beurre de karité",
+        "huile de coton"
+      ],
+      "claimed_benefits": [
+        "hydratation intense"
+      ],
+      "scent": "Fleurs de frangipanier",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 6,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Baume léger — Éclat",
+      "slug": "baume-leger-eclat",
+      "brand": "NatureCasamance",
+      "category": "Corps",
+      "subcategory": "Éclat",
+      "description": "Baume léger au beurre de karité et huile de graines d’hibiscus. Parfumé à la rose.",
+      "size_value": 175,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "beurre de karité",
+        "huile de graines d’hibiscus"
+      ],
+      "claimed_benefits": [
+        "éclat"
+      ],
+      "scent": "Rose",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 6,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Baume léger — Nourrissant",
+      "slug": "baume-leger-nourrissant",
+      "brand": "NatureCasamance",
+      "category": "Corps",
+      "subcategory": "Nourrissant",
+      "description": "Baume léger au miel de Casamance et à l’huile de touloucouna. Sans parfum.",
+      "size_value": 175,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "miel de Casamance",
+        "huile de touloucouna"
+      ],
+      "claimed_benefits": [
+        "nourrissant"
+      ],
+      "scent": "Sans parfum",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 6,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Baume léger — Apaisant",
+      "slug": "baume-leger-apaisant",
+      "brand": "NatureCasamance",
+      "category": "Corps",
+      "subcategory": "Apaisant",
+      "description": "Baume léger au beurre de mangue et à l’extrait de caïlcédrat. Parfum léger fruité.",
+      "size_value": 175,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "beurre de mangue",
+        "extrait de caïlcédrat"
+      ],
+      "claimed_benefits": [
+        "apaisant"
+      ],
+      "scent": "Léger parfum fruité",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 6,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Élixir Botanique",
+      "slug": "elixir-botanique-touloucouna-sesame-santal",
+      "brand": "NatureCasamance",
+      "category": "Huiles botaniques & bien-être",
+      "subcategory": "Sérum huileux",
+      "description": "Touloucouna, sésame et santal. Sérum huileux corps et cheveux. Protège, nourrit et répare. Utilisable en huile de massage et bain de cheveux. Adapté également au rituel homme.",
+      "size_value": 50,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "touloucouna",
+        "sésame",
+        "santal"
+      ],
+      "claimed_benefits": [
+        "protège",
+        "nourrit",
+        "répare"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 7,
+      "source_notes": "Présenté en p. 7 et en p. 11 (rituel homme)."
+    },
+    {
+      "sku": null,
+      "name": "Huile Baobab & Aloe",
+      "slug": "huile-baobab-aloe",
+      "brand": "NatureCasamance",
+      "category": "Huiles botaniques & bien-être",
+      "subcategory": "Complexe huileux peau & cheveux",
+      "description": "Baobab, aloe vera et vitamine E. Complexe huileux peau et cheveux (version neutre). Hydrate, répare et régénère.",
+      "size_value": 50,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "baobab",
+        "aloe vera",
+        "vitamine E"
+      ],
+      "claimed_benefits": [
+        "hydrate",
+        "répare",
+        "régénère"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 7,
+      "source_notes": "Nom repris tel qu'il apparaît dans le catalogue."
+    },
+    {
+      "sku": null,
+      "name": "Crème mains Touloucouna & Miel de Casamance",
+      "slug": "creme-mains-touloucouna-miel-casamance",
+      "brand": "NatureCasamance",
+      "category": "Huiles botaniques & bien-être",
+      "subcategory": "Soin des mains",
+      "description": "Crème mains au touloucouna et miel de Casamance, parfumée aux fleurs de frangipanier. Protège, hydrate et apaise.",
+      "size_value": 50,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "touloucouna",
+        "miel de Casamance"
+      ],
+      "claimed_benefits": [
+        "protège",
+        "hydrate",
+        "apaise"
+      ],
+      "scent": "Fleurs de frangipanier",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 8,
+      "source_notes": "Catégorie Huiles botaniques & bien-être."
+    },
+    {
+      "sku": null,
+      "name": "Baume à lèvres",
+      "slug": "baume-a-levres-ricin-karite-miels-casamance",
+      "brand": "NatureCasamance",
+      "category": "Huiles botaniques & bien-être",
+      "subcategory": "Soin des lèvres",
+      "description": "Huile de ricin, beurre de karité, miels de Casamance, cire d’abeille et cires végétales. Texture fondante protectrice longue durée. Hydrate, répare et protège.",
+      "size_value": 4,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "huile de ricin",
+        "beurre de karité",
+        "miels de Casamance",
+        "cire d’abeille",
+        "cires végétales"
+      ],
+      "claimed_benefits": [
+        "hydrate",
+        "répare",
+        "protège"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 8,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Lotion anti-moustique",
+      "slug": "lotion-anti-moustique-touloucouna-neem",
+      "brand": "NatureCasamance",
+      "category": "Corps",
+      "subcategory": "Protection",
+      "description": "Lotion aux huiles essentielles, huile de touloucouna et feuilles de neem. Répulsif naturel doux et protecteur.",
+      "size_value": 100,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "huiles essentielles",
+        "huile de touloucouna",
+        "feuilles de neem"
+      ],
+      "claimed_benefits": [
+        "protection répulsive naturelle"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 8,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Savon à l’huile de Touloucouna & Miel",
+      "slug": "savon-touloucouna-miel",
+      "brand": "NatureCasamance",
+      "category": "Savons botaniques",
+      "subcategory": "Savon saponifié à froid",
+      "description": "Hydratant et purifiant. Pour toutes peaux, bébé. Sans parfum. Saponifié à froid.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "huile de touloucouna",
+        "miel"
+      ],
+      "claimed_benefits": [
+        "hydratant",
+        "purifiant"
+      ],
+      "scent": "Sans parfum",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 9,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Savon Gowe Cep Nep nep",
+      "slug": "savon-gowe-cep-nep-nep",
+      "brand": "NatureCasamance",
+      "category": "Savons botaniques",
+      "subcategory": "Savon intime",
+      "description": "Acacia nilotica, vétiver et Cyperus rotondus. Savon intime. Hydratant et apaisant. Sans parfum. Toutes peaux. Saponifié à froid.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "Acacia nilotica",
+        "vétiver",
+        "Cyperus rotondus"
+      ],
+      "claimed_benefits": [
+        "hydratant",
+        "apaisant"
+      ],
+      "scent": "Sans parfum",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 9,
+      "source_notes": "Orthographe des noms botaniques conservée selon le PDF."
+    },
+    {
+      "sku": null,
+      "name": "Savon à l’huile de graines d’hibiscus & fleurs au karité",
+      "slug": "savon-graines-hibiscus-fleurs-karite",
+      "brand": "NatureCasamance",
+      "category": "Savons botaniques",
+      "subcategory": "Savon saponifié à froid",
+      "description": "Hydratant et éclat. Parfumé à la rose. Saponifié à froid.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "huile de graines d’hibiscus",
+        "fleurs au karité"
+      ],
+      "claimed_benefits": [
+        "hydratant",
+        "éclat"
+      ],
+      "scent": "Rose",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 9,
+      "source_notes": "Intitulé retranscrit tel que détecté dans le PDF ; vérifier « fleurs au karité » sur le visuel original."
+    },
+    {
+      "sku": null,
+      "name": "Savon à l’huile de coton aux fleurs de frangipanier",
+      "slug": "savon-huile-coton-frangipanier",
+      "brand": "NatureCasamance",
+      "category": "Savons botaniques",
+      "subcategory": "Savon saponifié à froid",
+      "description": "Nourrissant et réparateur. Parfumé. Pour toutes peaux. Saponifié à froid.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "huile de coton",
+        "fleurs de frangipanier"
+      ],
+      "claimed_benefits": [
+        "nourrissant",
+        "réparateur"
+      ],
+      "scent": "Parfumé",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 9,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Savon au moringa & aloe vera",
+      "slug": "savon-moringa-aloe-vera",
+      "brand": "NatureCasamance",
+      "category": "Savons botaniques",
+      "subcategory": "Savon saponifié à froid",
+      "description": "Exfoliant extra doux, hydratant et réparateur. Sans parfum. Pour toutes peaux. Saponifié à froid.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "moringa",
+        "aloe vera"
+      ],
+      "claimed_benefits": [
+        "exfoliant extra doux",
+        "hydratant",
+        "réparateur"
+      ],
+      "scent": "Sans parfum",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 9,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Savon aux feuilles de neem & karité",
+      "slug": "savon-neem-karite",
+      "brand": "NatureCasamance",
+      "category": "Savons botaniques",
+      "subcategory": "Savon saponifié à froid",
+      "description": "Purifiant extra doux et hydratant. Sans parfum. Pour toutes peaux, bébé. Saponifié à froid.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "feuilles de neem",
+        "karité"
+      ],
+      "claimed_benefits": [
+        "purifiant extra doux",
+        "hydratant"
+      ],
+      "scent": "Sans parfum",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 9,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Savon à l’huile de baobab",
+      "slug": "savon-huile-baobab",
+      "brand": "NatureCasamance",
+      "category": "Savons botaniques",
+      "subcategory": "Savon saponifié à froid",
+      "description": "Hydratant et adoucissant. Pour toutes peaux. Parfumé. Saponifié à froid.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "huile de baobab"
+      ],
+      "claimed_benefits": [
+        "hydratant",
+        "adoucissant"
+      ],
+      "scent": "Parfumé",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 9,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Savon à l’artémisia & citronnelle",
+      "slug": "savon-artemisia-citronnelle",
+      "brand": "NatureCasamance",
+      "category": "Savons botaniques",
+      "subcategory": "Savon saponifié à froid",
+      "description": "Purifiant extra doux et hydratant. Parfumé. Pour peaux grasses et mixtes. Saponifié à froid.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "artémisia",
+        "citronnelle"
+      ],
+      "claimed_benefits": [
+        "purifiant extra doux",
+        "hydratant"
+      ],
+      "scent": "Parfumé",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 9,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Shampoing solide réparateur",
+      "slug": "shampoing-solide-reparateur",
+      "brand": "NatureCasamance",
+      "category": "Cheveux",
+      "subcategory": "Laver / Réparer",
+      "description": "Aux beurres de mangue et de karité. Parfumé aux fleurs de frangipanier. Pour cheveux secs, bouclés et abîmés.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "beurre de mangue",
+        "beurre de karité"
+      ],
+      "claimed_benefits": [
+        "réparateur"
+      ],
+      "scent": "Fleurs de frangipanier",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 10,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Shampoing solide hydratant",
+      "slug": "shampoing-solide-hydratant",
+      "brand": "NatureCasamance",
+      "category": "Cheveux",
+      "subcategory": "Laver / Hydrater",
+      "description": "Aux huiles de sésame et coton, aloe vera. Pour cheveux normaux à secs. Parfumé.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "huile de sésame",
+        "huile de coton",
+        "aloe vera"
+      ],
+      "claimed_benefits": [
+        "hydratant"
+      ],
+      "scent": "Parfumé",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 10,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Shampoing solide régulateur",
+      "slug": "shampoing-solide-regulateur",
+      "brand": "NatureCasamance",
+      "category": "Cheveux",
+      "subcategory": "Laver / Réguler",
+      "description": "Huile de touloucouna et feuilles de sidr et neem. Pour cheveux gras, pellicules et irritations. Parfumé.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "huile de touloucouna",
+        "feuilles de sidr",
+        "feuilles de neem"
+      ],
+      "claimed_benefits": [
+        "régulateur"
+      ],
+      "scent": "Parfumé",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 10,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Après-shampoing réparateur",
+      "slug": "apres-shampoing-reparateur",
+      "brand": "NatureCasamance",
+      "category": "Cheveux",
+      "subcategory": "Conditionner / Réparer",
+      "description": "Beurre de mangue, hibiscus et feuilles de sidr et neem. Pour cheveux frisés, secs ou abîmés.",
+      "size_value": 150,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "beurre de mangue",
+        "hibiscus",
+        "feuilles de sidr",
+        "feuilles de neem"
+      ],
+      "claimed_benefits": [
+        "réparateur"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 10,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Sublim’Boucles",
+      "slug": "sublim-boucles",
+      "brand": "NatureCasamance",
+      "category": "Cheveux",
+      "subcategory": "Définir / Coiffer",
+      "description": "Crème-gel leave-in aux protéines de riz et kératine végétale. Définit, renforce et discipline. Pour cheveux texturés, frisés et bouclés. Parfumé.",
+      "size_value": 175,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "protéines de riz",
+        "kératine végétale"
+      ],
+      "claimed_benefits": [
+        "définit",
+        "renforce",
+        "discipline"
+      ],
+      "scent": "Parfumé",
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 10,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Barre tout en 1 — Homme",
+      "slug": "barre-tout-en-1-homme",
+      "brand": "NatureCasamance",
+      "category": "Homme",
+      "subcategory": "Rasage / Shampoing / Nettoyant",
+      "description": "Huile de ricin et petit cola. Rasage, shampoing et nettoyant. Protège, hydrate et apaise.",
+      "size_value": 100,
+      "size_unit": "g",
+      "ingredients_or_actives": [
+        "huile de ricin",
+        "petit cola"
+      ],
+      "claimed_benefits": [
+        "protège",
+        "hydrate",
+        "apaise"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 11,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Fluide Homme",
+      "slug": "fluide-homme-niacinamide-acide-azelaïque",
+      "brand": "NatureCasamance",
+      "category": "Homme",
+      "subcategory": "Hydrater",
+      "description": "Soin complet hydratant et éclat. Niacinamide et acide azélaïque. Texture légère longue durée, adaptée aux peaux sensibles.",
+      "size_value": 100,
+      "size_unit": "ml",
+      "ingredients_or_actives": [
+        "niacinamide",
+        "acide azélaïque"
+      ],
+      "claimed_benefits": [
+        "hydratation",
+        "éclat"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 11,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Mini baume léger — assortiment de variantes",
+      "slug": "mini-baume-leger-assortiment-variantes",
+      "brand": "NatureCasamance",
+      "category": "Formats miniatures & coffrets",
+      "subcategory": "Mini baume",
+      "description": "Le catalogue mentionne les variantes Hydratation intense, Éclat, Nectar et Apaisant.",
+      "size_value": 50,
+      "size_unit": "ml",
+      "ingredients_or_actives": [],
+      "claimed_benefits": [],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 12,
+      "source_notes": "Le format 50 ml est indiqué pour les mini-baumes ; variantes au choix."
+    },
+    {
+      "sku": null,
+      "name": "Mini sérum botanique — assortiment de variantes",
+      "slug": "mini-serum-botanique-assortiment-variantes",
+      "brand": "NatureCasamance",
+      "category": "Formats miniatures & coffrets",
+      "subcategory": "Mini sérum botanique",
+      "description": "Variantes citées : Huile régénératrice, Huile de Baobab Aloe Vit. E, Élixir Botanique.",
+      "size_value": 20,
+      "size_unit": "ml",
+      "ingredients_or_actives": [],
+      "claimed_benefits": [],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 12,
+      "source_notes": "Variantes présentées comme mini sérums de 20 ml."
+    },
+    {
+      "sku": null,
+      "name": "Mini coffret kraft fantaisie découverte",
+      "slug": "mini-coffret-kraft-fantaisie-decouverte",
+      "brand": "NatureCasamance",
+      "category": "Formats miniatures & coffrets",
+      "subcategory": "Coffret découverte",
+      "description": "Comprend 1 mini baume au choix de 50 ml et 2 mini savons botaniques de 15/20 g.",
+      "size_value": null,
+      "size_unit": null,
+      "ingredients_or_actives": [],
+      "claimed_benefits": [],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 12,
+      "source_notes": "Contenu décrit dans le catalogue ; 1 mini baume 50ml + 2 mini savons 15/20g."
+    },
+    {
+      "sku": null,
+      "name": "Pochon jute",
+      "slug": "pochon-jute",
+      "brand": "NatureCasamance",
+      "category": "Accessoires",
+      "subcategory": "Emballage cadeau",
+      "description": "Pochon en jute naturelle pour composer des cadeaux ou transporter ses rituels. Vendu seul ; possibilité d’inclure les produits au choix.",
+      "size_value": null,
+      "size_unit": null,
+      "ingredients_or_actives": [
+        "jute naturelle"
+      ],
+      "claimed_benefits": [
+        "emballage éco-responsable"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 13,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Trousse Kalabuku",
+      "slug": "trousse-kalabuku",
+      "brand": "NatureCasamance",
+      "category": "Accessoires",
+      "subcategory": "Trousse de toilette",
+      "description": "Trousse de toilette artisanale confectionnée par l’association Kalabuku qui soutient les femmes d’Oussouye (Casamance). Doublée. Tissu varié.",
+      "size_value": null,
+      "size_unit": null,
+      "ingredients_or_actives": [
+        "tissu wax / pagne tissé artisanal"
+      ],
+      "claimed_benefits": [
+        "artisanat solidaire",
+        "soutien aux femmes d’Oussouye"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 13,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Mini trousse pliable imperméable Kalabuku",
+      "slug": "mini-trousse-pliable-impermeable-kalabuku",
+      "brand": "NatureCasamance",
+      "category": "Accessoires",
+      "subcategory": "Trousse de toilette",
+      "description": "Idéale pour transporter l’essentiel : savon solide, brosse à dents et dentifrice. Association de soutien aux femmes d’Oussouye. Doublée imperméable. Tissu varié.",
+      "size_value": null,
+      "size_unit": null,
+      "ingredients_or_actives": [
+        "tissu doublé imperméable"
+      ],
+      "claimed_benefits": [
+        "imperméable",
+        "pratique pour cosmétique solide",
+        "artisanat solidaire"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 13,
+      "source_notes": ""
+    },
+    {
+      "sku": null,
+      "name": "Trio lingettes visage",
+      "slug": "trio-lingettes-visage",
+      "brand": "NatureCasamance",
+      "category": "Accessoires",
+      "subcategory": "Accessoires visage",
+      "description": "Carrés ultra doux en fibre de bambou lavables et réutilisables pour le visage. Doublés. Tissu varié.",
+      "size_value": null,
+      "size_unit": null,
+      "ingredients_or_actives": [
+        "fibre de bambou"
+      ],
+      "claimed_benefits": [
+        "lavables et réutilisables",
+        "ultra doux"
+      ],
+      "scent": null,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "images": [],
+      "source_pdf_page": 13,
+      "source_notes": ""
+    }
+  ]
+}

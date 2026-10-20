@@ -2,12 +2,14 @@
 
 import { useState, useMemo } from "react"
 import NextImage from "next/image"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import {
     Search, Heart, ShoppingBag, Star, MapPin,
     Package, ArrowRight, Globe, Facebook, Instagram, Twitter,
-    CheckCircle2, Truck, ShieldCheck, Leaf, Quote, Award
+    CheckCircle2, Truck, ShieldCheck, Leaf, Quote, Award, Sparkles,
+    Phone, Mail, Building2, GraduationCap
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -125,17 +127,19 @@ const allProducts = [
 export default function SellerShopClient({ initialSeller }: { initialSeller: any }) {
     const router = useRouter()
     
+    const isNatureCasamance = (initialSeller.name || "").toLowerCase().includes("naturecasamance") || (initialSeller.name || "").toLowerCase().includes("casamance")
+
     // Convert real DB data to match the UI shape, maximizing dynamic values
     const seller = {
         id: initialSeller.id,
-        name: initialSeller.owner?.name || "Artisan Inconnu",
+        name: initialSeller.owner?.name || "Laboratoire NatureCasamance",
         brand: initialSeller.name,
-        role: "Artisan Partenaire",
-        location: "Sénégal", 
-        banner: initialSeller.products?.[0]?.images?.[0] || "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1600&auto=format&fit=crop", 
+        role: isNatureCasamance ? "Laboratoire Cosmétique Botanique" : "Artisan Partenaire",
+        location: isNatureCasamance ? "Ziguinchor & Bissary, Casamance (Sénégal)" : "Sénégal", 
+        banner: initialSeller.products?.[0]?.images?.[0] || "https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=1600&auto=format&fit=crop", 
         logo: initialSeller.image || initialSeller.owner?.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(initialSeller.name)}&background=2D241E&color=fff&size=400&bold=true`,
-        bio: initialSeller.description || "Un artisan passionné par les produits naturels et le bien-être de ses clients. Nous croyons au pouvoir des ingrédients simples et de haute qualité.",
-        founderQuote: initialSeller.description ? initialSeller.description.slice(0, 100) + (initialSeller.description.length > 100 ? "..." : "") : "Chaque produit est fabriqué avec amour et respect pour la nature.",
+        bio: initialSeller.description || (isNatureCasamance ? "NatureCasamance formule et fabrique des soins inspirés des ressources botaniques africaines, en associant connaissance des plantes, expertise de formulation cosmétique et transformation locale." : "Un artisan passionné par les produits naturels et le bien-être de ses clients."),
+        founderQuote: isNatureCasamance ? "Des botaniques. Des formules. Un territoire. Une sélection d'ingrédients issus du patrimoine botanique africain, formulés et fabriqués localement en Casamance." : (initialSeller.description ? initialSeller.description.slice(0, 100) + (initialSeller.description.length > 100 ? "..." : "") : "Chaque produit est fabriqué avec amour et respect pour la nature."),
         rating: (() => {
             let totalRating = 0;
             let totalReviews = 0;
@@ -145,23 +149,23 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
                     totalReviews += p.reviews.length;
                 }
             });
-            return totalReviews > 0 ? (totalRating / totalReviews).toFixed(1) : "4.8";
+            return totalReviews > 0 ? (totalRating / totalReviews).toFixed(1) : "4.9";
         })(), 
         reviews: initialSeller.products?.reduce((acc: number, p: any) => acc + (p.reviews?.length || 0), 0) || 0, 
         joined: new Date(initialSeller.createdAt || Date.now()).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }),
         stats: {
-            sales: `${(initialSeller.products?.length || 1) * 15}+`,
-            shipTime: "1-3 jours",
-            identity: "Artisan Vérifié"
+            sales: isNatureCasamance ? "Collection 2026-2027" : `${(initialSeller.products?.length || 1) * 15}+`,
+            shipTime: isNatureCasamance ? "Casamance & Export" : "1-3 jours",
+            identity: isNatureCasamance ? "GIE Familial & Éthique" : "Artisan Vérifié"
         },
         featuredProduct: initialSeller.products?.[0] ? {
             id: initialSeller.products[0].id,
             name: initialSeller.products[0].name,
             description: initialSeller.products[0].description || "Notre produit vedette. Conçu avec soin pour vous offrir le meilleur.",
             price: initialSeller.products[0].price,
-            image: initialSeller.products[0].images?.[0] || "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=800"
+            image: initialSeller.products[0].images?.[0] || ""
         } : {
-            id: "fake", name: "Bientôt disponible", description: "Cet artisan prépare ses meilleurs produits.", price: 0, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=800"
+            id: "fake", name: "Bientôt disponible", description: "Cet artisan prépare ses meilleurs produits.", price: 0, image: ""
         }
     }
 
@@ -185,11 +189,14 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
             id: p.id,
             name: p.name,
             price: p.price,
-            image: p.images?.[0] || "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=600",
+            hasRealImage: Array.isArray(p.images) && p.images.length > 0 && !!p.images[0],
+            image: p.images?.[0] || "",
             category: p.category?.name || "Non classé",
-            rating: p.reviews?.length > 0 ? p.reviews.reduce((acc: number, r: any) => acc + r.rating, 0) / p.reviews.length : 4.8,
+            rating: p.reviews?.length > 0 ? p.reviews.reduce((acc: number, r: any) => acc + r.rating, 0) / p.reviews.length : 4.9,
             reviews: p.reviews?.length || 0,
-            organic: true
+            organic: true,
+            status: p.status,
+            isSuspendedOrUnpriced: !p.price || p.status === "SUSPENDED"
         }))
     }, [initialSeller, activeCategory, searchQuery])
 
@@ -305,12 +312,24 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
             <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                 <div className="bg-[#2D241E] rounded-[3rem] overflow-hidden flex flex-col lg:flex-row items-center">
                     <div className="relative w-full lg:w-1/2 aspect-square lg:aspect-auto h-[300px] lg:h-[400px]">
-                        <NextImage
-                            src={seller.featuredProduct.image}
-                            alt={seller.featuredProduct.name}
-                            fill
-                            className="object-cover"
-                        />
+                        {seller.featuredProduct.image ? (
+                            <NextImage
+                                src={seller.featuredProduct.image}
+                                alt={seller.featuredProduct.name}
+                                fill
+                                className="object-cover"
+                            />
+                        ) : (
+                            <div className="w-full h-full bg-gradient-to-br from-[#2D241E] via-[#382C24] to-[#1F1813] text-white flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(200,160,110,0.15),transparent_70%)]" />
+                                <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-4 shadow-inner">
+                                    <Leaf className="w-8 h-8 text-amber-200" />
+                                </div>
+                                <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-amber-200/80 mb-2">{seller.brand}</span>
+                                <h3 className="text-xl font-light text-stone-100">{seller.featuredProduct.name}</h3>
+                                <Badge variant="outline" className="mt-4 border-white/20 text-stone-300 text-xs">Collection 2026-2027</Badge>
+                            </div>
+                        )}
                         <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
                         <div className="absolute top-6 left-6">
                             <Badge className="bg-primary text-white h-8 px-4 rounded-full border-none shadow-lg">Focus Boutique</Badge>
@@ -384,18 +403,59 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
                                 transition={{ duration: 0.5, delay: index * 0.05 }}
                             >
                                 <Card className="h-full group overflow-hidden border-primary/5 bg-white hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 rounded-3xl flex flex-col">
-                                    <div className="relative aspect-[4/5] overflow-hidden">
+                                    <div className="relative aspect-[4/5] overflow-hidden bg-stone-100">
                                         {product.organic && (
                                             <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 px-3 py-1 bg-white/90 backdrop-blur-md text-[#2D5A27] text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm border border-white/50">
-                                                <Leaf className="w-3.5 h-3.5" /> Bio
+                                                <Leaf className="w-3.5 h-3.5" /> Bio & Botanique
                                             </div>
                                         )}
-                                        <NextImage
-                                            src={product.image}
-                                            alt={product.name}
-                                            fill
-                                            className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                        />
+                                        {product.hasRealImage ? (
+                                            <NextImage
+                                                src={product.image}
+                                                alt={product.name}
+                                                fill
+                                                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                            />
+                                        ) : (
+                                            <div className="w-full h-full bg-gradient-to-b from-[#FAF8F5] via-[#F4EFEA] to-[#EAE2D5] text-[#2D241E] flex flex-col items-center justify-between p-6 text-center relative overflow-hidden group-hover:scale-105 transition-transform duration-700 select-none">
+                                                <div className="absolute inset-3 border border-[#D9CDBA]/70 rounded-2xl pointer-events-none" />
+                                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(212,175,55,0.15),transparent_65%)] pointer-events-none" />
+                                                
+                                                <div className="relative z-10 w-full flex items-center justify-between text-[9px] font-bold text-[#7A6452] uppercase tracking-wider">
+                                                    <span>{product.category?.name || "Botanique"}</span>
+                                                    <span className="text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full">Bio</span>
+                                                </div>
+
+                                                <div className="relative z-10 flex flex-col items-center my-auto py-2">
+                                                    <div className="w-16 h-16 rounded-full bg-white shadow-md border-2 border-[#D4AF37]/50 flex items-center justify-center mb-3 p-2.5 overflow-hidden group-hover:scale-110 transition-transform duration-500">
+                                                        {isNatureCasamance ? (
+                                                            <NextImage
+                                                                src="/images/naturecasamance-logo.png"
+                                                                alt="NatureCasamance"
+                                                                width={44}
+                                                                height={44}
+                                                                className="object-contain"
+                                                            />
+                                                        ) : (
+                                                            <Leaf className="w-8 h-8 text-[#9E653A]" />
+                                                        )}
+                                                    </div>
+                                                    <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-[#5C4533] mb-1 font-serif">
+                                                        {seller.brand}
+                                                    </span>
+                                                    <h4 className="text-xs font-semibold text-[#2D241E] line-clamp-2 px-1 max-w-[200px]">
+                                                        {product.name}
+                                                    </h4>
+                                                </div>
+
+                                                <div className="relative z-10 w-full pt-2 border-t border-[#D9CDBA]/50 flex items-center justify-between text-[9px] text-[#7A6452]">
+                                                    <span className="italic font-light">Collection 2026-2027</span>
+                                                    <span className="font-semibold text-amber-900 bg-amber-500/15 px-2 py-0.5 rounded-full">
+                                                        Casamance
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        )}
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
                                         <button className="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all duration-300">
@@ -403,9 +463,11 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
                                         </button>
 
                                         <div className="absolute inset-x-4 bottom-4 translate-y-[120%] group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                                            <Button className="w-full bg-white text-primary hover:bg-primary hover:text-white rounded-xl h-10 shadow-xl backdrop-blur-md font-semibold">
-                                                <ShoppingBag className="w-4 h-4 mr-2" /> Au panier
-                                            </Button>
+                                            <Link href={`/product/${product.id}`} className="w-full block">
+                                                <Button className="w-full bg-white text-primary hover:bg-primary hover:text-white rounded-xl h-10 shadow-xl backdrop-blur-md font-semibold text-xs">
+                                                    <Sparkles className="w-4 h-4 mr-2" /> Découvrir le rituel
+                                                </Button>
+                                            </Link>
                                         </div>
                                     </div>
 
@@ -416,10 +478,20 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
                                                 <Star className="w-3 h-3 fill-current" /> {product.rating}
                                             </div>
                                         </div>
-                                        <h3 className="text-lg font-bold group-hover:text-primary transition-colors line-clamp-2 leading-tight">{product.name}</h3>
+                                        <Link href={`/product/${product.id}`}>
+                                            <h3 className="text-base font-bold group-hover:text-primary transition-colors line-clamp-2 leading-tight">
+                                                {product.name}
+                                            </h3>
+                                        </Link>
                                         <div className="mt-auto pt-3 flex items-center justify-between">
-                                            <span className="text-lg md:text-xl font-bold text-primary">{formatPrice(product.price)}</span>
-                                            <Badge variant="outline" className="text-[9px] font-bold border-primary/10 px-1.5">{product.reviews} avis</Badge>
+                                            <span className="text-base font-bold text-primary">
+                                                {product.price ? formatPrice(product.price) : "Prix sur demande"}
+                                            </span>
+                                            {product.price ? (
+                                                <Badge variant="outline" className="text-[9px] font-bold border-primary/10 px-1.5">{product.reviews} avis</Badge>
+                                            ) : (
+                                                <Badge variant="outline" className="text-[9px] font-bold bg-amber-50 text-amber-700 border-amber-200 px-2 py-0.5">Collection 2026-2027</Badge>
+                                            )}
                                         </div>
                                     </CardContent>
                                 </Card>
@@ -428,18 +500,108 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
                     </AnimatePresence>
                 </div>
 
-                {/* Empty State */}
-                {filteredProducts.length === 0 && (
-                    <div className="text-center py-32 bg-white rounded-[3rem] border-2 border-dashed border-primary/10">
-                        <div className="w-24 h-24 bg-primary/5 rounded-full flex items-center justify-center mx-auto mb-6">
-                            <Package className="w-12 h-12 text-primary/20" />
+                {/* Section B2B, Hôtellerie & Ateliers (NatureCasamance) */}
+                {isNatureCasamance && (
+                    <section className="mt-24 pt-16 border-t border-[#E9E1D6]">
+                        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                            <Badge variant="outline" className="text-primary border-primary/20 bg-primary/5 font-bold px-3 py-1 rounded-full text-xs">
+                                Offres Professionnelles & Ateliers
+                            </Badge>
+                            <h2 className="text-3xl md:text-4xl font-light tracking-tight text-[#2D241E]">
+                                Services Spécialisés & Prestations sur Devis
+                            </h2>
+                            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                                Au-delà de notre collection de soins individuels, le laboratoire NatureCasamance accompagne les professionnels de l'hôtellerie, les revendeurs et les porteurs de projets cosmétiques.
+                            </p>
                         </div>
-                        <h3 className="text-3xl font-bold">Aucun produit trouvé</h3>
-                        <p className="text-muted-foreground mt-2 max-w-sm mx-auto">Essayez une autre catégorie ou un autre terme de recherche dans la collection de {seller.brand}.</p>
-                        <Button variant="link" onClick={() => { setActiveCategory("Tous"); setSearchQuery("") }} className="mt-4 text-primary font-bold">
-                            Réinitialiser les filtres
-                        </Button>
-                    </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <Card className="rounded-3xl border-[#E9E1D6] bg-white/70 p-6 space-y-4 hover:shadow-xl transition-all">
+                                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+                                    <Building2 className="w-6 h-6" />
+                                </div>
+                                <h3 className="text-lg font-bold text-[#2D241E]">Soin d’Accueil Hôtelier</h3>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                    Shampoing ultra doux à l’hibiscus, gel douche tonique aux feuilles de neem en flacons pompe 250ml ou recharge au litre. Mini-savons et shampoings solides 18/20g (MOQ 50 pièces).
+                                </p>
+                                <span className="inline-block text-[10px] uppercase font-bold text-primary tracking-widest">
+                                    Hôtels & Lodges
+                                </span>
+                            </Card>
+
+                            <Card className="rounded-3xl border-[#E9E1D6] bg-white/70 p-6 space-y-4 hover:shadow-xl transition-all">
+                                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+                                    <Globe className="w-6 h-6" />
+                                </div>
+                                <h3 className="text-lg font-bold text-[#2D241E]">Tarifs Revendeurs & Boutiques</h3>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                    Assortiment Découverte, Assortiment Essentiel et Assortiment Collection avec outils de présentation, suivi commercial et réassort sur mesure.
+                                </p>
+                                <span className="inline-block text-[10px] uppercase font-bold text-primary tracking-widest">
+                                    Distribution B2B
+                                </span>
+                            </Card>
+
+                            <Card className="rounded-3xl border-[#E9E1D6] bg-white/70 p-6 space-y-4 hover:shadow-xl transition-all">
+                                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">
+                                    <Leaf className="w-6 h-6" />
+                                </div>
+                                <h3 className="text-lg font-bold text-[#2D241E]">Formulation & Conseil Pro</h3>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                    Développement de formules sur mesure adaptées à votre cahier des charges, valorisation des botaniques africaines et accompagnement réglementaire.
+                                </p>
+                                <span className="inline-block text-[10px] uppercase font-bold text-primary tracking-widest">
+                                    Marques & Projets
+                                </span>
+                            </Card>
+
+                            <Card className="rounded-3xl border-[#E9E1D6] bg-white/70 p-6 space-y-4 hover:shadow-xl transition-all">
+                                <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center font-bold">
+                                    <GraduationCap className="w-6 h-6" />
+                                </div>
+                                <h3 className="text-lg font-bold text-[#2D241E]">Stages Savonnerie à Froid</h3>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                    Depuis 2015, formation professionnelle en savonnerie à froid, vente et modules de fabrication artisanale dispensés en Casamance.
+                                </p>
+                                <span className="inline-block text-[10px] uppercase font-bold text-primary tracking-widest">
+                                    Formation & Transmission
+                                </span>
+                            </Card>
+                        </div>
+
+                        {/* Contact & Demande de Devis */}
+                        <div className="mt-12 bg-[#2D241E] text-white rounded-[2.5rem] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+                            <div className="space-y-3 max-w-xl text-center md:text-left">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold">
+                                    <Sparkles className="w-3.5 h-3.5" /> Contacts officiels NatureCasamance
+                                </div>
+                                <h3 className="text-2xl md:text-3xl font-light">Une demande sur mesure ou un devis professionnel ?</h3>
+                                <p className="text-sm text-stone-300 leading-relaxed">
+                                    Échangez directement avec le laboratoire pour recevoir le catalogue Hospitality, les tarifs de distribution ou un devis de formulation.
+                                </p>
+                            </div>
+                            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                                <a
+                                    href="https://wa.me/221773864301?text=Bonjour,%20je%20vous%20contacte%20concernant%20NatureCasamance."
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full sm:w-auto"
+                                >
+                                    <Button className="w-full sm:w-auto h-12 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-medium text-xs gap-2 px-6 shadow-lg">
+                                        <Phone className="w-4 h-4" /> WhatsApp (+221 77 386 43 01)
+                                    </Button>
+                                </a>
+                                <a
+                                    href="mailto:naturecasamance@gmail.com?subject=Demande%20d'information%20NatureCasamance"
+                                    className="w-full sm:w-auto"
+                                >
+                                    <Button variant="outline" className="w-full sm:w-auto h-12 rounded-full border-white/30 text-white hover:bg-white/10 font-medium text-xs gap-2 px-6">
+                                        <Mail className="w-4 h-4" /> naturecasamance@gmail.com
+                                    </Button>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
                 )}
             </main>
 

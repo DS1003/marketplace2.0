@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import NextImage from "next/image"
 import Link from "next/link"
-import { ArrowRight, Sparkles, Leaf, Droplets, Wind, Heart } from "lucide-react"
+import { ArrowRight, Sparkles, Leaf, Droplets, Wind, Heart, User, Package, Gift, ShoppingBag } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -13,40 +13,76 @@ import { FadeContent } from "@/components/ui/fade-content"
 
 const mainCategories = [
     {
-        id: "skincare",
-        name: "Soins Visage",
-        description: "Des formules nourrissantes pour un teint éclatant et sain.",
+        id: "visage",
+        name: "Visage",
+        description: "Formules nourrissantes, purifiantes et protectrices pour peaux sensibles et réactives.",
         icon: Sparkles,
         color: "bg-amber-50",
         image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop",
-        subcategories: ["Sérums", "Hydratants", "Nettoyants", "Masques"]
+        subcategories: ["Nettoyer", "Traiter", "Hydrater", "Nourrir / Régénérer"]
     },
     {
-        id: "haircare",
-        name: "Cheveux",
-        description: "Revitalisez vos cheveux grâce à la puissance des plantes africaines.",
-        icon: Wind,
-        color: "bg-emerald-50",
-        image: "https://images.unsplash.com/photo-1527799822340-47baf0d46a46?q=80&w=800&auto=format&fit=crop",
-        subcategories: ["Huiles", "Shampooings", "Après-shampooings", "Cuir Chevelu"]
-    },
-    {
-        id: "bodycare",
-        name: "Corps & Bain",
-        description: "Une pure indulgence pour votre peau, de la tête aux pieds.",
+        id: "corps",
+        name: "Corps",
+        description: "Baumes légers, beurres fondants et protections botaniques pour le corps.",
         icon: Droplets,
         color: "bg-rose-50",
         image: "https://images.unsplash.com/photo-1552046122-03184de85ec0?q=80&w=800&auto=format&fit=crop",
-        subcategories: ["Savons", "Beurres Corporels", "Exfoliants", "Huiles"]
+        subcategories: ["Hydratation intense", "Éclat", "Nourrissant", "Apaisant"]
     },
     {
-        id: "wellness",
-        name: "Huiles Précieuses",
-        description: "Huiles essentielles et accessoires pour un mode de vie conscient.",
+        id: "huiles",
+        name: "Huiles botaniques & bien-être",
+        description: "Élixirs, sérums précieux et complexes huileux multi-usages pour peau et cheveux.",
         icon: Leaf,
         color: "bg-stone-50",
         image: "https://images.unsplash.com/photo-1602928321679-560bb453f190?q=80&w=800&auto=format&fit=crop",
-        subcategories: ["Huiles Essentielles", "Diffuseurs", "Tisanes"]
+        subcategories: ["Sérum huileux", "Bain de cheveux", "Soin des mains", "Soin des lèvres"]
+    },
+    {
+        id: "savons",
+        name: "Savons botaniques",
+        description: "Savons saponifiés à froid surgras, purifiants et doux, formulés aux plantes de terroir.",
+        icon: Droplets,
+        color: "bg-amber-50",
+        image: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=800&auto=format&fit=crop",
+        subcategories: ["Saponification à froid", "Touloucouna & Miel", "Neem & Karité", "Moringa & Aloe"]
+    },
+    {
+        id: "cheveux",
+        name: "Cheveux",
+        description: "Rituels capillaires complets : laver, hydrater, soigner, définir et réparer.",
+        icon: Wind,
+        color: "bg-emerald-50",
+        image: "https://images.unsplash.com/photo-1527799822340-47baf0d46a46?q=80&w=800&auto=format&fit=crop",
+        subcategories: ["Shampoings solides", "Après-shampoing", "Sublim'Boucles", "Bains d'huile"]
+    },
+    {
+        id: "homme",
+        name: "Homme",
+        description: "Rituels essentiels pour peaux masculines, rasage doux, shampoing et soins hydratants.",
+        icon: User,
+        color: "bg-stone-50",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
+        subcategories: ["Barre tout-en-1", "Fluide hydratant", "Sérum barbe & corps"]
+    },
+    {
+        id: "miniatures",
+        name: "Formats miniatures & coffrets",
+        description: "Découvrir, offrir et voyager : formats réduits 20ml / 50ml et coffrets cadeaux naturels.",
+        icon: Gift,
+        color: "bg-amber-50",
+        image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop",
+        subcategories: ["Mini baumes", "Mini sérums", "Coffrets découverte"]
+    },
+    {
+        id: "accessoires",
+        name: "Accessoires",
+        description: "Pochons en jute et trousses artisanales créées avec l'association Kalabuku d'Oussouye.",
+        icon: ShoppingBag,
+        color: "bg-stone-50",
+        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800&auto=format&fit=crop",
+        subcategories: ["Pochons jute", "Trousses Kalabuku", "Lingettes bambou lavables"]
     }
 ]
 

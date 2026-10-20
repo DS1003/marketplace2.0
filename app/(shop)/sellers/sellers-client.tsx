@@ -19,13 +19,13 @@ export default function SellersClient({ initialSellers }: { initialSellers: any[
         brand: s.name,
         role: "Artisan Créateur",
         location: "Sénégal",
-        image: s.owner?.image || s.image || `https://images.unsplash.com/photo-${1500000000000 + index}?auto=format&fit=crop&q=80&w=600`,
-        logo: s.image || `https://images.unsplash.com/photo-${1500000000000 + index}?auto=format&fit=crop&q=80&w=200`,
+        image: s.image || s.owner?.image || `https://images.unsplash.com/photo-${1500000000000 + index}?auto=format&fit=crop&q=80&w=600`,
+        logo: s.image || s.owner?.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name)}&background=2D241E&color=fff&size=200&bold=true`,
         quote: "Dédié à la qualité et à la tradition.",
         story: s.description || "Production authentique issue des communautés locales.",
         productCount: s._count?.products || 0,
         rating: 4.8,
-        previewProducts: s.products?.map((p: any) => p.images[0]).slice(0, 3) || []
+        previewProducts: (s.products?.map((p: any) => p.images?.[0]).filter(Boolean) || []).slice(0, 3)
     }))
 
     const [searchQuery, setSearchQuery] = useState("")

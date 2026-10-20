@@ -186,6 +186,7 @@ export default function ProductClient({
     const [newReviewComment, setNewReviewComment] = useState("")
     const [submittingReview, setSubmittingReview] = useState(false)
     const [togglingWishlist, setTogglingWishlist] = useState(false)
+    const [dossierTab, setDossierTab] = useState<"actifs" | "specs" | "benefices" | "rituel">("actifs")
 
     // Parse structured botanical descriptions
     const parsedData = useMemo(() => {
@@ -686,6 +687,12 @@ export default function ProductClient({
                                     {product.name}
                                 </h1>
 
+                                {parsedData.intro && (
+                                    <p className="text-sm sm:text-base font-serif italic text-[#7A6452] leading-relaxed pt-1">
+                                        &laquo; {parsedData.intro} &raquo;
+                                    </p>
+                                )}
+
                                 {/* Botanical Active Tags */}
                                 {detectedTags.length > 0 && (
                                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -827,189 +834,15 @@ export default function ProductClient({
                                 )}
                             </div>
 
-                            {/* 🌿 1. Editorial Narrative: L'Esprit de la Formulation */}
-                            <div className="relative p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-[#FAF7F2] via-white to-[#F4EEE4] border border-[#E8DFC9] shadow-2xs overflow-hidden">
-                                <div className="absolute top-0 right-0 w-36 h-36 bg-[radial-gradient(circle,rgba(212,175,55,0.12),transparent_70%)] pointer-events-none" />
-                                
-                                <div className="flex items-center justify-between mb-2.5">
-                                    <div className="flex items-center gap-2 text-[#8C6542]">
-                                        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                                        <span className="text-[10px] font-bold uppercase tracking-[0.25em]">
-                                            L&apos;Esprit de la Formulation
-                                        </span>
-                                    </div>
-                                    <span className="text-[9px] font-bold uppercase tracking-wider text-amber-900 bg-amber-500/15 border border-amber-600/20 px-2.5 py-0.5 rounded-full">
-                                        Pureté Botanique
-                                    </span>
-                                </div>
-
-                                <p className="text-sm sm:text-base font-serif italic text-[#2D241E] leading-relaxed">
-                                    &laquo; {parsedData.intro} &raquo;
-                                </p>
-
-                                <div className="mt-3.5 pt-3 border-t border-[#E8DFC9]/60 flex items-center justify-between text-[11px] text-[#7A6452]">
-                                    <span className="font-semibold flex items-center gap-1.5">
-                                        <Leaf className="w-3 h-3 text-emerald-700" />
-                                        {productProfile.isHair 
-                                            ? "Soin Botanique Capillaire d'Exception" 
-                                            : productProfile.isSoap 
-                                            ? "Pain Surgras Saponifié à Froid" 
-                                            : productProfile.isOil 
-                                            ? "Élixir Végétal de Première Pression" 
-                                            : productProfile.isButter
-                                            ? "Baume Pur Fondant & Régénérant"
-                                            : "Formulation Botanique Artisanale"}
-                                    </span>
-                                    <span className="font-medium text-[#8C6542] text-[10px] uppercase tracking-wider">
-                                        {isNatureCasamance ? "Terroir de Casamance" : "Terroir du Sénégal"}
-                                    </span>
-                                </div>
-                            </div>
-
-                            {/* 🌺 2. Actifs Botaniques Stars (Apothecary Botanical Passport Cards) */}
-                            {detectedTags.length > 0 ? (
-                                <div className="space-y-3 pt-1">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-2 text-[#8C6542]">
-                                            <Leaf className="w-3.5 h-3.5 text-emerald-700" />
-                                            <span className="text-[10px] font-bold uppercase tracking-[0.25em]">
-                                                Actifs Botaniques Stars
-                                            </span>
-                                        </div>
-                                        <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
-                                            Cueillette Raisonnée
-                                        </span>
-                                    </div>
-
-                                    <div className="grid grid-cols-1 gap-2.5">
-                                        {detectedTags.map((tag) => {
-                                            const passport = BOTANICAL_PASSPORTS[tag.id]
-                                            return (
-                                                <div 
-                                                    key={tag.id}
-                                                    className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] flex items-start gap-3.5 hover:border-amber-700/40 transition-colors shadow-2xs"
-                                                >
-                                                    <div className="w-11 h-11 rounded-2xl bg-white border border-[#E8DFC9] flex items-center justify-center text-2xl shrink-0 shadow-2xs">
-                                                        {tag.emoji}
-                                                    </div>
-                                                    <div className="space-y-1 flex-1 min-w-0">
-                                                        <div className="flex items-center justify-between gap-2">
-                                                            <h4 className="text-xs font-bold font-serif text-[#2D241E] truncate">
-                                                                {passport?.title || tag.label}
-                                                            </h4>
-                                                            <span className="text-[9px] font-bold uppercase tracking-wider text-amber-900 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-600/20 shrink-0">
-                                                                Actif Majeur
-                                                            </span>
-                                                        </div>
-                                                        <p className="text-[10px] text-[#8C6542] font-semibold italic">
-                                                            {passport?.latin || "Extrait Botanique Pur"} • {passport?.origin || (isNatureCasamance ? "Casamance" : "Sénégal")}
-                                                        </p>
-                                                        <p className="text-xs text-muted-foreground font-light leading-relaxed">
-                                                            {passport?.property || "Riche en nutriments essentiels et principes actifs précieux pour nourrir, sublimer et fortifier naturellement."}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            )
-                                        })}
-                                    </div>
-                                </div>
-                            ) : effectiveActives.length > 0 && (
-                                <div className="space-y-2.5 pt-1">
-                                    <div className="flex items-center gap-2 text-[#8C6542]">
-                                        <Leaf className="w-3.5 h-3.5 text-emerald-700" />
-                                        <span className="text-[10px] font-bold uppercase tracking-[0.25em]">
-                                            Actifs Botaniques Stars
-                                        </span>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        {effectiveActives.map((active, i) => (
-                                            <span 
-                                                key={i}
-                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] text-xs font-medium text-[#2D241E] shadow-2xs"
-                                            >
-                                                <Sparkles className="w-3 h-3 text-amber-600" />
-                                                <span>{active}</span>
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* 📜 3. Fiche Technique Botanique (Unified Apothecary Spec Sheet) */}
-                            {effectiveSpecs.length > 0 && (
-                                <div className="p-5 sm:p-6 bg-white border border-[#E8DFC9] rounded-3xl shadow-xs space-y-4">
-                                    <div className="flex items-center justify-between pb-3 border-b border-[#E8DFC9]/70">
-                                        <div className="flex items-center gap-2 text-[#8C6542]">
-                                            <Award className="w-4 h-4 text-primary" />
-                                            <span className="text-[10px] font-bold uppercase tracking-[0.22em]">
-                                                Fiche Technique Botanique
-                                            </span>
-                                        </div>
-                                        <span className="text-[9px] font-bold uppercase tracking-wider text-stone-600 bg-stone-100 px-2 py-0.5 rounded-full">
-                                            {productProfile.isHair 
-                                                ? "Diagnostic Capillaire" 
-                                                : productProfile.isSoap 
-                                                ? "Diagnostic Savonnerie" 
-                                                : "Diagnostic Soin"}
-                                        </span>
-                                    </div>
-
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 pt-1">
-                                        {effectiveSpecs.map((spec, i) => (
-                                            <div key={i} className="space-y-1 border-b sm:border-b-0 border-[#E8DFC9]/40 pb-2.5 sm:pb-0">
-                                                <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#8C6542]">
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
-                                                    <span>{spec.label}</span>
-                                                </div>
-                                                <p className="text-xs font-medium text-[#2D241E] leading-relaxed">
-                                                    {spec.value}
-                                                </p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* 🌿 4. Bénéfices & Vertus Observées (Refined Cosmetic Efficacy Grid) */}
-                            {effectiveBenefits.length > 0 && (
-                                <div className="space-y-3 pt-1">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-2 text-[#8C6542]">
-                                            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                                            <span className="text-[10px] font-bold uppercase tracking-[0.22em]">
-                                                Bénéfices & Vertus Observées
-                                            </span>
-                                        </div>
-                                        <span className="text-[10px] text-emerald-800 font-semibold uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                                            Efficacité Végétale
-                                        </span>
-                                    </div>
-
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                                        {effectiveBenefits.map((b, i) => (
-                                            <div 
-                                                key={i} 
-                                                className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] hover:border-emerald-600/40 transition-colors"
-                                            >
-                                                <div className="w-5 h-5 rounded-full bg-emerald-600/10 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-600/20 mt-0.5">
-                                                    <Check className="w-3 h-3 stroke-[2.5]" />
-                                                </div>
-                                                <span className="font-medium text-[#2D241E] leading-relaxed">{b}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* 🏛️ 5. Les 4 Engagements de la Maison (Unified Luxury Ribbon) */}
-                            <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF8F5] via-[#F4EFEA] to-[#FAF8F5] border border-[#E8DFC9] grid grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+                            {/* 🏛️ Les 4 Engagements de la Maison (Airy Reassurance Ribbon) */}
+                            <div className="p-4 sm:p-5 rounded-3xl bg-[#FAF8F5] border border-[#E8DFC9] grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
                                 <div className="flex items-center gap-3 sm:pr-3 sm:border-r border-[#E8DFC9]/70">
                                     <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-900 shrink-0">
                                         <Truck className="w-4 h-4" />
                                     </div>
                                     <div className="min-w-0">
                                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] block">Expédition</span>
-                                        <span className="text-[11px] text-muted-foreground truncate block">Sénégal & Monde 2-4j</span>
+                                        <span className="text-[11px] text-muted-foreground truncate block">Dakar 24h & Régions</span>
                                     </div>
                                 </div>
 
@@ -1028,8 +861,8 @@ export default function ProductClient({
                                         <ShieldCheck className="w-4 h-4" />
                                     </div>
                                     <div className="min-w-0">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] block">Origine Vérifiée</span>
-                                        <span className="text-[11px] text-muted-foreground truncate block">Artisans certifiés</span>
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] block">Origine Garantie</span>
+                                        <span className="text-[11px] text-muted-foreground truncate block">100% Authentique</span>
                                     </div>
                                 </div>
 
@@ -1048,43 +881,258 @@ export default function ProductClient({
                                 </div>
                             </div>
 
-                            {/* 📖 6. Luxury Accordion Guide (Context-Tailored Rituals) */}
-                            <div className="pt-2">
-                                <Accordion type="single" collapsible defaultValue="item-1" className="w-full space-y-2">
-                                    <AccordionItem value="item-1" className="border border-[#E8DFC9] rounded-2xl bg-white px-5 shadow-2xs">
-                                        <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.2em] text-[#2D241E] hover:no-underline py-4">
-                                            {productProfile.isHair 
-                                                ? "Rituel d'Application & Gestuelle Capillaire" 
-                                                : productProfile.isSoap 
-                                                ? "Rituel de Toilette & Entretien du Savon" 
-                                                : "Rituel d'Application & Conseils Apothicaires"}
-                                        </AccordionTrigger>
-                                        <AccordionContent className="text-xs text-muted-foreground font-light leading-relaxed pb-4 pt-1">
-                                            {applicationRitual}
-                                        </AccordionContent>
-                                    </AccordionItem>
+                            {/* 🌿 Le Dossier Botanique & Formulation (Airy Interactive Tabs) */}
+                            <div className="space-y-4 pt-4 border-t border-[#E8DFC9]/70">
+                                <div>
+                                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8C6542] block">
+                                        Dossier Apothicaire
+                                    </span>
+                                    <h3 className="text-lg sm:text-xl font-bold font-serif text-[#2D241E]">
+                                        Formulation & Expertise
+                                    </h3>
+                                </div>
 
-                                    <AccordionItem value="item-2" className="border border-[#E8DFC9] rounded-2xl bg-white px-5 shadow-2xs">
-                                        <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.2em] text-[#2D241E] hover:no-underline py-4">
-                                            {isNatureCasamance ? "Traçabilité & Terroir Casamançais" : "Traçabilité & Origine Sénégal"}
-                                        </AccordionTrigger>
-                                        <AccordionContent className="text-xs text-muted-foreground font-light leading-relaxed pb-4 pt-1">
-                                            {isNatureCasamance 
-                                                ? "Formulé dans les laboratoires de Ziguinchor et issu de la ferme botanique de Bissary. Toutes les plantes sont récoltées manuellement dans le respect des cycles saisonniers, sans pesticides ni engrais chimiques."
-                                                : "Soigneusement sélectionné auprès de maîtres artisans et coopératives sénégalaises engagées dans la préservation de la biodiversité locale et la traçabilité intégrale des matières premières."
-                                            }
-                                        </AccordionContent>
-                                    </AccordionItem>
+                                {/* Full-width responsive 4-column tabs bar */}
+                                <div className="w-full grid grid-cols-4 p-1.5 bg-[#FAF8F5] rounded-full border border-[#E8DFC9]">
+                                    <button
+                                        type="button"
+                                        onClick={() => setDossierTab("actifs")}
+                                        className={cn(
+                                            "py-2 px-1 sm:px-2 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 truncate",
+                                            dossierTab === "actifs" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
+                                        )}
+                                    >
+                                        <Leaf className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                                        <span className="truncate">Actifs</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setDossierTab("specs")}
+                                        className={cn(
+                                            "py-2 px-1 sm:px-2 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 truncate",
+                                            dossierTab === "specs" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
+                                        )}
+                                    >
+                                        <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                                        <span className="truncate">Diagnostic</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setDossierTab("benefices")}
+                                        className={cn(
+                                            "py-2 px-1 sm:px-2 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 truncate",
+                                            dossierTab === "benefices" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
+                                        )}
+                                    >
+                                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                        <span className="truncate">Bénéfices</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setDossierTab("rituel")}
+                                        className={cn(
+                                            "py-2 px-1 sm:px-2 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 truncate",
+                                            dossierTab === "rituel" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
+                                        )}
+                                    >
+                                        <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                                        <span className="truncate">Rituel</span>
+                                    </button>
+                                </div>
 
-                                    <AccordionItem value="item-3" className="border border-[#E8DFC9] rounded-2xl bg-white px-5 shadow-2xs">
-                                        <AccordionTrigger className="text-xs font-bold uppercase tracking-[0.2em] text-[#2D241E] hover:no-underline py-4">
-                                            Livraison Express & Modalités de Devis
-                                        </AccordionTrigger>
-                                        <AccordionContent className="text-xs text-muted-foreground font-light leading-relaxed pb-4 pt-1">
-                                            Livraison express disponible à Dakar sous 24h, dans les régions du Sénégal en 48h, et à l&apos;international via DHL Express. Pour les commandes personnalisées, les volumes professionnels ou instituts de beauté, le devis officiel est établi sous quelques heures via WhatsApp (+221 77 386 43 01).
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                </Accordion>
+                                {/* Tab Panels with Framer Motion AnimatePresence */}
+                                <div className="bg-white rounded-3xl border border-[#E8DFC9] p-6 sm:p-8 shadow-xs min-h-[220px]">
+                                    <AnimatePresence mode="wait">
+                                        {dossierTab === "actifs" && (
+                                            <motion.div
+                                                key="actifs"
+                                                initial={{ opacity: 0, y: 6 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: -6 }}
+                                                transition={{ duration: 0.2 }}
+                                                className="space-y-5"
+                                            >
+                                                <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
+                                                    <div className="flex items-center gap-2 text-[#8C6542]">
+                                                        <Leaf className="w-4 h-4 text-emerald-700" />
+                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                            Actifs Majeurs & Cueillette
+                                                        </span>
+                                                    </div>
+                                                    <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">
+                                                        100% Végétal Pur
+                                                    </span>
+                                                </div>
+
+                                                {detectedTags.length > 0 ? (
+                                                    <div className="space-y-4">
+                                                        {detectedTags.map((tag) => {
+                                                            const passport = BOTANICAL_PASSPORTS[tag.id]
+                                                            return (
+                                                                <div 
+                                                                    key={tag.id}
+                                                                    className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] flex flex-col sm:flex-row items-start gap-4 hover:border-amber-700/40 transition-colors"
+                                                                >
+                                                                    <div className="w-14 h-14 rounded-2xl bg-white border border-[#E8DFC9] flex items-center justify-center text-3xl shrink-0 shadow-xs">
+                                                                        {tag.emoji}
+                                                                    </div>
+                                                                    <div className="space-y-1.5 flex-1 min-w-0">
+                                                                        <div className="flex items-center justify-between gap-2">
+                                                                            <h4 className="text-sm font-bold font-serif text-[#2D241E]">
+                                                                                {passport?.title || tag.label}
+                                                                            </h4>
+                                                                            <span className="text-[9px] font-bold uppercase tracking-wider text-amber-900 bg-amber-500/15 px-2.5 py-0.5 rounded-full border border-amber-600/20 shrink-0">
+                                                                                Actif Star
+                                                                            </span>
+                                                                        </div>
+                                                                        <p className="text-xs text-[#8C6542] font-semibold italic">
+                                                                            {passport?.latin || "Extrait Botanique Pur"} • {passport?.origin || (isNatureCasamance ? "Casamance" : "Sénégal")}
+                                                                        </p>
+                                                                        <p className="text-xs text-muted-foreground font-light leading-relaxed">
+                                                                            {passport?.property || "Riche en nutriments essentiels et principes actifs précieux pour nourrir, sublimer et fortifier naturellement."}
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            )
+                                                        })}
+                                                    </div>
+                                                ) : (
+                                                    <div className="flex flex-wrap gap-2.5 pt-2">
+                                                        {effectiveActives.map((active, i) => (
+                                                            <span 
+                                                                key={i}
+                                                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] text-xs font-medium text-[#2D241E]"
+                                                            >
+                                                                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                                                                <span>{active}</span>
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </motion.div>
+                                        )}
+
+                                        {dossierTab === "specs" && (
+                                            <motion.div
+                                                key="specs"
+                                                initial={{ opacity: 0, y: 6 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: -6 }}
+                                                transition={{ duration: 0.2 }}
+                                                className="space-y-6"
+                                            >
+                                                <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
+                                                    <div className="flex items-center gap-2 text-[#8C6542]">
+                                                        <Award className="w-4 h-4 text-primary" />
+                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                            Fiche Technique & Diagnostic
+                                                        </span>
+                                                    </div>
+                                                    <span className="text-[10px] text-stone-600 bg-stone-100 px-2.5 py-0.5 rounded-full font-semibold uppercase">
+                                                        {productProfile.isHair ? "Capillaire" : productProfile.isSoap ? "Savonnerie" : "Cosmétique"}
+                                                    </span>
+                                                </div>
+
+                                                {/* Spacious 2-column layout (no more squished 3-column spreadsheet) */}
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+                                                    {effectiveSpecs.map((spec, i) => (
+                                                        <div key={i} className="space-y-1.5 pb-3 border-b border-[#E8DFC9]/40">
+                                                            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#8C6542]">
+                                                                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
+                                                                <span>{spec.label}</span>
+                                                            </div>
+                                                            <p className="text-xs font-medium text-[#2D241E] leading-relaxed">
+                                                                {spec.value}
+                                                            </p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </motion.div>
+                                        )}
+
+                                        {dossierTab === "benefices" && (
+                                            <motion.div
+                                                key="benefices"
+                                                initial={{ opacity: 0, y: 6 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: -6 }}
+                                                transition={{ duration: 0.2 }}
+                                                className="space-y-5"
+                                            >
+                                                <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
+                                                    <div className="flex items-center gap-2 text-[#8C6542]">
+                                                        <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                            Bénéfices & Vertus Observées
+                                                        </span>
+                                                    </div>
+                                                    <span className="text-[10px] text-emerald-900 bg-emerald-50 border border-emerald-300 px-2.5 py-0.5 rounded-full font-bold">
+                                                        Efficacité Végétale
+                                                    </span>
+                                                </div>
+
+                                                <div className="space-y-3">
+                                                    {effectiveBenefits.map((b, i) => (
+                                                        <div 
+                                                            key={i} 
+                                                            className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] hover:border-emerald-600/40 transition-colors"
+                                                        >
+                                                            <div className="w-6 h-6 rounded-full bg-emerald-600/10 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-600/20 mt-0.5">
+                                                                <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                                                            </div>
+                                                            <span className="font-medium text-xs sm:text-sm text-[#2D241E] leading-relaxed">{b}</span>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </motion.div>
+                                        )}
+
+                                        {dossierTab === "rituel" && (
+                                            <motion.div
+                                                key="rituel"
+                                                initial={{ opacity: 0, y: 6 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: -6 }}
+                                                transition={{ duration: 0.2 }}
+                                                className="space-y-5"
+                                            >
+                                                <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
+                                                    <div className="flex items-center gap-2 text-[#8C6542]">
+                                                        <Sparkles className="w-4 h-4 text-amber-600" />
+                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                            Rituel d&apos;Application & Terroir
+                                                        </span>
+                                                    </div>
+                                                    <span className="text-[10px] text-amber-900 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-full font-bold">
+                                                        Conseils Maison
+                                                    </span>
+                                                </div>
+
+                                                <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2.5">
+                                                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
+                                                        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                                                        Gestuelle d&apos;Application
+                                                    </h4>
+                                                    <p className="text-xs text-muted-foreground font-light leading-relaxed">
+                                                        {applicationRitual}
+                                                    </p>
+                                                </div>
+
+                                                <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
+                                                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
+                                                        <MapPin className="w-3.5 h-3.5 text-primary" />
+                                                        {isNatureCasamance ? "Terroir & Traçabilité Casamance" : "Traçabilité & Origine Sénégal"}
+                                                    </h4>
+                                                    <p className="text-xs text-muted-foreground font-light leading-relaxed">
+                                                        {isNatureCasamance 
+                                                            ? "Formulé dans les ateliers de Ziguinchor et récolté dans la ferme botanique de Bissary. Toutes les plantes sont récoltées manuellement dans le respect des cycles saisonniers, sans pesticides ni engrais chimiques."
+                                                            : "Soigneusement sélectionné auprès de producteurs sénégalais engagés dans la préservation de la biodiversité locale et la traçabilité intégrale des matières premières."}
+                                                    </p>
+                                                </div>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+                                </div>
                             </div>
 
                         </FadeContent>

@@ -96,6 +96,28 @@ export const extractProductTags = (p: any): string[] => {
     return tags
 }
 
+export const parseCleanDescription = (rawDesc: string = "") => {
+    if (!rawDesc) return { intro: "Formulation naturelle artisanale, inspirée du patrimoine végétal africain.", format: "", scent: "" }
+
+    // Strip out [Spécifications], [Actifs botaniques], etc.
+    const firstTagIndex = rawDesc.search(/\[(Spécifications|Actifs|Bienfaits|Provenance|Rituel)/i)
+    const intro = firstTagIndex !== -1 ? rawDesc.substring(0, firstTagIndex).trim() : rawDesc.trim()
+
+    // Extract format if present e.g. Format: 175 ml
+    const formatMatch = rawDesc.match(/Format:\s*([^•\n\r\[]+)/i)
+    const format = formatMatch ? formatMatch[1].trim() : ""
+
+    // Extract scent if present e.g. Senteur: Rose
+    const scentMatch = rawDesc.match(/Senteur:\s*([^•\n\r\[]+)/i)
+    const scent = scentMatch ? scentMatch[1].trim() : ""
+
+    return {
+        intro: intro || rawDesc,
+        format,
+        scent
+    }
+}
+
 export default function MarketplaceClient({
     initialProducts,
     initialSellers,
@@ -110,6 +132,7 @@ export default function MarketplaceClient({
         return initialProducts.map((p: any, i: number) => {
             const cat = normalizeCategory(p.category?.name)
             const tags = extractProductTags(p)
+            const parsed = parseCleanDescription(p.description)
             return {
                 id: p.id,
                 name: p.name,
@@ -118,13 +141,16 @@ export default function MarketplaceClient({
                 reviews: (i * 17) % 90 + 10,
                 seller: p.shop?.name || "Boutique Inconnue",
                 shopId: p.shop?.id || p.shopId || "",
-                location: p.shop?.name === "NatureCasamance" ? "Casamance, Sénégal" : "Sénégal",
+                location: (p.shop?.name || "").includes("NatureCasamance") || (p.shop?.name || "").includes("Casamance") ? "Casamance, Sénégal" : "Sénégal",
                 hasRealImage: Array.isArray(p.images) && p.images.length > 0 && !!p.images[0],
                 image: p.images?.[0] || "",
                 organic: true,
                 category: cat,
                 tags,
-                description: p.description || "Formulation naturelle artisanale, inspirée du patrimoine végétal africain."
+                description: parsed.intro,
+                format: parsed.format,
+                scent: parsed.scent,
+                rawDescription: p.description
             }
         })
     }, [initialProducts])
@@ -1248,13 +1274,29 @@ export default function MarketplaceClient({
                                         <span className="text-xs text-muted-foreground">({selectedProduct.reviews} avis clients)</span>
                                     </div>
 
-                                    <p className="text-sm text-muted-foreground leading-relaxed font-light line-clamp-4 pt-1">
-                                        {selectedProduct.description}
+                                    <p className="text-sm text-muted-foreground leading-relaxed font-light line-clamp-3 pt-1">
+                                        &laquo; {selectedProduct.description} &raquo;
                                     </p>
+
+                                    {/* Format & Scent badges if available */}
+                                    {(selectedProduct.format || selectedProduct.scent) && (
+                                        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                                            {selectedProduct.format && (
+                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF5EE] text-[#5C4533] border border-[#E8DFC9] font-medium text-[11px]">
+                                                    Contenance : {selectedProduct.format}
+                                                </span>
+                                            )}
+                                            {selectedProduct.scent && (
+                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF5EE] text-[#5C4533] border border-[#E8DFC9] font-medium text-[11px]">
+                                                    Senteur : {selectedProduct.scent}
+                                                </span>
+                                            )}
+                                        </div>
+                                    )}
 
                                     {/* Botanical tags in modal */}
                                     {selectedProduct.tags && selectedProduct.tags.length > 0 && (
-                                        <div className="flex flex-wrap gap-1.5 pt-2">
+                                        <div className="flex flex-wrap gap-1.5 pt-1">
                                             {selectedProduct.tags.map((t: string) => (
                                                 <span key={t} className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
                                                     #{t}
@@ -1283,7 +1325,7 @@ export default function MarketplaceClient({
 
                                     <div className="flex flex-col gap-2 pt-1">
                                         {selectedProduct.price ? (
-                                            <Button
+                                             <Button
                                                 onClick={() => {
                                                     handleAddToCart(selectedProduct)
                                                     setSelectedProduct(null)
@@ -1294,7 +1336,7 @@ export default function MarketplaceClient({
                                             </Button>
                                         ) : (
                                             <a
-                                                href={`https://wa.me/221773864301?text=${encodeURIComponent(`Bonjour NatureCasamance, je souhaite obtenir un devis pour : ${selectedProduct.name}`)}`}
+                                                href={`https://wa.me/221773864301?text=${encodeURIComponent(`Bonjour Moomel, je souhaite commander / recevoir un devis officiel pour le soin NatureCasamance : ${selectedProduct.name} (Réf: ${selectedProduct.id})`)}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="w-full"

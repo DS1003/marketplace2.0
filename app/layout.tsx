@@ -14,17 +14,17 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Moomel | Beauté Naturelle du Sénégal',
-  description: 'Découvrez des produits de beauté bio haut de gamme fabriqués au Sénégal. Soins du visage, soins capillaires et cosmétiques naturels d&apos;entrepreneurs locaux.',
+  title: 'Moomel | Cosmétique Botanique & Soins Naturels du Sénégal',
+  description: 'Maison de cosmétique botanique & soins naturels d\'exception formulés au Sénégal. Soins du visage, rituels capillaires, huiles pures et savons saponifiés à froid issus de la flore de Casamance.',
   generator: 'v0.app',
-  keywords: ['beauté', 'bio', 'naturel', 'Sénégal', 'soins', 'cosmétiques', 'beauté africaine'],
+  keywords: ['cosmétique', 'cosmétique naturelle', 'cosmétique botanique', 'soins visage', 'soins cheveux', 'huiles végétales', 'baobab', 'touloucouna', 'Casamance', 'Sénégal', 'beauté bio', 'Moomel'],
   metadataBase: new URL('https://moomel.sn'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Moomel | Beauté Naturelle du Sénégal',
-    description: 'Découvrez des produits de beauté bio haut de gamme fabriqués au Sénégal.',
+    title: 'Moomel | Cosmétique Botanique & Soins Naturels du Sénégal',
+    description: 'Maison de cosmétique botanique & soins naturels d\'exception formulés au Sénégal à partir d\'actifs purs de Casamance.',
     url: 'https://moomel.sn',
     siteName: 'Moomel',
     images: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: '/mise-en-avant.png',
         width: 1080,
         height: 1080,
-        alt: 'Moomel - Beauté Naturelle du Sénégal',
+        alt: 'Moomel - Cosmétique Botanique du Sénégal',
       },
     ],
     locale: 'fr_FR',
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Moomel | Beauté Naturelle du Sénégal',
-    description: 'Produits de beauté bio haut de gamme d&apos;entrepreneurs sénégalais.',
+    title: 'Moomel | Cosmétique Botanique & Soins Naturels du Sénégal',
+    description: 'Soins cosmétiques botaniques d\'exception formulés au Sénégal.',
     images: ['/mise-en-avant.png'],
   },
 }

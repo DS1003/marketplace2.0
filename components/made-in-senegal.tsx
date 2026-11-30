@@ -1,13 +1,11 @@
 "use client"
 
 import NextImage from "next/image"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Quote } from "lucide-react"
+import Link from "next/link"
 import { motion, useScroll, useTransform, useInView } from "framer-motion"
 import { useRef } from "react"
-import { BlurText } from "@/components/ui/blur-text"
-import { FadeContent } from "@/components/ui/fade-content"
-import { Magnet } from "@/components/ui/magnet"
+import { QuoteDown, Sparkles, ArrowRight } from "reicon-react"
+import { Button } from "@/components/ui/button"
 
 export function MadeInSenegal() {
   const ref = useRef<HTMLDivElement>(null)
@@ -18,149 +16,150 @@ export function MadeInSenegal() {
     offset: ["start end", "end start"],
   })
 
-  const imageY = useTransform(scrollYProgress, [0, 1], [60, -60])
-  const cardY = useTransform(scrollYProgress, [0, 1], [100, -50])
+  const imageY = useTransform(scrollYProgress, [0, 1], [40, -40])
+  const cardY = useTransform(scrollYProgress, [0, 1], [60, -30])
 
   return (
-    <section ref={ref} className="py-20 bg-background overflow-hidden relative">
-      {/* Background Element */}
-      <motion.div
-        animate={{
-          scale: [1, 1.1, 1],
-          opacity: [0.1, 0.15, 0.1],
-        }}
-        transition={{ duration: 10, repeat: Infinity }}
-        className="absolute -left-40 top-1/3 h-[400px] w-[400px] rounded-full bg-primary/10 blur-3xl"
-      />
+    <section ref={ref} className="py-20 md:py-32 bg-white dark:bg-[#151210] overflow-hidden relative">
+      {/* Background soft ambient orbs */}
+      <div className="absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-[#8C6542]/5 blur-[120px] pointer-events-none" />
+      <div className="absolute -right-40 bottom-10 h-[500px] w-[500px] rounded-full bg-[#8C6542]/5 blur-[120px] pointer-events-none" />
 
-      <div ref={containerRef} className="container mx-auto px-4 lg:px-8 relative">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Image Side */}
+      <div ref={containerRef} className="container mx-auto px-4 lg:px-8 relative max-w-7xl">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Image & Floating Testimonial Side */}
           <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, x: -40 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -40 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
             <motion.div
               style={{ y: imageY }}
-              className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl"
+              className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl border border-stone-200/50 dark:border-stone-800/50"
             >
               <NextImage
                 src="/images/senegal-story.jpg"
-                alt="Senegalese artisan crafting beauty products"
+                alt="Flore de Casamance et savoir-faire cosmétique"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
-              {/* Overlay gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             </motion.div>
 
+            {/* Floating Quote Card */}
             <motion.div
               style={{ y: cardY }}
-              initial={{ opacity: 0, x: 40, y: 40 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
-              transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute -bottom-10 right-4 left-4 md:left-auto md:-right-8 lg:bottom-12 lg:-right-12 max-w-sm bg-card p-6 md:p-8 rounded-3xl shadow-2xl border border-border/50 backdrop-blur-sm"
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute -bottom-8 right-2 left-2 md:left-auto md:-right-8 lg:bottom-10 lg:-right-10 max-w-sm bg-[#FAF8F5]/95 dark:bg-stone-900/95 backdrop-blur-xl p-6 md:p-7 rounded-3xl shadow-2xl border border-stone-200/70 dark:border-stone-800/70"
             >
-              <Quote className="h-10 w-10 text-primary/30 mb-4" />
-              <p className="text-foreground italic leading-relaxed text-lg">
-                &quot;Chaque produit raconte une histoire de tradition, d&apos;amour et l&apos;héritage riche du Sénégal.&quot;
+              <div className="flex items-center gap-2 mb-3 text-[#8C6542] dark:text-[#D4A574]">
+                <QuoteDown size={28} />
+              </div>
+              <p className="font-serif italic text-stone-900 dark:text-stone-100 leading-relaxed text-base md:text-lg">
+                &ldquo;Chaque formule réunit la puissance brute des arbres de Casamance et l&apos;exigence de la haute cosmétique contemporaine.&rdquo;
               </p>
-              <div className="flex items-center gap-4 mt-6 pt-6 border-t border-border">
-                <motion.div
-                  whileHover={{ scale: 1.1 }}
-                  className="h-12 w-12 rounded-full bg-secondary overflow-hidden ring-2 ring-primary/20"
-                >
+              <div className="flex items-center gap-3.5 mt-5 pt-4 border-t border-stone-200/60 dark:border-stone-800/60">
+                <div className="h-10 w-10 rounded-full bg-[#8C6542]/10 overflow-hidden ring-2 ring-[#8C6542]/20 shrink-0">
                   <NextImage
                     src="/images/founder-1.jpg"
-                    alt="Founder"
-                    width={48}
-                    height={48}
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    alt="Apothicaire Moomel"
+                    width={40}
+                    height={40}
+                    className="object-cover h-full w-full"
                   />
-                </motion.div>
+                </div>
                 <div>
-                  <p className="font-semibold text-foreground">Aminata Diallo</p>
-                  <p className="text-sm text-muted-foreground">Fondatrice, Fatou Natural</p>
+                  <p className="font-medium text-sm text-foreground">Aminata Diallo</p>
+                  <p className="text-[11px] text-muted-foreground font-light">Responsable des Formulations Botaniques</p>
                 </div>
               </div>
             </motion.div>
-
-            {/* Decorative elements */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="absolute -top-8 -left-8 w-24 h-24 bg-primary/10 rounded-full blur-2xl"
-            />
           </motion.div>
 
-          {/* Content Side */}
-          <div className="space-y-8">
-            <FadeContent direction="up" delay={0}>
-              <span className="inline-block text-sm font-medium text-primary tracking-widest uppercase">
-                Notre Histoire
+          {/* Narrative Story Side */}
+          <div className="space-y-7 lg:pl-6">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20 text-[#8C6542] dark:text-[#D4A574]"
+            >
+              <Sparkles size={13} />
+              <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
+                Notre Terroir Botanique
               </span>
-            </FadeContent>
+            </motion.div>
 
-            <BlurText
-              text="Fait avec Amour au Sénégal"
-              className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight"
-              animateBy="words"
-              delay={0.08}
-            />
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-foreground tracking-tight leading-[1.15]"
+            >
+              L&apos;Héritage Botanique <br className="hidden sm:inline" />
+              <span className="font-serif italic font-normal text-[#8C6542] dark:text-[#D4A574]">
+                au Cœur de la Casamance
+              </span>
+            </motion.h2>
 
-            <FadeContent direction="up" delay={0.2}>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Moomel vous connecte directement avec des artisans sénégalais talentueux qui fabriquent des produits 
-                de beauté bio premium en utilisant des techniques ancestrales transmises de génération en génération.
-              </p>
-            </FadeContent>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="text-base md:text-lg text-muted-foreground/90 font-light leading-relaxed"
+            >
+              Moomel puise au cœur des massifs forestiers et savanes préservées de Casamance pour élaborer 
+              des soins cosmétiques nobles, vivants et hautement concentrés en principes actifs purs.
+            </motion.p>
 
-            <FadeContent direction="up" delay={0.3}>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Chaque achat soutient les communautés locales, valorise les femmes entrepreneures et célèbre les 
-                riches traditions de beauté de l&apos;Afrique de l&apos;Ouest.
-              </p>
-            </FadeContent>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="text-base text-muted-foreground/80 font-light leading-relaxed"
+            >
+              Chaque élixir célèbre le patrimoine végétal sénégalais : huiles rares de touloucouna et de baobab 
+              de première pression à froid, beurres purs sauvages et savons artisanaux saponifiés avec patience.
+            </motion.p>
 
-            {/* Stats Row */}
-            <FadeContent direction="up" delay={0.4}>
-              <div className="grid grid-cols-3 gap-8 py-8 border-y border-border">
-                {[
-                  { value: "150+", label: "Artisans Locaux" },
-                  { value: "100%", label: "Ingrédients Naturels" },
-                  { value: "50+", label: "Communautés" },
-                ].map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                  >
-                    <p className="text-3xl md:text-4xl font-bold text-primary">{stat.value}</p>
-                    <p className="text-sm text-muted-foreground mt-2">{stat.label}</p>
-                  </motion.div>
-                ))}
+            {/* Metrics */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="grid grid-cols-3 gap-6 py-6 border-y border-stone-200/70 dark:border-stone-800/70"
+            >
+              <div>
+                <p className="font-serif text-2xl md:text-3xl font-normal text-foreground">100%</p>
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium mt-1">Actifs Botaniques</p>
               </div>
-            </FadeContent>
+              <div>
+                <p className="font-serif text-2xl md:text-3xl font-normal text-foreground">0%</p>
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium mt-1">Parfum Chimique</p>
+              </div>
+              <div>
+                <p className="font-serif text-2xl md:text-3xl font-normal text-foreground">Origine</p>
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium mt-1">Casamance, Sénégal</p>
+              </div>
+            </motion.div>
 
-            {/*
-            <FadeContent direction="up" delay={0.5}>
-              <Magnet padding={50} magnetStrength={2}>
-                <Button
-                  size="lg"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground group rounded-full px-8"
-                >
-                  Rencontrer nos Artisans
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
-                </Button>
-              </Magnet>
-            </FadeContent>
-            */}
+            {/* Link to Philosophy */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+              transition={{ duration: 0.7, delay: 0.5 }}
+            >
+              <Button asChild variant="outline" className="rounded-full px-7 py-5 border-stone-300 dark:border-stone-700 text-sm font-medium hover:border-foreground">
+                <Link href="/about" className="flex items-center gap-2">
+                  <span>Découvrir l&apos;Histoire de la Maison</span>
+                  <ArrowRight size={16} />
+                </Link>
+              </Button>
+            </motion.div>
           </div>
         </div>
       </div>

@@ -21,16 +21,16 @@ export default function PressPage() {
                         </Badge>
                         <h1 className="text-6xl md:text-8xl font-black italic tracking-tighter uppercase leading-none">Moomel dans <br /><span className="text-primary not-italic">les Titres.</span></h1>
                         <p className="text-xl text-[#2D241E]/40 font-bold italic max-w-2xl mx-auto underline decoration-primary/10 underline-offset-8">
-                            Retrouvez les communiqués, les mentions média et les kits de marque du marketplace d&apos;excellence artisanale.
+                            Retrouvez les communiqués, les mentions média et les kits de marque de notre maison de cosmétique botanique.
                         </p>
                     </motion.div>
                 </section>
 
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 mb-40">
                     {[
-                        { outlet: "Vogue Africa", date: "Jan 2026", title: "Moomel : L'alchimie du Karité rencontre le digital.", link: "#" },
-                        { outlet: "Dakar News", date: "Dec 2025", title: "Comment Moomel digitalise les laboratoires du Sénégal.", link: "#" },
-                        { outlet: "Tech Africa", date: "Nov 2025", title: "La marketplace qui valorise le patrimoine sahélien.", link: "#" }
+                        { outlet: "Vogue Africa", date: "Jan 2026", title: "Moomel : L'alchimie du Karité et des trésors botaniques de Casamance.", link: "#" },
+                        { outlet: "Dakar News", date: "Dec 2025", title: "Comment Moomel révèle la haute cosmétique naturelle du Sénégal.", link: "#" },
+                        { outlet: "Tech Africa", date: "Nov 2025", title: "La maison de cosmétique qui sublime le patrimoine sahélien.", link: "#" }
                     ].map((press, idx) => (
                         <div key={idx} className="p-12 rounded-[3.5rem] bg-white border border-stone-100 shadow-sm hover:shadow-2xl transition-all duration-700 space-y-8 flex flex-col justify-between group">
                             <div className="space-y-4">

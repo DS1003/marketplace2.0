@@ -99,10 +99,9 @@ export default function AboutPage() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
                         <div className="space-y-8">
-                            <h2 className="text-4xl font-bold text-[#2D241E] leading-snug lg:max-w-md">Notre Mission est de valoriser les créateurs locaux.</h2>
+                            <h2 className="text-4xl font-bold text-[#2D241E] leading-snug lg:max-w-md font-serif">Notre Mission : Révéler la Beauté Botanique Sénégalaise.</h2>
                             <p className="text-lg text-muted-foreground leading-loose">
-                                Nous sélectionnons les meilleures marques de beauté bio sénégalaises, leur offrant une plateforme qui répond aux standards mondiaux de luxe et de durabilité.
-                                Moomel est une place de marché qui favorise une connexion holistique entre le consommateur conscient et l&apos;artisan.
+                                Moomel est une maison de cosmétique botanique d&apos;exception qui allie la richesse des plantes médicinales de Casamance à des formulations pures, bienfaisantes et respectueuses des écosystèmes.
                             </p>
                             <div className="flex flex-col gap-4">
                                 {[

@@ -341,8 +341,12 @@ export default function SellerDashboardClient({
                     <div className="space-y-3">
                         {recentProducts.map((p: any) => (
                             <motion.div key={p.id} whileHover={{ x: 2 }} className="bg-white p-3 rounded-2xl border border-zinc-100 shadow-sm flex items-center gap-4 group">
-                                <div className="h-10 w-10 rounded-xl overflow-hidden shrink-0 border border-zinc-50 relative bg-slate-50">
-                                    <NextImage src={p.images?.[0] || ""} alt={p.name} fill className="object-cover transition-all group-hover:scale-105" />
+                                <div className="h-10 w-10 rounded-xl overflow-hidden shrink-0 border border-zinc-100 relative bg-slate-50 flex items-center justify-center">
+                                    {p.images && p.images[0] ? (
+                                        <NextImage src={p.images[0]} alt={p.name} fill className="object-cover transition-all group-hover:scale-105" />
+                                    ) : (
+                                        <Box className="w-4 h-4 text-slate-300" />
+                                    )}
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <h4 className="text-[10px] font-black text-slate-800 truncate leading-none uppercase mb-1">{p.name}</h4>

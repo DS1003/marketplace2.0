@@ -347,8 +347,14 @@ function CheckoutPageContent() {
                                 <div className="space-y-6">
                                     {items.map((item) => (
                                         <div key={item.id} className="flex gap-4 group">
-                                            <div className="relative w-16 h-20 rounded-xl overflow-hidden bg-muted flex-shrink-0">
-                                                <NextImage src={item.image || ""} alt={item.name} fill className="object-cover transition-transform group-hover:scale-110 duration-700" />
+                                            <div className="relative w-16 h-20 rounded-xl overflow-hidden bg-muted flex-shrink-0 flex items-center justify-center">
+                                                {item.image ? (
+                                                    <NextImage src={item.image} alt={item.name} fill className="object-cover transition-transform group-hover:scale-110 duration-700" />
+                                                ) : (
+                                                    <div className="w-full h-full bg-stone-100 flex items-center justify-center text-[10px] font-serif italic text-stone-400">
+                                                        Moomel
+                                                    </div>
+                                                )}
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex justify-between items-start">

@@ -334,18 +334,21 @@ export async function deleteProduct(id: string) {
 
 export async function getSellerOrders() {
     const session = await auth()
-    if (!session || ((session.user.role as string) !== "SELLER" && (session.user.role as string) !== "SUPER_ADMIN")) {
+    if (!session || ((session.user.role as string) !== "SELLER" && (session.user.role as string) !== "SUPER_ADMIN" && (session.user.role as string) !== "ADMIN")) {
         throw new Error("Unauthorized")
     }
+
+    const isMainAdmin = (session.user.role as string) === "SUPER_ADMIN" || (session.user.role as string) === "ADMIN"
 
     const shop = await prisma.shop.findUnique({
         where: { ownerId: session.user.id }
     })
 
-    if (!shop) throw new Error("Shop not found")
+    if (!shop && !isMainAdmin) throw new Error("Shop not found")
 
+    // Centralisation : L'admin principal Moomel traite l'intégralité des commandes de la plateforme
     const orders = await prisma.order.findMany({
-        where: {
+        where: (isMainAdmin || !shop) ? {} : {
             items: {
                 some: {
                     product: { shopId: shop.id }
@@ -355,7 +358,7 @@ export async function getSellerOrders() {
         include: {
             user: { select: { name: true, email: true, image: true } },
             items: {
-                where: { product: { shopId: shop.id } },
+                where: (isMainAdmin || !shop) ? undefined : { product: { shopId: shop.id } },
                 include: { product: true }
             }
         },
@@ -399,9 +402,11 @@ export async function uploadImage(formData: FormData) {
 }
 export async function updateOrderStatus(orderId: string, status: string) {
     const session = await auth()
-    if (!session || ((session.user.role as string) !== "SELLER" && (session.user.role as string) !== "SUPER_ADMIN")) {
+    if (!session || ((session.user.role as string) !== "SELLER" && (session.user.role as string) !== "SUPER_ADMIN" && (session.user.role as string) !== "ADMIN")) {
         throw new Error("Unauthorized")
     }
+
+    const isMainAdmin = (session.user.role as string) === "SUPER_ADMIN" || (session.user.role as string) === "ADMIN"
 
     const shop = await prisma.shop.findUnique({
         where: { ownerId: session.user.id }
@@ -414,8 +419,8 @@ export async function updateOrderStatus(orderId: string, status: string) {
 
     if (!order) throw new Error("Order not found")
 
-    const hasSellerProducts = order.items.some(item => item.product.shopId === shop?.id)
-    if (!hasSellerProducts && (session.user.role as string) !== "SUPER_ADMIN") {
+    const hasSellerProducts = shop ? order.items.some(item => item.product.shopId === shop.id) : false
+    if (!hasSellerProducts && !isMainAdmin) {
         throw new Error("Unauthorized")
     }
 
@@ -425,6 +430,7 @@ export async function updateOrderStatus(orderId: string, status: string) {
     })
 
     revalidatePath("/seller/orders")
+    revalidatePath("/admin/orders")
     return { success: true, order: updated }
 }
 export async function getSingleSellerProduct(id: string) {

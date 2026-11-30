@@ -460,7 +460,7 @@ export default function ProductClient({
                     <nav className="flex items-center gap-2 overflow-x-auto whitespace-nowrap hide-scrollbar no-scrollbar">
                         <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
                         <ChevronRight className="w-3.5 h-3.5 text-stone-300 shrink-0" />
-                        <Link href="/marketplace" className="hover:text-primary transition-colors">Le Marché Botanique</Link>
+                        <Link href="/marketplace" className="hover:text-primary transition-colors">La Boutique Botanique</Link>
                         {product.category?.name && (
                             <>
                                 <ChevronRight className="w-3.5 h-3.5 text-stone-300 shrink-0" />
@@ -484,7 +484,7 @@ export default function ProductClient({
                         onClick={() => router.push('/marketplace')}
                         className="h-8 rounded-full text-xs text-muted-foreground hover:text-[#2D241E] hover:bg-stone-100 -mr-2 cursor-pointer gap-1.5"
                     >
-                        <ArrowLeft className="w-3.5 h-3.5" /> Retour au catalogue
+                        <ArrowLeft className="w-3.5 h-3.5" /> Retour à la boutique
                     </Button>
                 </div>
 

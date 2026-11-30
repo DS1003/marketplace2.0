@@ -27,7 +27,7 @@ export default function TermsPage() {
                                 <CheckSquare className="w-5 h-5 text-primary" /> 1. Acceptation du Protocole
                             </h2>
                             <p className="opacity-60 italic">
-                                En accédant à la marketplace Moomel, vous acceptez tacitement les règles régissant notre plateforme d&apos;excellence artisanale. Moomel est un espace de respect et de valorisation de l&apos;humain.
+                                En accédant à la boutique cosmétique Moomel, vous acceptez tacitement les conditions régissant nos rituels de commande et nos garanties de qualité botanique.
                             </p>
                         </section>
 

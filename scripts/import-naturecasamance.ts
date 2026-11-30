@@ -235,18 +235,19 @@ export async function importCatalogue() {
         data: {
           description: richDescription,
           categoryId: categoryId,
-          status: "ACTIVE"
+          status: "ACTIVE",
+          ...(existingProduct.price === null && item.price != null ? { price: item.price } : {})
         }
       })
       updatedCount++
       console.log(`[Product Update] "${item.name}" mis à jour (${existingProduct.id})`)
     } else {
-      // Création du produit avec statut ACTIVE (visible sur la marketplace avec Prix sur demande)
+      // Création du produit avec statut ACTIVE (visible sur la marketplace avec Prix sur demande si null)
       const newProd = await prisma.product.create({
         data: {
           name: item.name,
           description: richDescription,
-          price: null,
+          price: item.price ?? null,
           stock: 0,
           images: [],
           status: "ACTIVE",

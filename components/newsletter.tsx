@@ -5,10 +5,7 @@ import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { BlurText } from "@/components/ui/blur-text"
-import { FadeContent } from "@/components/ui/fade-content"
-import { Magnet } from "@/components/ui/magnet"
-import { Mail, ArrowRight, Check, Sparkles } from "lucide-react"
+import { Envelope, ArrowRight, Check, Sparkles } from "reicon-react"
 
 export function Newsletter() {
   const ref = useRef<HTMLDivElement>(null)
@@ -23,110 +20,107 @@ export function Newsletter() {
       setTimeout(() => {
         setIsSubscribed(false)
         setEmail("")
-      }, 3000)
+      }, 4000)
     }
   }
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-secondary/50 py-16 md:py-24">
-      {/* Background Elements */}
-      <motion.div
-        animate={{
-          y: [0, -20, 0],
-          rotate: [0, 5, 0],
-        }}
-        transition={{
-          duration: 6,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute -right-20 top-10 h-40 w-40 rounded-full bg-primary/10 blur-3xl"
-      />
-      <motion.div
-        animate={{
-          y: [0, 20, 0],
-          rotate: [0, -5, 0],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute -left-20 bottom-10 h-60 w-60 rounded-full bg-accent/20 blur-3xl"
-      />
+    <section ref={ref} className="relative overflow-hidden bg-[#FAF8F5] dark:bg-stone-950 py-20 md:py-32 border-t border-stone-200/60 dark:border-stone-800/60">
+      {/* Background ambient orbs */}
+      <div className="absolute -right-32 top-10 h-64 w-64 rounded-full bg-[#8C6542]/5 blur-3xl pointer-events-none" />
+      <div className="absolute -left-32 bottom-10 h-64 w-64 rounded-full bg-[#8C6542]/5 blur-3xl pointer-events-none" />
 
-      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <FadeContent direction="up" delay={0}>
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0.8, opacity: 0 }}
-            transition={{ duration: 0.5, delay: 0 }}
-            className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10"
-          >
-            <Mail className="h-8 w-8 text-primary" />
-          </motion.div>
-        </FadeContent>
+      <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574]"
+        >
+          <Envelope size={24} />
+        </motion.div>
 
-        <BlurText
-          text="Restez Informés"
-          className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl"
-          animateBy="words"
-          delay={0.08}
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-2 mb-3 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20 text-[#8C6542] dark:text-[#D4A574]"
+        >
+          <Sparkles size={13} />
+          <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
+            Le Cercle Moomel
+          </span>
+        </motion.div>
 
-        <FadeContent direction="up" delay={0.2}>
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground">
-            Recevez un accès exclusif aux nouveaux produits, des offres spéciales et des conseils de beauté du Sénégal directement dans votre boîte mail.
-          </p>
-        </FadeContent>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-foreground tracking-tight mb-4"
+        >
+          Rejoignez le Cercle Botanique
+        </motion.h2>
 
-        <FadeContent direction="up" delay={0.3}>
-          <form onSubmit={handleSubmit} className="mx-auto max-w-md">
-            <div className="relative">
-              <div className="flex gap-3">
-                <div className="relative flex-1">
-                  <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-                  <Input
-                    type="email"
-                    placeholder="Entrez votre e-mail"
-                    aria-label="Adresse e-mail pour la newsletter"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="h-14 rounded-full border-border/50 bg-background pl-12 pr-4 text-base shadow-sm transition-shadow focus:shadow-md"
-                    disabled={isSubscribed}
-                  />
-                </div>
-                <Magnet padding={30} magnetStrength={4}>
-                  <Button
-                    type="submit"
-                    size="lg"
-                    disabled={isSubscribed}
-                    className="h-14 rounded-full px-8 font-semibold"
-                  >
-                    {isSubscribed ? (
-                      <>
-                        <Check className="mr-2 h-5 w-5" />
-                        Abonné
-                      </>
-                    ) : (
-                      <>
-                        S&apos;abonner
-                        <ArrowRight className="ml-2 h-5 w-5" />
-                      </>
-                    )}
-                  </Button>
-                </Magnet>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="mx-auto mb-10 max-w-xl text-sm md:text-base text-muted-foreground font-light leading-relaxed"
+        >
+          Recevez nos carnets d&apos;apothicaire, les lancements en avant-première et des conseils d&apos;experts pour sublimer votre peau naturellement.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="mx-auto max-w-md"
+        >
+          <form onSubmit={handleSubmit} className="relative">
+            <div className="flex flex-col sm:flex-row items-center gap-2.5 p-1.5 rounded-3xl sm:rounded-full bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm focus-within:border-stone-400 dark:focus-within:border-stone-600 transition-colors">
+              <div className="relative flex-1 w-full pl-4 flex items-center gap-3">
+                <Envelope size={18} className="text-muted-foreground shrink-0" />
+                <Input
+                  type="email"
+                  placeholder="Votre adresse email..."
+                  aria-label="Adresse email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="h-11 border-none bg-transparent shadow-none focus-visible:ring-0 text-sm placeholder:text-muted-foreground/60 p-0"
+                  disabled={isSubscribed}
+                />
               </div>
+
+              <Button
+                type="submit"
+                disabled={isSubscribed}
+                className="w-full sm:w-auto h-11 rounded-full px-6 bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-100 font-medium text-xs tracking-wider uppercase transition-all shrink-0"
+              >
+                {isSubscribed ? (
+                  <span className="flex items-center gap-2">
+                    <Check size={16} />
+                    Inscrit
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    S&apos;inscrire
+                    <ArrowRight size={15} />
+                  </span>
+                )}
+              </Button>
             </div>
           </form>
-        </FadeContent>
+        </motion.div>
 
-        <FadeContent direction="up" delay={0.4}>
-          <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Sparkles className="h-4 w-4 text-primary" />
-            <span>Rejoignez plus de 10 000 passionnés de beauté</span>
-          </div>
-        </FadeContent>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.7, delay: 0.4 }}
+          className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground/75"
+        >
+          <span>Sans spam • Désinscription en un clic à tout moment</span>
+        </motion.div>
       </div>
     </section>
   )

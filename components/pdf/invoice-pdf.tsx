@@ -250,7 +250,7 @@ export const InvoicePDF = ({
         {/* Footer */}
         <View style={styles.footer}>
           <Text style={styles.footerText}>Merci de votre confiance. Pour toute question concernant cette facture, veuillez contacter contact@moomel.sn.</Text>
-          <Text style={styles.footerText}>Moomel - La marketplace de l'artisanat africain d'exception.</Text>
+          <Text style={styles.footerText}>Moomel - Maison de cosmétique botanique & soins naturels d'exception.</Text>
         </View>
       </Page>
     </Document>

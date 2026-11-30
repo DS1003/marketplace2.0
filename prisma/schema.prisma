@@ -224,3 +224,16 @@ model Message {
   @@index([read])
 }
 
+model SystemSettings {
+  id                   String    @id @default("default")
+  maintenanceMode      Boolean   @default(false)
+  maintenanceTitle     String?   @default("Atelier en cours de perfectionnement")
+  maintenanceMessage   String?   @default("Nous effectuons des ajustements techniques et préparons les nouveaux rituels botaniques de Casamance. La boutique réouvrira très prochainement.")
+  maintenanceEndTime   DateTime?
+  maintenanceBypassKey String?   @default("moomel-2026-casamance-vip")
+  allowedIps           String[]  @default([])
+  notifyEmails         String[]  @default([])
+  updatedAt            DateTime  @updatedAt
+  updatedBy            String?
+}
+

@@ -2,64 +2,79 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
-import { Leaf, MapPin, Shield, Truck } from "lucide-react"
+import { Leaf, MedalStar, ShieldCheck, TruckFast } from "reicon-react"
 
 const trustItems = [
   {
     icon: Leaf,
-    title: "100% Naturel",
-    description: "Ingrédients bio et purs",
+    tag: "Casamance",
+    title: "100% Botanique & Pur",
+    description: "Ingrédients sauvages sans additifs chimiques",
   },
   {
-    icon: MapPin,
-    title: "Fait au Sénégal",
-    description: "Soutien aux artisans locaux",
+    icon: MedalStar,
+    tag: "Héritage",
+    title: "Savoir-Faire Artisanal",
+    description: "Saponification à froid & huiles de 1ère pression",
   },
   {
-    icon: Shield,
-    title: "Paiements Sécurisés",
-    description: "Transactions protégées",
+    icon: ShieldCheck,
+    tag: "Tolérance",
+    title: "Formules Testées & Sûres",
+    description: "Conçues pour le respect des peaux délicates",
   },
   {
-    icon: Truck,
-    title: "Livraison Rapide",
-    description: "Expédition nationale & inter",
+    icon: TruckFast,
+    tag: "Sérénité",
+    title: "Expédition Soignée",
+    description: "Emballages protecteurs & livraison suivie",
   },
 ]
 
 export function TrustBar() {
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, amount: 0.3 })
+  const isInView = useInView(ref, { once: true, amount: 0.2 })
 
   return (
-    <section ref={ref} className="relative border-y border-border/50 bg-secondary/30">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          {trustItems.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-                ease: [0.25, 0.1, 0.25, 1],
-              }}
-              className="group flex items-center gap-4"
-            >
+    <section 
+      ref={ref} 
+      className="relative border-y border-stone-200/70 dark:border-stone-800/70 bg-[#FAF8F5]/95 dark:bg-stone-950/90 backdrop-blur-md py-6 md:py-8 transition-colors"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {trustItems.map((item, index) => {
+            const Icon = item.icon
+            return (
               <motion.div
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"
+                key={item.title}
+                initial={{ opacity: 0, y: 16 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative flex items-center gap-4 p-2 rounded-2xl transition-all duration-300 hover:bg-white/60 dark:hover:bg-stone-900/40"
               >
-                <item.icon className="h-6 w-6" />
+                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#8C6542]/10 dark:bg-[#8C6542]/20 text-[#8C6542] dark:text-[#D4A574] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#8C6542] group-hover:text-white shadow-sm">
+                  <Icon size={22} className="transition-transform duration-300 group-hover:scale-110" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <span className="text-[10px] uppercase font-semibold tracking-widest text-[#8C6542] dark:text-[#D4A574]/80">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-semibold text-foreground tracking-tight line-clamp-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground/90 font-light line-clamp-1">
+                    {item.description}
+                  </p>
+                </div>
               </motion.div>
-              <div>
-                <h3 className="font-semibold text-foreground">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.description}</p>
-              </div>
-            </motion.div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

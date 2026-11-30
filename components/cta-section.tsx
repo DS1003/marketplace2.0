@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Store, ShoppingBag } from "lucide-react"
+import { ArrowRight, Bag2, Sparkles } from "reicon-react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { useRef } from "react"
@@ -15,128 +15,102 @@ export function CTASection() {
     offset: ["start end", "end start"],
   })
 
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"])
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"])
 
   return (
-    <section ref={ref} className="py-20 relative overflow-hidden">
-      {/* Background with parallax */}
+    <section ref={ref} className="py-24 md:py-32 relative overflow-hidden bg-[#181412] text-white">
+      {/* Background with delicate parallax and deep ambient glow */}
       <motion.div
         style={{ y: backgroundY }}
-        className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-primary/85"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#2E241D] via-[#1A1513] to-[#120F0D] opacity-90"
       />
       
-      {/* Animated decorative elements */}
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.1, 0.2, 0.1],
-        }}
-        transition={{ duration: 8, repeat: Infinity }}
-        className="absolute top-0 left-0 w-[600px] h-[600px] bg-background/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
-      />
-      <motion.div
-        animate={{
-          scale: [1, 1.3, 1],
-          opacity: [0.1, 0.15, 0.1],
-        }}
-        transition={{ duration: 10, repeat: Infinity, delay: 2 }}
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"
-      />
+      {/* Decorative ambient orbs */}
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#8C6542]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#8C6542]/10 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* Grid pattern overlay */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="w-full h-full" style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-                           linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }} />
-      </div>
+      <div ref={containerRef} className="container mx-auto px-4 lg:px-8 relative z-10 max-w-5xl">
+        <div className="text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#FAF8F5] backdrop-blur-md"
+          >
+            <Sparkles size={14} className="text-[#E8DFC9]" />
+            <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
+              L&apos;Excellence Botanique
+            </span>
+          </motion.div>
 
-      <div ref={containerRef} className="container mx-auto px-4 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl mx-auto text-center"
-        >
           <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight tracking-tight text-balance"
+            className="font-serif text-3xl sm:text-4xl md:text-6xl font-light text-white leading-[1.12] tracking-tight max-w-3xl mx-auto"
           >
-            Prêt à Découvrir la Beauté Naturelle ?
+            Prêt à Révéler l&apos;Éclat Originel de Votre Peau ?
           </motion.h2>
+
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-primary-foreground/80 mt-8 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
+            className="text-white/80 mt-6 text-base md:text-lg max-w-xl mx-auto font-light leading-relaxed font-sans"
           >
-            Rejoignez des milliers de clients qui ont adopté les produits de beauté sénégalais authentiques, 
-            ou commencez à vendre vos créations artisanales dès aujourd&apos;hui.
+            Offrez à votre corps la quintessence de la flore de Casamance : des formulations pures, saines et profondément nourrissantes.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mt-12"
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10"
           >
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Button 
-                asChild
-                size="lg" 
-                className="bg-background text-foreground hover:bg-background/90 group rounded-xl px-8 py-7 text-lg shadow-2xl shadow-foreground/10"
-              >
-                <Link href="/marketplace">
-                  <ShoppingBag className="mr-2 h-5 w-5" />
-                  Acheter Maintenant
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
-                </Link>
-              </Button>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Button 
-                asChild
-                size="lg" 
-                variant="outline"
-                className="border-2 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-primary rounded-xl px-8 py-7 text-lg backdrop-blur-sm transition-colors duration-300"
-              >
-                <Link href="/become-seller">
-                  <Store className="mr-2 h-5 w-5" />
-                  Devenir Vendeur
-                </Link>
-              </Button>
-            </motion.div>
+            <Button 
+              asChild
+              size="lg" 
+              className="h-13 md:h-14 w-full sm:w-auto rounded-full bg-white px-8 md:px-10 text-sm md:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5]"
+            >
+              <Link href="/marketplace" className="flex items-center justify-center gap-2">
+                <Bag2 size={18} />
+                <span>Commander nos Soins</span>
+                <ArrowRight size={16} />
+              </Link>
+            </Button>
+
+            <Button 
+              asChild
+              size="lg" 
+              variant="outline"
+              className="h-13 md:h-14 w-full sm:w-auto rounded-full border border-white/30 bg-white/5 text-white px-8 md:px-10 text-sm md:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950"
+            >
+              <Link href="/categories" className="flex items-center justify-center">
+                <span>Explorer les Collections</span>
+              </Link>
+            </Button>
           </motion.div>
 
-          {/* Trust indicators */}
+          {/* Botanical Trust Indicators */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-8 md:gap-12 mt-16 pt-16 border-t border-primary-foreground/20"
+            className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-12 border-t border-white/10"
           >
             {[
-              { value: "10K+", label: "Clients Heureux" },
-              { value: "500+", label: "Produits" },
-              { value: "150+", label: "Vendeurs" },
-              { value: "4.9", label: "Note Moyenne" },
+              { value: "100%", label: "Actifs Botaniques Purs" },
+              { value: "0%", label: "Conservateur Chimique" },
+              { value: "Casamance", label: "Terroir & Origine" },
+              { value: "4.9/5", label: "Satisfaction Clients" },
             ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                className="text-center"
-              >
-                <p className="text-4xl md:text-5xl font-bold text-primary-foreground">{stat.value}</p>
-                <p className="text-sm text-primary-foreground/70 mt-2">{stat.label}</p>
-              </motion.div>
+              <div key={stat.label} className="text-center">
+                <p className="font-serif text-2xl md:text-3xl font-light text-white">{stat.value}</p>
+                <p className="text-[11px] uppercase tracking-wider text-white/60 mt-1 font-medium">{stat.label}</p>
+              </div>
             ))}
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

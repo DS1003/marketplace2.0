@@ -94,6 +94,26 @@ export default function SellerOrdersClient({ initialOrders }: { initialOrders: a
         </div>
       </div>
 
+      {/* 🏛️ Bannière Centralisation Administration Moomel */}
+      <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FAF8F5] to-white border border-[#E8DFC9] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-xl bg-[#8C6542]/10 text-[#8C6542] flex items-center justify-center shrink-0">
+            <TickCircle className="w-4 h-4" />
+          </div>
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+              Traitement Centralisé des Commandes
+            </h4>
+            <p className="text-[11px] text-stone-500 font-light">
+              Toutes les commandes sont désormais directement supervisées et traitées par l&apos;Administration Principale Moomel.
+            </p>
+          </div>
+        </div>
+        <Badge className="bg-[#8C6542]/10 text-[#8C6542] border border-[#8C6542]/20 text-[9px] uppercase tracking-wider font-bold shrink-0 self-start sm:self-center">
+          Supervision Moomel
+        </Badge>
+      </div>
+
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="relative w-full md:w-80">
           <SearchNormal className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />

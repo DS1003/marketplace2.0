@@ -39,7 +39,7 @@ export default function CartPage() {
                     </p>
                     <Link href="/marketplace">
                         <Button size="lg" className="rounded-full px-12 h-14 text-lg bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 transition-all active:scale-95 group">
-                            Parcourir le Marché <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                            Découvrir la Boutique <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                         </Button>
                     </Link>
                 </main>

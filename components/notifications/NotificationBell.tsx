@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Bell, Check, Info, AlertTriangle, X } from "lucide-react"
+import { Bell, Check, X, InfoCircle } from "reicon-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -25,7 +25,6 @@ export function NotificationBell() {
             }
         }
         fetchNotifications()
-        // Simple polling for a live feel in the lab
         const interval = setInterval(fetchNotifications, 30000)
         return () => clearInterval(interval)
     }, [])
@@ -42,12 +41,13 @@ export function NotificationBell() {
             <Button 
                 variant="ghost" 
                 size="icon" 
-                className="relative rounded-full hover:bg-primary/5 transition-colors"
+                aria-label="Notifications"
+                className="relative rounded-full h-10 w-10 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 transition-colors"
                 onClick={() => setIsOpen(!isOpen)}
             >
-                <Bell className="h-5 w-5 text-slate-600" />
+                <Bell size={19} className="text-foreground" />
                 {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 h-4 w-4 bg-primary text-white text-[9px] font-bold rounded-full flex items-center justify-center animate-pulse border-2 border-white">
+                    <span className="absolute -top-1 -right-1 h-4 w-4 bg-[#8C6542] text-white text-[9px] font-bold rounded-full flex items-center justify-center animate-pulse border-2 border-white dark:border-stone-900 shadow-sm">
                         {unreadCount}
                     </span>
                 )}
@@ -61,53 +61,52 @@ export function NotificationBell() {
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                            className="absolute right-0 mt-4 w-80 z-50 origin-top-right"
+                            className="absolute right-0 mt-3 w-80 z-50 origin-top-right"
                         >
-                            <Card className="border-none shadow-2xl bg-white rounded-3xl overflow-hidden ring-1 ring-black/5">
-                                <div className="p-4 border-b border-zinc-50 flex items-center justify-between bg-slate-50/50">
-                                    <h3 className="text-sm font-bold tracking-tight">Ritual Notifications</h3>
-                                    <Badge variant="outline" className="text-[9px] font-bold uppercase tracking-widest bg-white">{unreadCount} New</Badge>
+                            <Card className="border border-stone-200/70 dark:border-stone-800/70 shadow-2xl bg-[#FAF8F5]/95 dark:bg-stone-900/95 backdrop-blur-xl rounded-3xl overflow-hidden">
+                                <div className="p-4 border-b border-stone-200/50 dark:border-stone-800/50 flex items-center justify-between">
+                                    <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">Notifications</h3>
+                                    <Badge variant="outline" className="text-[9px] font-semibold tracking-wider bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700">
+                                        {unreadCount} Récentes
+                                    </Badge>
                                 </div>
 
-                                <div className="max-h-[24rem] overflow-y-auto">
+                                <div className="max-h-[22rem] overflow-y-auto">
                                     {notifications.length > 0 ? (
                                         notifications.map((n) => (
                                             <div 
                                                 key={n.id}
                                                 className={cn(
-                                                    "p-4 border-b border-zinc-50 flex gap-4 transition-colors cursor-pointer hover:bg-slate-50",
-                                                    !n.read && "bg-primary/5"
+                                                    "p-3.5 border-b border-stone-100 dark:border-stone-800/50 flex gap-3 transition-colors cursor-pointer hover:bg-stone-200/30 dark:hover:bg-stone-800/30",
+                                                    !n.read && "bg-[#8C6542]/5"
                                                 )}
                                                 onClick={() => handleRead(n.id)}
                                             >
                                                 <div className={cn(
-                                                    "h-8 w-8 rounded-full flex items-center justify-center shrink-0 shadow-sm",
-                                                    n.type === 'SUCCESS' ? 'bg-emerald-100 text-emerald-600' :
-                                                    n.type === 'ERROR' ? 'bg-rose-100 text-rose-600' :
-                                                    'bg-blue-100 text-blue-600'
+                                                    "h-7 w-7 rounded-full flex items-center justify-center shrink-0 shadow-xs",
+                                                    n.type === 'SUCCESS' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' :
+                                                    n.type === 'ERROR' ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' :
+                                                    'bg-amber-100 text-[#8C6542] dark:bg-amber-950 dark:text-[#D4A574]'
                                                 )}>
-                                                    {n.type === 'SUCCESS' ? <Check className="h-4 w-4" /> : 
-                                                     n.type === 'ERROR' ? <X className="h-4 w-4" /> : 
-                                                     <Info className="h-4 w-4" />}
+                                                    {n.type === 'SUCCESS' ? <Check size={14} /> : 
+                                                     n.type === 'ERROR' ? <X size={14} /> : 
+                                                     <InfoCircle size={14} />}
                                                 </div>
-                                                <div className="space-y-1">
-                                                    <p className="text-xs font-bold text-slate-800 leading-none">{n.title}</p>
-                                                    <p className="text-[11px] text-slate-500 leading-relaxed line-clamp-2 italic">{n.message}</p>
-                                                    <p className="text-[9px] text-slate-300 font-medium uppercase tracking-[0.05em]">{new Date(n.createdAt).toLocaleDateString()}</p>
+                                                <div className="space-y-0.5 min-w-0 flex-1">
+                                                    <p className="text-xs font-semibold text-foreground line-clamp-1">{n.title}</p>
+                                                    <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">{n.message}</p>
+                                                    <p className="text-[9px] text-muted-foreground/60 font-mono">{new Date(n.createdAt).toLocaleDateString()}</p>
                                                 </div>
                                             </div>
                                         ))
                                     ) : (
-                                        <div className="py-12 flex flex-col items-center justify-center text-center px-4 space-y-3">
-                                            <div className="h-12 w-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
-                                                <Bell className="h-6 w-6" />
+                                        <div className="py-10 flex flex-col items-center justify-center text-center px-4 space-y-2">
+                                            <div className="h-10 w-10 bg-stone-200/50 dark:bg-stone-800/50 rounded-full flex items-center justify-center text-muted-foreground">
+                                                <Bell size={18} />
                                             </div>
-                                            <p className="text-xs font-semibold text-slate-400 italic">Silence... No platform rituals manifest yet.</p>
+                                            <p className="text-xs text-muted-foreground font-light">Aucune nouvelle notification pour le moment.</p>
                                         </div>
                                     )}
-                                </div>
-                                <div className="p-3 bg-slate-50/50 border-t border-zinc-100 text-center">
-                                    <button className="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline transition-all">Clear Registry</button>
                                 </div>
                             </Card>
                         </motion.div>

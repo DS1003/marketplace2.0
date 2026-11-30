@@ -1,36 +1,37 @@
 "use client"
 
-import { Leaf, Heart, Shield, Truck } from "lucide-react"
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
-import { BlurText } from "@/components/ui/blur-text"
-import { FadeContent } from "@/components/ui/fade-content"
-import { SpotlightCard } from "@/components/ui/spotlight-card"
+import { Leaf, Heart, ShieldCheck, TruckFast, Sparkles } from "reicon-react"
 
 const features = [
   {
     icon: Leaf,
-    title: "100% Naturel",
+    tag: "Pureté Végétale",
+    title: "100% Botanique & Sauvage",
     description:
-      "Tous nos produits sont fabriqués avec des ingrédients purs et biologiques sourcés directement dans la nature.",
+      "Plantes et graines récoltées à la main en Casamance dans le respect de la biodiversité locale, sans conservateur chimique.",
   },
   {
     icon: Heart,
-    title: "Soutien Local",
+    tag: "Haute Pression",
+    title: "Savoir-Faire d'Apothicaire",
     description:
-      "Chaque achat soutient directement les artisans sénégalais et les communautés locales.",
+      "Savons surgras saponifiés à froid et huiles végétales pures préservant l'intégrité de tous les principes actifs vivants.",
   },
   {
-    icon: Shield,
-    title: "Qualité Garantie",
+    icon: ShieldCheck,
+    tag: "Dermo-Tolérance",
+    title: "Haute Tolérance Cutanée",
     description:
-      "Un contrôle qualité rigoureux garantit que vous ne recevez que les meilleurs produits.",
+      "Des formules délicates pensées pour apaiser, nourrir et restaurer le microbiote des peaux les plus sensibles ou réactives.",
   },
   {
-    icon: Truck,
-    title: "Livraison Rapide",
+    icon: TruckFast,
+    tag: "Engagement Vert",
+    title: "Expédition Éco-Soignée",
     description:
-      "Une expédition fiable avec un emballage soigné pour préserver la qualité des produits.",
+      "Flacons en verre ambré protecteur, emballages recyclables et logistique soignée jusqu'à votre porte.",
   },
 ]
 
@@ -39,87 +40,86 @@ export function WhyChooseUs() {
   const isInView = useInView(ref, { once: true, amount: 0.2 })
 
   return (
-    <section ref={ref} className="py-16 md:py-24 bg-secondary/30 overflow-hidden relative">
-      {/* Background Element */}
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.1, 0.2, 0.1],
-        }}
-        transition={{ duration: 10, repeat: Infinity }}
-        className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-accent/10 blur-3xl"
-      />
+    <section ref={ref} className="py-20 md:py-32 bg-[#FAF8F5]/60 dark:bg-stone-950/40 overflow-hidden relative border-t border-stone-200/60 dark:border-stone-800/60">
+      {/* Background soft ambient orbs */}
+      <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-[#8C6542]/5 blur-[120px] pointer-events-none" />
       
-      <div className="container mx-auto px-4 lg:px-8 relative">
+      <div className="container mx-auto px-4 lg:px-8 relative max-w-7xl">
         {/* Section Header */}
-        <div className="text-center mb-20">
-          <FadeContent direction="up" delay={0}>
-            <span className="inline-block text-sm font-medium text-primary tracking-widest uppercase mb-4">
-              Pourquoi Moomel
+        <div className="text-center mb-16 md:mb-24 max-w-2xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 mb-3 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20 text-[#8C6542] dark:text-[#D4A574]"
+          >
+            <Sparkles size={13} />
+            <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em]">
+              La Charte Botanique Moomel
             </span>
-          </FadeContent>
+          </motion.div>
           
-          <BlurText
-            text="Pourquoi Nous Choisir"
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-balance"
-            animateBy="words"
-            delay={0.08}
-          />
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-foreground tracking-tight leading-tight"
+          >
+            Pourquoi Choisir Nos Soins
+          </motion.h2>
           
-          <FadeContent direction="up" delay={0.2}>
-            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto text-lg">
-              Nous nous engageons à vous apporter le meilleur de la beauté sénégalaise.
-            </p>
-          </FadeContent>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="text-muted-foreground mt-4 text-sm md:text-base font-light max-w-lg mx-auto"
+          >
+            L&apos;engagement d&apos;une cosmétique vivante, saine et d&apos;une infinie délicatesse pour votre peau.
+          </motion.p>
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.15,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <SpotlightCard
-                className="h-full rounded-3xl"
-                spotlightColor="rgba(212, 165, 116, 0.15)"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {features.map((feature, index) => {
+            const Icon = feature.icon
+            return (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group flex flex-col justify-between p-8 rounded-3xl bg-white dark:bg-stone-900/60 border border-stone-200/70 dark:border-stone-800/70 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400/50 hover:-translate-y-1.5"
               >
-                <motion.div
-                  whileHover={{ y: -8 }}
-                  transition={{ duration: 0.3 }}
-                  className="group relative bg-card p-8 rounded-3xl border border-border hover:border-primary/50 transition-all duration-500 hover:shadow-2xl overflow-hidden h-full"
-                >
-                  {/* Animated background gradient */}
-                  <motion.div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  
-                  {/* Icon Container */}
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ duration: 0.3 }}
-                    className="relative h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-500"
-                  >
-                    <feature.icon className="h-8 w-8 text-primary" />
-                  </motion.div>
+                <div>
+                  {/* Icon */}
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#8C6542]/10 text-[#8C6542] dark:bg-[#8C6542]/20 dark:text-[#D4A574] mb-6 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#8C6542] group-hover:text-white shadow-sm">
+                    <Icon size={24} />
+                  </div>
 
-                  <h3 className="relative text-xl font-semibold text-foreground mb-3">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8C6542] dark:text-[#D4A574] block mb-2">
+                    {feature.tag}
+                  </span>
+
+                  <h3 className="font-serif text-xl font-normal text-foreground mb-3 tracking-tight">
                     {feature.title}
                   </h3>
-                  <p className="relative text-muted-foreground leading-relaxed">
+
+                  <p className="text-sm text-muted-foreground/90 font-light leading-relaxed">
                     {feature.description}
                   </p>
+                </div>
 
-                  {/* Decorative corner element */}
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-[5rem] rounded-tr-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </motion.div>
-              </SpotlightCard>
-            </motion.div>
-          ))}
+                <div className="mt-8 pt-4 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs text-muted-foreground/60 group-hover:text-[#8C6542] transition-colors">
+                  <span className="font-mono text-[11px]">0{index + 1}</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-stone-300 dark:bg-stone-700 group-hover:bg-[#8C6542] transition-colors" />
+                </div>
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>

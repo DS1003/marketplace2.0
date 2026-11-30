@@ -51,7 +51,7 @@ export default function MissionPage() {
                             Valoriser l&apos;<span className="text-[#7B5B3F]">Humain.</span>
                         </h1>
                         <p className="text-xl text-[#2D241E]/50 max-w-2xl mx-auto leading-relaxed italic">
-                            Moomel n&apos;est pas seulement une marketplace. C&apos;est un pont entre le savoir-faire ancestral du Sénégal et une conscience globale de la beauté.
+                            Moomel est un pont entre le savoir-faire botanique ancestral du Sénégal et une conscience contemporaine de la haute cosmétique naturelle.
                         </p>
                     </motion.div>
 

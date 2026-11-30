@@ -371,12 +371,12 @@ function AccountPageContent() {
                       <div className="space-y-2 max-w-sm mx-auto">
                         <h3 className="text-xl font-bold text-[#2D241E]">Aucune commande pour le moment</h3>
                         <p className="text-xs text-muted-foreground italic leading-relaxed">
-                          Vous n'avez pas encore passé de commande. Explorez notre catalogue pour découvrir nos rituels faits main.
+                          Vous n'avez pas encore passé de commande. Explorez notre boutique pour découvrir nos rituels botaniques.
                         </p>
                       </div>
                       <Link href="/marketplace">
                         <Button className="rounded-full bg-[#2D241E] text-white hover:bg-black px-8 h-12 font-bold uppercase tracking-widest text-xs">
-                          Découvrir le Marché <ArrowRight className="w-4 h-4 ml-2" />
+                          Découvrir la Boutique <ArrowRight className="w-4 h-4 ml-2" />
                         </Button>
                       </Link>
                     </div>
@@ -469,12 +469,12 @@ function AccountPageContent() {
                       <div className="space-y-2 max-w-sm mx-auto">
                         <h3 className="text-xl font-bold text-[#2D241E]">Aucun favori enregistré</h3>
                         <p className="text-xs text-muted-foreground italic leading-relaxed">
-                          Cliquez sur le cœur d'un produit dans le marché pour l'ajouter à vos coup de cœur.
+                          Cliquez sur le cœur d'un produit dans la boutique pour l'ajouter à vos coups de cœur.
                         </p>
                       </div>
                       <Link href="/marketplace">
                         <Button className="rounded-full bg-[#2D241E] text-white hover:bg-black px-8 h-12 font-bold uppercase tracking-widest text-xs">
-                          Explorer le Marché
+                          Explorer la Boutique
                         </Button>
                       </Link>
                     </div>

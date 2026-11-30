@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { Search, ShoppingBag, Menu, User } from "lucide-react"
+import { Search, Bag2, Menu, User } from "reicon-react"
 import {
   CommandDialog,
   CommandEmpty,
@@ -39,32 +39,44 @@ export function SearchCommand({ isOpen, setIsOpen }: SearchCommandProps) {
 
   return (
     <CommandDialog open={isOpen} onOpenChange={setIsOpen}>
-      <CommandInput placeholder="Rechercher des produits, catégories, artisans..." />
+      <CommandInput placeholder="Rechercher un soin, un rituel, un actif (baobab, touloucouna, hibiscus...)" />
       <CommandList className="max-h-[70vh]">
-        <CommandEmpty>Aucun résultat trouvé.</CommandEmpty>
+        <CommandEmpty>Aucun soin botanique trouvé.</CommandEmpty>
         <CommandGroup heading="Suggestions">
-          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace"))}>
-            <ShoppingBag className="mr-2 h-4 w-4" />
-            <span>Parcourir tous les produits</span>
+          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace"))} className="cursor-pointer">
+            <Bag2 size={16} className="mr-2 text-[#8C6542] dark:text-[#D4A574]" />
+            <span>Parcourir toute la boutique</span>
           </CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/categories"))}>
-            <Menu className="mr-2 h-4 w-4" />
-            <span>Voir les catégories</span>
+          <CommandItem onSelect={() => runCommand(() => router.push("/categories"))} className="cursor-pointer">
+            <Menu size={16} className="mr-2 text-[#8C6542] dark:text-[#D4A574]" />
+            <span>Explorer les rituels & collections</span>
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Catégories populaires">
-          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace?category=Skincare"))}>Soins du Visage</CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace?category=Haircare"))}>Soins Capillaires</CommandItem>
-          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace?category=Oils"))}>Huiles Naturelles</CommandItem>
+        <CommandGroup heading="Collections Botaniques">
+          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace?category=Visage"))} className="cursor-pointer">
+            Soins du Visage
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace?category=Huiles%20botaniques%20%26%20bien-%C3%AAtre"))} className="cursor-pointer">
+            Huiles Botaniques & Bien-être
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace?category=Savons%20botaniques"))} className="cursor-pointer">
+            Savons Saponifiés à Froid
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace?category=Cheveux"))} className="cursor-pointer">
+            Rituels Capillaires
+          </CommandItem>
+          <CommandItem onSelect={() => runCommand(() => router.push("/marketplace?category=Corps"))} className="cursor-pointer">
+            Soins & Beurres pour le Corps
+          </CommandItem>
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Paramètres">
-          <CommandItem onSelect={() => runCommand(() => router.push("/account"))}>
-            <User className="mr-2 h-4 w-4" />
-            <span>Profil</span>
+        <CommandGroup heading="Compte">
+          <CommandItem onSelect={() => runCommand(() => router.push("/account"))} className="cursor-pointer">
+            <User size={16} className="mr-2 text-[#8C6542] dark:text-[#D4A574]" />
+            <span>Mon Compte</span>
             <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-              <span className="text-xs">⌘</span>P
+              <span className="text-xs">⌘</span>K
             </kbd>
           </CommandItem>
         </CommandGroup>

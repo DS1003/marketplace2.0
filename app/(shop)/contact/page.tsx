@@ -103,9 +103,9 @@ export default function ContactPage() {
                             <div className="flex items-start gap-4 relative z-10">
                                 <ShieldCheck className="w-6 h-6 text-primary shrink-0" />
                                 <div className="space-y-2">
-                                    <h4 className="font-bold uppercase tracking-widest text-[11px]">Support Vendeur</h4>
+                                    <h4 className="font-bold uppercase tracking-widest text-[11px]">Conseil & Diagnostic Soin</h4>
                                     <p className="text-[12px] text-[#2D241E]/60 leading-relaxed italic">
-                                        Vous êtes un artisan et souhaitez rejoindre notre marketplace ? Précisez "Candidature" dans le sujet de votre message.
+                                        Vous souhaitez un conseil personnalisé sur votre type de peau ou une recommandation de rituel ? Précisez &quot;Conseil Beauté&quot; dans l&apos;objet de votre message.
                                     </p>
                                 </div>
                             </div>

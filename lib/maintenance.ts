@@ -225,7 +225,13 @@ export async function updateMaintenanceConfigAction(data: {
       update: updatePayload,
       create: {
         id: "default",
-        ...DEFAULT_MAINTENANCE_CONFIG,
+        maintenanceMode: DEFAULT_MAINTENANCE_CONFIG.maintenanceMode,
+        maintenanceTitle: DEFAULT_MAINTENANCE_CONFIG.maintenanceTitle,
+        maintenanceMessage: DEFAULT_MAINTENANCE_CONFIG.maintenanceMessage,
+        maintenanceEndTime: null,
+        maintenanceBypassKey: DEFAULT_MAINTENANCE_CONFIG.maintenanceBypassKey,
+        allowedIps: DEFAULT_MAINTENANCE_CONFIG.allowedIps,
+        notifyEmails: DEFAULT_MAINTENANCE_CONFIG.notifyEmails,
         ...updatePayload,
       },
     })

@@ -5,6 +5,7 @@ import { motion, useInView, Variants } from "framer-motion"
 
 interface BlurTextProps {
   text: string
+  as?: "div" | "h1" | "h2" | "h3" | "p" | "span"
   className?: string
   animateBy?: "words" | "letters"
   direction?: "top" | "bottom"
@@ -15,6 +16,7 @@ interface BlurTextProps {
 
 export function BlurText({
   text,
+  as = "div",
   className = "",
   animateBy = "words",
   direction = "top",
@@ -22,7 +24,7 @@ export function BlurText({
   stepDuration = 0.35,
   threshold = 0.1,
 }: BlurTextProps) {
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: threshold })
 
   const items = animateBy === "words" ? text.split(" ") : text.split("")
@@ -54,28 +56,34 @@ export function BlurText({
     },
   }
 
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={containerVariants}
-      aria-label={text}
+  const children = items.map((item, index) => (
+    <motion.span
+      key={index}
+      variants={itemVariants}
+      style={{
+        display: "inline-block",
+        whiteSpace: item === " " ? "pre" : "normal",
+      }}
     >
-      {items.map((item, index) => (
-        <motion.span
-          key={index}
-          variants={itemVariants}
-          style={{
-            display: "inline-block",
-            whiteSpace: item === " " ? "pre" : "normal",
-          }}
-        >
-          {item}
-          {animateBy === "words" && index < items.length - 1 ? "\u00A0" : ""}
-        </motion.span>
-      ))}
-    </motion.div>
-  )
+      {item}
+      {animateBy === "words" && index < items.length - 1 ? "\u00A0" : ""}
+    </motion.span>
+  ))
+
+  const sharedProps = {
+    ref,
+    className,
+    initial: "hidden" as const,
+    animate: isInView ? ("visible" as const) : ("hidden" as const),
+    variants: containerVariants,
+    "aria-label": text,
+  }
+
+  if (as === "h1") return <motion.h1 {...sharedProps}>{children}</motion.h1>
+  if (as === "h2") return <motion.h2 {...sharedProps}>{children}</motion.h2>
+  if (as === "h3") return <motion.h3 {...sharedProps}>{children}</motion.h3>
+  if (as === "p") return <motion.p {...sharedProps}>{children}</motion.p>
+  if (as === "span") return <motion.span {...sharedProps}>{children}</motion.span>
+
+  return <motion.div {...sharedProps}>{children}</motion.div>
 }

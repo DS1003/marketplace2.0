@@ -78,16 +78,18 @@ export function Newsletter() {
         >
           <form onSubmit={handleSubmit} className="relative">
             <div className="flex flex-col sm:flex-row items-center gap-2.5 p-1.5 rounded-3xl sm:rounded-full bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm focus-within:border-stone-400 dark:focus-within:border-stone-600 transition-colors">
-              <div className="relative flex-1 w-full pl-4 flex items-center gap-3">
+              <div className="relative flex-1 w-full px-4 sm:pl-4 sm:pr-2 flex items-center gap-3">
                 <Envelope size={18} className="text-muted-foreground shrink-0" />
                 <Input
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   placeholder="Votre adresse email..."
-                  aria-label="Adresse email"
+                  aria-label="Votre adresse email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="h-11 border-none bg-transparent shadow-none focus-visible:ring-0 text-sm placeholder:text-muted-foreground/60 p-0"
+                  className="h-11 border-none bg-transparent shadow-none focus-visible:ring-0 text-base sm:text-sm placeholder:text-muted-foreground/60 p-0"
                   disabled={isSubscribed}
                 />
               </div>
@@ -110,6 +112,15 @@ export function Newsletter() {
                 )}
               </Button>
             </div>
+            <p
+              role="status"
+              aria-live="polite"
+              className="mt-3 min-h-[1.25rem] text-xs font-medium text-[#8C6542] dark:text-[#D4A574]"
+            >
+              {isSubscribed
+                ? "Merci ! Votre inscription au Cercle Moomel est confirmée."
+                : ""}
+            </p>
           </form>
         </motion.div>
 

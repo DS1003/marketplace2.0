@@ -8,14 +8,23 @@ export const metadata = {
 }
 
 export default async function BestSellersPage() {
-    const productsRes = await getPublicProducts()
-    const sellersRes = await getPublicSellers()
+    const [productsRes, sellersRes] = await Promise.all([
+        getPublicProducts(),
+        getPublicSellers(),
+    ])
 
     const products = productsRes.success ? (productsRes.data || []) : []
     const sellers = sellersRes.success ? (sellersRes.data || []) : []
-
-    // Sort by review count as a proxy for popularity
     const bestSellers = [...products].sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0))
 
-    return <MarketplaceClient initialProducts={bestSellers} initialSellers={sellers} />
+    return (
+        <MarketplaceClient
+            initialProducts={bestSellers}
+            initialSellers={sellers}
+            pageTitle="Les Soins"
+            pageHighlight="Plébiscités"
+            pageSubtitle="Découvrez les rituels botaniques favoris de notre communauté, formulés à partir d'actifs purs de Casamance."
+            defaultSort="preserve"
+        />
+    )
 }

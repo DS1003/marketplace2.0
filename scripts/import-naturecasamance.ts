@@ -229,14 +229,15 @@ export async function importCatalogue() {
     })
 
     if (existingProduct) {
-      // Mise à jour idempotente sans écraser d'éventuels prix confirmés manuellement
+      // Mise à jour idempotente sans écraser d'éventuels prix ou images confirmés manuellement
       await prisma.product.update({
         where: { id: existingProduct.id },
         data: {
           description: richDescription,
           categoryId: categoryId,
           status: "ACTIVE",
-          ...(existingProduct.price === null && item.price != null ? { price: item.price } : {})
+          ...(existingProduct.price === null && item.price != null ? { price: item.price } : {}),
+          ...(existingProduct.images.length === 0 && item.images.length > 0 ? { images: item.images } : {})
         }
       })
       updatedCount++
@@ -249,7 +250,7 @@ export async function importCatalogue() {
           description: richDescription,
           price: item.price ?? null,
           stock: 0,
-          images: [],
+          images: item.images ?? [],
           status: "ACTIVE",
           shopId: shop.id,
           categoryId: categoryId

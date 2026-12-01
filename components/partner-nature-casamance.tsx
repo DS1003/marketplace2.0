@@ -19,6 +19,7 @@ const signatureActives = [
   {
     id: "touloucouna",
     number: "01",
+    shortName: "Touloucouna",
     name: "Touloucouna Sauvage",
     botanical: "Carapa procera",
     tag: "Soin SOS Réparateur",
@@ -30,6 +31,7 @@ const signatureActives = [
   {
     id: "baobab",
     number: "02",
+    shortName: "Baobab",
     name: "Baobab Doré de Bissary",
     botanical: "Adansonia digitata",
     tag: "1ère Pression à Froid",
@@ -41,6 +43,7 @@ const signatureActives = [
   {
     id: "hibiscus",
     number: "03",
+    shortName: "Hibiscus",
     name: "Fleurs d'Hibiscus Karkadé",
     botanical: "Hibiscus sabdariffa",
     tag: "AHA Végétaux & Éclat",
@@ -90,7 +93,7 @@ export function PartnerNatureCasamance() {
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#C47D4C]/6 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-[450px] h-[450px] bg-[#1E3A2B]/4 dark:bg-[#1E3A2B]/10 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="container mx-auto px-4 lg:px-8 relative z-10 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
         
         {/* ================= TOP SECTION HEADER ================= */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 md:mb-18 gap-6 pb-8 border-b border-[#E5DDD0] dark:border-stone-800">
@@ -99,7 +102,7 @@ export function PartnerNatureCasamance() {
               initial={{ opacity: 0, y: 12 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2.5 mb-3.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-stone-900 border border-[#E0D7C9] dark:border-stone-800 shadow-xs"
+              className="inline-flex max-w-full items-center gap-2 sm:gap-2.5 mb-3.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-white dark:bg-stone-900 border border-[#E0D7C9] dark:border-stone-800 shadow-xs"
             >
               <div className="w-5 h-5 rounded-full bg-[#FAF7F2] dark:bg-stone-800 p-0.5 flex items-center justify-center border border-[#EAE3D6] dark:border-stone-700 shrink-0 shadow-xs">
                 <NextImage
@@ -110,8 +113,8 @@ export function PartnerNatureCasamance() {
                   className="object-contain"
                 />
               </div>
-              <Sparkles size={13} className="text-[#C47D4C]" />
-              <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.22em] text-[#8C5D38] dark:text-[#D4A574]">
+              <Sparkles size={13} className="text-[#C47D4C] shrink-0" />
+              <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.2em] text-[#8C5D38] dark:text-[#D4A574]">
                 Laboratoire Cosmétique Botanique • Casamance, Sénégal
               </span>
             </motion.div>
@@ -122,7 +125,7 @@ export function PartnerNatureCasamance() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-stone-900 dark:text-stone-100 tracking-tight leading-[1.15]"
             >
-              L&apos;Excellence Botanique à la Source <br />
+              L&apos;Excellence Botanique à la Source <br className="hidden sm:inline" />
               <span className="font-serif italic font-normal text-[#C47D4C] dark:text-[#E09D69]">
                 NatureCasamance au Cœur de Moomel
               </span>
@@ -138,11 +141,11 @@ export function PartnerNatureCasamance() {
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-full bg-[#231E1B] hover:bg-[#C47D4C] text-white text-xs font-semibold uppercase tracking-wider px-8 shadow-md transition-all duration-300 hover:scale-[1.02]"
+              className="w-full sm:w-auto min-h-12 h-auto py-3 rounded-full bg-[#231E1B] hover:bg-[#C47D4C] text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider px-6 sm:px-8 shadow-md transition-all duration-300 hover:scale-[1.02] whitespace-normal text-center"
             >
               <Link href="/marketplace" className="flex items-center justify-center gap-2">
                 <span>Découvrir la Gamme</span>
-                <ArrowRight size={15} />
+                <ArrowRight size={15} className="shrink-0" />
               </Link>
             </Button>
           </motion.div>
@@ -156,12 +159,12 @@ export function PartnerNatureCasamance() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 min-w-0"
           >
-            <div className="rounded-[2rem] border border-[#E5DDD0] dark:border-stone-800 bg-white dark:bg-stone-900 p-5 sm:p-6 shadow-xl flex flex-col justify-between">
+            <div className="rounded-[2rem] border border-[#E5DDD0] dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-xl flex flex-col justify-between">
               
               {/* Grand Brand & Logo Pedestal (THE HERO) */}
-              <div className="relative rounded-2xl bg-gradient-to-b from-[#FAF7F2] via-[#F6F0E6] to-[#F1E8DA] dark:from-stone-950/80 dark:via-stone-900/60 dark:to-stone-900/90 border border-[#EAE1D3] dark:border-stone-800 p-7 sm:p-9 text-center flex flex-col items-center justify-center overflow-hidden shadow-xs">
+              <div className="relative rounded-2xl bg-gradient-to-b from-[#FAF7F2] via-[#F6F0E6] to-[#F1E8DA] dark:from-stone-950/80 dark:via-stone-900/60 dark:to-stone-900/90 border border-[#EAE1D3] dark:border-stone-800 p-5 sm:p-7 xl:p-9 text-center flex flex-col items-center justify-center overflow-hidden shadow-xs">
                 
                 {/* Subtle decorative concentric watermark rings */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
@@ -170,7 +173,7 @@ export function PartnerNatureCasamance() {
                 </div>
 
                 {/* Monumental Logo Medallion (Front & Center) */}
-                <div className="relative z-10 w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-white dark:bg-stone-800 p-5 sm:p-6 shadow-2xl border-2 border-[#C47D4C]/35 dark:border-stone-700 flex items-center justify-center ring-4 ring-[#C47D4C]/20 ring-offset-4 ring-offset-[#FAF7F2] dark:ring-offset-stone-900 transition-transform duration-500 hover:scale-105">
+                <div className="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-white dark:bg-stone-800 p-4 sm:p-6 shadow-2xl border-2 border-[#C47D4C]/35 dark:border-stone-700 flex items-center justify-center ring-4 ring-[#C47D4C]/20 ring-offset-4 ring-offset-[#FAF7F2] dark:ring-offset-stone-900 transition-transform duration-500 hover:scale-105">
                   <NextImage
                     src="/images/naturecasamance-logo.png"
                     alt="Logo officiel NatureCasamance"
@@ -182,27 +185,27 @@ export function PartnerNatureCasamance() {
                 </div>
 
                 {/* Prominent Brand Title */}
-                <div className="relative z-10 mt-5">
-                  <h3 className="font-serif text-2xl sm:text-3xl font-medium tracking-[0.2em] uppercase text-stone-900 dark:text-stone-100">
+                <div className="relative z-10 mt-5 max-w-full">
+                  <h3 className="font-serif text-base min-[380px]:text-lg sm:text-2xl lg:text-xl xl:text-2xl font-medium tracking-[0.08em] sm:tracking-[0.14em] xl:tracking-[0.18em] uppercase text-stone-900 dark:text-stone-100">
                     NatureCasamance
                   </h3>
-                  <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8C5D38] dark:text-[#D4A574] mt-1.5">
+                  <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#8C5D38] dark:text-[#D4A574] mt-1.5">
                     Laboratoire Cosmétique Botanique • Casamance, Sénégal
                   </p>
                 </div>
 
                 {/* Official Certified Seal */}
-                <div className="relative z-10 inline-flex items-center gap-2 mt-4 px-4 py-1.5 rounded-full bg-[#1E3A2B]/10 dark:bg-emerald-950/40 border border-[#1E3A2B]/20 text-[#1E3A2B] dark:text-emerald-300 shadow-xs">
-                  <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
+                <div className="relative z-10 inline-flex max-w-full items-center gap-2 mt-4 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#1E3A2B]/10 dark:bg-emerald-950/40 border border-[#1E3A2B]/20 text-[#1E3A2B] dark:text-emerald-300 shadow-xs">
+                  <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span className="text-[10px] font-bold uppercase tracking-wider">
                     Formulation & Transformation Locale
                   </span>
                 </div>
 
                 {/* Terroir Coordinates */}
-                <div className="relative z-10 flex items-center justify-center gap-3 mt-4 text-[11px] text-stone-600 dark:text-stone-400">
+                <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 mt-4 text-[11px] text-stone-600 dark:text-stone-400">
                   <span className="flex items-center gap-1 font-medium">
-                    <Location size={13} className="text-[#C47D4C]" /> 
+                    <Location size={13} className="text-[#C47D4C] shrink-0" /> 
                     Ziguinchor & Ferme de Bissary
                   </span>
                   <span className="font-mono text-[10px] bg-white/90 dark:bg-stone-800 px-2.5 py-0.5 rounded-full border border-stone-200 dark:border-stone-700 text-stone-500 dark:text-stone-300">
@@ -213,7 +216,7 @@ export function PartnerNatureCasamance() {
               </div>
 
               {/* Complementary Botanical Image Window (Subordinate to Logo) */}
-              <div className="relative h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#E5DDD0] dark:border-stone-800 shadow-sm group mt-4">
+              <div className="relative flex flex-col justify-end p-2.5 sm:p-3 min-h-[11.5rem] sm:min-h-[12rem] rounded-2xl overflow-hidden border border-[#E5DDD0] dark:border-stone-800 shadow-sm group mt-4">
                 <NextImage
                   src="/images/category-oils.jpg"
                   alt="Élixirs botaniques et flacons d'huiles pures NatureCasamance"
@@ -224,7 +227,7 @@ export function PartnerNatureCasamance() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/20 to-transparent" />
 
-                <div className="absolute bottom-2.5 inset-x-2.5 z-10">
+                <div className="relative z-10 mt-16">
                   <p className="text-[11px] text-white/95 font-light italic leading-snug px-3 py-1.5 rounded-xl bg-black/55 backdrop-blur-md border border-white/15">
                     &ldquo;Nous formulons et fabriquons des soins pour la peau et les cheveux, en associant les plantes africaines à notre expertise en formulation cosmétique et en privilégiant la transformation locale.&rdquo;
                   </p>
@@ -232,13 +235,13 @@ export function PartnerNatureCasamance() {
               </div>
 
               {/* Under-card guarantee bar */}
-              <div className="mt-4 pt-3.5 border-t border-[#EDE5D8] dark:border-stone-800 flex items-center justify-between px-1 text-xs text-stone-600 dark:text-stone-400">
+              <div className="mt-4 pt-3.5 border-t border-[#EDE5D8] dark:border-stone-800 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-stone-600 dark:text-stone-400">
                 <span className="flex items-center gap-1.5 font-medium text-[11px]">
-                  <MedalStar size={13} className="text-[#C47D4C]" />
+                  <MedalStar size={13} className="text-[#C47D4C] shrink-0" />
                   Plantes Africaines & Rituels
                 </span>
                 <span className="flex items-center gap-1.5 font-medium text-[11px]">
-                  <Leaf size={13} className="text-[#1E3A2B] dark:text-emerald-400" />
+                  <Leaf size={13} className="text-[#1E3A2B] dark:text-emerald-400 shrink-0" />
                   Transformation 100% Locale
                 </span>
               </div>
@@ -251,7 +254,7 @@ export function PartnerNatureCasamance() {
             initial={{ opacity: 0, y: 22 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 space-y-7"
+            className="lg:col-span-7 space-y-7 min-w-0"
           >
             
             {/* The Alliance Story */}
@@ -272,8 +275,8 @@ export function PartnerNatureCasamance() {
 
             {/* Actives Showcase Navigator */}
             <div className="space-y-3 pt-2">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-stone-500 dark:text-stone-400">
                   Actifs Emblématiques de Casamance
                 </span>
                 <span className="text-[11px] text-[#C47D4C] font-serif italic">
@@ -282,15 +285,23 @@ export function PartnerNatureCasamance() {
               </div>
 
               {/* 3 Active Selector Buttons */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div
+                role="tablist"
+                aria-label="Actifs emblématiques de Casamance"
+                className="grid grid-cols-1 min-[460px]:grid-cols-3 gap-2.5 sm:gap-3"
+              >
                 {signatureActives.map((item, index) => {
                   const isSelected = selectedActive === index
                   return (
                     <button
                       key={item.id}
+                      id={`active-tab-${item.id}`}
+                      role="tab"
+                      aria-selected={isSelected}
+                      aria-controls={`active-panel-${item.id}`}
                       type="button"
                       onClick={() => setSelectedActive(index)}
-                      className={`text-left p-3 sm:p-4 rounded-2xl border transition-all duration-300 relative ${
+                      className={`text-left p-3 sm:p-4 rounded-2xl border transition-all duration-300 relative min-w-0 ${
                         isSelected 
                           ? "bg-white dark:bg-stone-900 border-[#C47D4C] shadow-md ring-1 ring-[#C47D4C]/30" 
                           : "bg-white/60 dark:bg-stone-900/40 border-[#E8E2D8] dark:border-stone-800 hover:bg-white dark:hover:bg-stone-900 hover:border-[#D4C6B3]"
@@ -304,10 +315,10 @@ export function PartnerNatureCasamance() {
                           <span className="w-1.5 h-1.5 rounded-full bg-[#C47D4C]" />
                         )}
                       </div>
-                      <p className="font-serif text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
-                        {item.name.split(" ")[0]}
+                      <p className="font-serif text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
+                        {item.shortName}
                       </p>
-                      <p className="text-[9px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-medium truncate mt-0.5">
+                      <p className="text-[10px] min-[460px]:text-[9px] sm:text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-medium truncate mt-0.5">
                         {item.tag}
                       </p>
                     </button>
@@ -316,10 +327,15 @@ export function PartnerNatureCasamance() {
               </div>
 
               {/* Detailed Active Card for Selected Item */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-stone-900 border border-[#E8E2D8] dark:border-stone-800 shadow-sm relative overflow-hidden">
+              <div
+                id={`active-panel-${active.id}`}
+                role="tabpanel"
+                aria-labelledby={`active-tab-${active.id}`}
+                className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-stone-900 border border-[#E8E2D8] dark:border-stone-800 shadow-sm relative overflow-hidden"
+              >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#F0EBE1] dark:border-stone-800">
-                  <div>
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                       <h4 className="font-serif text-lg sm:text-xl font-normal text-stone-900 dark:text-stone-100">
                         {active.name}
                       </h4>
@@ -331,7 +347,7 @@ export function PartnerNatureCasamance() {
                       {active.headline}
                     </p>
                   </div>
-                  <span className="self-start sm:self-auto text-[10px] uppercase font-semibold text-[#1E3A2B] dark:text-emerald-400 bg-[#1E3A2B]/10 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-[#1E3A2B]/15">
+                  <span className="self-start sm:self-auto shrink-0 text-[10px] uppercase font-semibold text-[#1E3A2B] dark:text-emerald-400 bg-[#1E3A2B]/10 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-[#1E3A2B]/15">
                     {active.terroir}
                   </span>
                 </div>
@@ -354,7 +370,7 @@ export function PartnerNatureCasamance() {
             </div>
 
             {/* 4 Pillars of Confidence Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-3 pt-3">
               {pillars.map((pillar) => (
                 <div 
                   key={pillar.title} 
@@ -363,10 +379,10 @@ export function PartnerNatureCasamance() {
                   <span className="text-[9px] uppercase tracking-wider font-bold text-[#C47D4C] block mb-1">
                     {pillar.badge}
                   </span>
-                  <p className="font-serif text-sm font-medium text-stone-900 dark:text-stone-100 mb-1">
+                  <p className="font-serif text-sm font-medium text-stone-900 dark:text-stone-100 mb-1 leading-snug">
                     {pillar.title}
                   </p>
-                  <p className="text-[11px] text-stone-500 dark:text-stone-400 font-light leading-snug line-clamp-2">
+                  <p className="text-[11px] text-stone-500 dark:text-stone-400 font-light leading-snug">
                     {pillar.desc}
                   </p>
                 </div>
@@ -378,11 +394,11 @@ export function PartnerNatureCasamance() {
               <Button 
                 asChild
                 size="lg"
-                className="w-full sm:w-auto h-12 rounded-full bg-[#231E1B] hover:bg-[#C47D4C] text-white text-xs font-semibold uppercase tracking-wider px-9 shadow-md transition-all duration-300 hover:scale-[1.02]"
+                className="w-full sm:w-auto min-h-12 h-auto py-3 px-5 sm:px-9 rounded-full bg-[#231E1B] hover:bg-[#C47D4C] text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider shadow-md transition-all duration-300 hover:scale-[1.02] whitespace-normal text-center"
               >
                 <Link href="/marketplace" className="flex items-center justify-center gap-2">
                   <span>Explorer la Collection NatureCasamance</span>
-                  <ArrowRight size={15} />
+                  <ArrowRight size={15} className="shrink-0" />
                 </Link>
               </Button>
             </div>

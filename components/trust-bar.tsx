@@ -41,7 +41,7 @@ export function TrustBar() {
       className="relative border-y border-stone-200/70 dark:border-stone-800/70 bg-[#FAF8F5]/95 dark:bg-stone-950/90 backdrop-blur-md py-6 md:py-8 transition-colors"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
           {trustItems.map((item, index) => {
             const Icon = item.icon
             return (
@@ -65,10 +65,10 @@ export function TrustBar() {
                       {item.tag}
                     </span>
                   </div>
-                  <h3 className="text-sm font-semibold text-foreground tracking-tight line-clamp-1">
+                  <h3 className="text-sm font-semibold text-foreground tracking-tight leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground/90 font-light line-clamp-1">
+                  <p className="text-xs text-muted-foreground/90 font-light line-clamp-2 leading-snug mt-0.5">
                     {item.description}
                   </p>
                 </div>

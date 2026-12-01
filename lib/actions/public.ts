@@ -123,6 +123,9 @@ export async function getProductById(id: string) {
           }
         },
         category: true,
+        wishlistedBy: {
+          select: { id: true }
+        },
         reviews: {
           select: { rating: true }
         } as any

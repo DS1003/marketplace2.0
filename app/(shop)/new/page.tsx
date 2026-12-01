@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { getPublicProducts, getPublicSellers } from "@/lib/actions/public"
 import MarketplaceClient from "../marketplace/marketplace-client"
 
@@ -7,12 +8,22 @@ export const metadata = {
 }
 
 export default async function NewArrivalsPage() {
-    const productsRes = await getPublicProducts()
-    const sellersRes = await getPublicSellers()
+    const [productsRes, sellersRes] = await Promise.all([
+        getPublicProducts(),
+        getPublicSellers(),
+    ])
 
     const products = productsRes.success ? (productsRes.data || []) : []
     const sellers = sellersRes.success ? (sellersRes.data || []) : []
 
-    // Already sorted by createdAt desc by default in getPublicProducts
-    return <MarketplaceClient initialProducts={products} initialSellers={sellers} />
+    return (
+        <MarketplaceClient
+            initialProducts={products}
+            initialSellers={sellers}
+            pageTitle="Nouvelles"
+            pageHighlight="Récoltes"
+            pageSubtitle="Explorez les dernières créations botaniques et pressions à froid issues de nos ateliers partenaires au Sénégal."
+            defaultSort="preserve"
+        />
+    )
 }

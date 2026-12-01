@@ -1,207 +1,173 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { X, Star, Box, MessageCircle, Clock, CheckCircle, ChevronRight, Bag2 } from "reicon-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import NextImage from "next/image"
-import { getProductFullDetails } from "@/lib/actions/public"
-import { formatPrice } from "@/lib/utils"
 import Link from "next/link"
+import { Star, ShieldCheck, Box, Leaf, Sparkles, ArrowRight } from "reicon-react"
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { getProductFullDetails } from "@/lib/actions/public"
+import { formatPrice, cleanCatalogIntro } from "@/lib/utils"
 
 interface ProductQuickViewProps {
-  productId: string
+  productId: string | null
   onClose: () => void
 }
 
-export default function ProductQuickView({ productId, onClose }: ProductQuickViewProps) {
+export function ProductQuickView({ productId, onClose }: ProductQuickViewProps) {
   const [product, setProduct] = useState<any>(null)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    async function loadData() {
+    if (productId) {
       setLoading(true)
-      const res = await getProductFullDetails(productId)
-      if (res.success) {
-        setProduct(res.data)
-      }
-      setLoading(false)
+      getProductFullDetails(productId)
+        .then((res: any) => {
+          if (res.success) {
+            setProduct(res.data)
+          }
+        })
+        .finally(() => setLoading(false))
+    } else {
+      setProduct(null)
     }
-    loadData()
   }, [productId])
 
-  const renderStars = (rating: number) => {
-    return (
-      <div className="flex gap-0.5">
-        {[1, 2, 3, 4, 5].map((s) => (
-          <Star 
-            key={s} 
-            size={12}
-            weight={s <= rating ? "Filled" : "Outline"}
-            className={s <= rating ? 'text-amber-500 fill-amber-500' : 'text-stone-300 dark:text-stone-600'} 
-          />
-        ))}
-      </div>
-    )
-  }
+  const hasRealImage = Boolean(product?.images?.[0])
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-8">
-      {/* Backdrop */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="absolute inset-0 bg-black/50 backdrop-blur-md"
-      />
-
-      {/* Modal */}
-      <motion.div
-        initial={{ scale: 0.95, opacity: 0, y: 15 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.95, opacity: 0, y: 15 }}
-        className="relative w-full max-w-4xl bg-[#FAF8F5] dark:bg-stone-900 rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[90vh] border border-stone-200/80 dark:border-stone-800"
-      >
-        <button 
-          onClick={onClose}
-          aria-label="Fermer"
-          className="absolute top-4 right-4 z-20 h-9 w-9 bg-white/90 dark:bg-stone-800/90 backdrop-blur-md rounded-full flex items-center justify-center text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-all shadow-sm"
-        >
-          <X size={18} />
-        </button>
+    <Dialog open={Boolean(productId)} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="w-[calc(100vw-1.5rem)] sm:max-w-3xl max-h-[90dvh] overflow-y-auto md:overflow-hidden p-0 rounded-3xl sm:rounded-[2.25rem] border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-2xl">
+        <DialogTitle className="sr-only">
+          {product?.name || "Aperçu du soin"}
+        </DialogTitle>
 
         {loading ? (
-          <div className="flex-1 flex flex-col items-center justify-center p-12 min-h-[400px]">
+          <div className="flex flex-col items-center justify-center p-12 min-h-[340px]">
             <div className="h-10 w-10 border-2 border-[#8C6542]/30 border-t-[#8C6542] rounded-full animate-spin mb-4" />
             <p className="text-muted-foreground font-medium uppercase tracking-[0.2em] text-[10px]">Chargement du Soin...</p>
           </div>
         ) : !product ? (
-          <div className="flex-1 p-12 text-center flex flex-col items-center justify-center">
-             <Box size={40} className="text-stone-300 mb-3" />
-             <p className="text-stone-600 dark:text-stone-400 font-medium">Soin introuvable.</p>
+          <div className="p-12 text-center flex flex-col items-center justify-center min-h-[260px]">
+            <Box size={40} className="text-stone-300 mb-3" />
+            <p className="text-stone-600 dark:text-stone-400 font-medium">Soin introuvable.</p>
           </div>
         ) : (
-          <>
-            {/* Image Gallery Column */}
-            <div className="w-full md:w-[45%] h-64 md:h-auto bg-stone-100 dark:bg-stone-950 relative shrink-0">
-              <NextImage 
-                src={product.images?.[0] || "/images/product-1.jpg"} 
-                alt={product.name} 
-                fill 
-                className="object-cover"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-              
-              <div className="absolute bottom-6 left-6 right-6">
-                <Badge className="bg-white/90 dark:bg-stone-900/90 backdrop-blur-md text-stone-900 dark:text-stone-100 border-none px-3 py-1 text-[10px] uppercase font-semibold tracking-widest mb-2 shadow-sm">
-                  {product.category?.name || "Casamance Botanique"}
-                </Badge>
-                <h3 className="text-white font-serif text-2xl font-normal leading-tight drop-shadow-sm">{product.name}</h3>
-              </div>
+          <div className="flex flex-col md:flex-row md:items-stretch">
+            {/* Image Gallery Column (Strict 4:5 Portrait) */}
+            <div className="w-full max-w-[340px] mx-auto md:mx-0 md:max-w-none md:w-[42%] aspect-[4/5] bg-[#FAF8F5] dark:bg-stone-950 relative shrink-0">
+              {hasRealImage ? (
+                <NextImage 
+                  src={product.images[0]} 
+                  alt={product.name} 
+                  fill 
+                  className="object-cover object-center"
+                  sizes="(max-width: 767px) 340px, 360px"
+                  priority
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#FAF8F5] via-[#F4EFEA] to-[#EAE2D5]">
+                  <div className="w-16 h-16 rounded-full bg-white shadow-md border border-[#8C6542]/30 flex items-center justify-center mb-3 p-3">
+                    <Leaf size={26} className="text-[#8C6542]" />
+                  </div>
+                  <p className="font-serif text-base text-stone-800">{product.name}</p>
+                </div>
+              )}
             </div>
 
             {/* Details Column */}
-            <div className="flex-1 flex flex-col bg-white dark:bg-stone-900 overflow-y-auto">
-              {/* Product Header */}
-              <div className="p-8 pb-4">
-                <div className="flex justify-between items-start mb-4">
-                  <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-[#8C6542] dark:text-[#D4A574]">Garantie Botanique</p>
+            <div className="flex-1 min-w-0 flex flex-col justify-between bg-white dark:bg-stone-900 md:max-h-[90dvh] md:overflow-y-auto p-5 sm:p-7 space-y-5">
+              <div className="space-y-4">
+                <div className="space-y-2 pr-8">
+                  <Badge className="bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574] border-none px-3 py-0.5 text-[10px] uppercase font-semibold tracking-widest">
+                    {product.category?.name || "Casamance Botanique"}
+                  </Badge>
+                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground leading-snug">
+                    {product.name}
+                  </h2>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div>
+                    <p className="text-[10px] uppercase font-semibold tracking-widest text-muted-foreground mb-0.5">Tarif Officiel</p>
+                    <p className="text-xl sm:text-2xl font-serif font-normal text-foreground">
+                      {product.price ? formatPrice(product.price) : "Sur devis"}
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full text-xs font-medium">
+                    <ShieldCheck size={14} /> Garantie Botanique
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 text-xs">
+                  {product.reviewCount > 0 ? (
                     <div className="flex items-center gap-1.5">
-                       <span className="text-xs font-semibold text-stone-800 dark:text-stone-200">{product.category?.name || "Casamance Terroir"}</span>
-                       <CheckCircle size={15} className="text-emerald-500" />
+                      <div className="flex text-amber-500">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} size={14} weight={i < Math.round(product.avgRating) ? "Filled" : "Outline"} className={i < Math.round(product.avgRating) ? "fill-amber-500" : "text-stone-300"} />
+                        ))}
+                      </div>
+                      <span className="font-semibold text-foreground">{product.avgRating.toFixed(1)}</span>
+                      <span className="text-muted-foreground">({product.reviewCount} avis)</span>
                     </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">Prix du soin</p>
-                    <p className="text-2xl font-serif font-normal text-foreground">{formatPrice(product.price)}</p>
-                  </div>
-                </div>
-
-                <div className="bg-[#FAF8F5] dark:bg-stone-950/60 rounded-2xl p-4 flex gap-6 border border-stone-200/60 dark:border-stone-800">
-                   <div className="space-y-1">
-                      <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Note Globale</p>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground">{product.avgRating.toFixed(1)}</span>
-                        {renderStars(Math.round(product.avgRating))}
-                      </div>
-                   </div>
-                   <div className="w-px h-8 bg-stone-200 dark:bg-stone-800 self-center" />
-                   <div className="space-y-1">
-                      <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Avis</p>
-                      <p className="text-sm font-semibold text-foreground flex items-center gap-1.5 leading-none">
-                        <MessageCircle size={14} className="text-[#8C6542]" /> {product.reviewCount}
-                      </p>
-                   </div>
-                </div>
-              </div>
-
-              {/* Description */}
-              <div className="px-8 py-3">
-                <h4 className="text-[10px] font-bold uppercase tracking-widest text-foreground mb-2">Description du Soin</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed italic border-l-2 border-[#8C6542]/30 pl-4 py-1">
-                  &ldquo;{product.description || 'Formulation botanique pure élaborée au cœur des forêts de Casamance.'}&rdquo;
-                </p>
-              </div>
-
-              {/* Reviews Section */}
-              <div className="px-8 py-5 bg-[#FAF8F5]/60 dark:bg-stone-950/30 flex-1">
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-foreground">Avis des Clients</h4>
-                  <span className="text-[9px] font-semibold bg-white dark:bg-stone-900 px-2.5 py-1 rounded-full border border-stone-200/60 dark:border-stone-800 text-muted-foreground">Rituels Partagés</span>
-                </div>
-
-                <div className="space-y-2.5">
-                  {product.reviews?.length > 0 ? (
-                    product.reviews.map((r: any) => (
-                      <div key={r.id} className="bg-white dark:bg-stone-900 p-3.5 rounded-2xl border border-stone-200/60 dark:border-stone-800 shadow-xs">
-                        <div className="flex justify-between items-start mb-1.5">
-                          <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-full bg-stone-100 overflow-hidden relative">
-                               <NextImage src={r.user?.image || "/images/founder-1.jpg"} alt={r.user?.name || "Client"} fill className="object-cover" />
-                            </div>
-                            <div>
-                               <p className="text-xs font-semibold text-foreground leading-none">{r.user?.name}</p>
-                               <div className="flex items-center gap-1.5 mt-1">
-                                  {renderStars(r.rating)}
-                                  <span className="text-[8px] text-muted-foreground uppercase font-mono">{new Date(r.createdAt).toLocaleDateString()}</span>
-                               </div>
-                            </div>
-                          </div>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-normal pl-8 italic">
-                          &ldquo;{r.comment}&rdquo;
-                        </p>
-                      </div>
-                    ))
                   ) : (
-                    <div className="text-center py-6">
-                       <Clock size={28} className="text-stone-300 dark:text-stone-700 mx-auto mb-2" />
-                       <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Aucun avis pour l&apos;instant</p>
-                    </div>
+                    <span className="inline-flex items-center gap-1 text-[#8C6542] font-medium">
+                      <Sparkles size={13} /> Nouveau rituel
+                    </span>
                   )}
                 </div>
+
+                <Separator className="bg-stone-200/60 dark:bg-stone-800/60" />
+
+                <div className="space-y-1.5">
+                  <h3 className="text-[10px] uppercase font-semibold tracking-widest text-muted-foreground">Description & Actifs</h3>
+                  <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-light">
+                    {cleanCatalogIntro(product.description)}
+                  </p>
+                </div>
+
+                {Array.isArray(product.reviews) && product.reviews.length > 0 && (
+                  <div className="space-y-2.5 pt-2">
+                    <h3 className="text-[10px] uppercase font-semibold tracking-widest text-muted-foreground">Derniers Avis</h3>
+                    <div className="space-y-2">
+                      {product.reviews.slice(0, 2).map((r: any) => (
+                        <div key={r.id} className="p-3 bg-[#FAF8F5] dark:bg-stone-800/40 rounded-2xl border border-stone-200/50 dark:border-stone-800/50 space-y-1.5">
+                          <div className="flex justify-between items-center gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <div className="h-6 w-6 rounded-full bg-stone-900 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                                {(r.user?.name || "C").charAt(0).toUpperCase()}
+                              </div>
+                              <span className="text-xs font-semibold text-foreground truncate">{r.user?.name || "Client vérifié"}</span>
+                            </div>
+                            <span className="text-[11px] font-semibold text-amber-600 shrink-0">★ {r.rating}/5</span>
+                          </div>
+                          {r.comment && <p className="text-xs text-muted-foreground italic line-clamp-2">&ldquo;{r.comment}&rdquo;</p>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Modal Footer/Actions */}
-              <div className="p-6 bg-white dark:bg-stone-900 border-t border-stone-200/60 dark:border-stone-800 flex gap-3">
-                <Button onClick={onClose} variant="outline" className="flex-1 rounded-full h-11 uppercase text-[10px] font-bold tracking-widest border-stone-300 dark:border-stone-700">
-                  Fermer
-                </Button>
-                <Button asChild className="flex-1 rounded-full h-11 bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 uppercase text-[10px] font-bold tracking-widest">
-                  <Link href={`/product/${product.id}`} onClick={onClose} className="flex items-center justify-center gap-1">
-                    <span>Voir en Boutique</span>
-                    <ChevronRight size={14} />
+              <div className="pt-4 border-t border-stone-200/60 dark:border-stone-800/60 flex flex-col sm:flex-row gap-2.5">
+                <Button asChild className="flex-1 h-11 rounded-full bg-stone-950 text-white hover:bg-stone-800 text-xs font-semibold">
+                  <Link href={`/product/${product.id}`} onClick={onClose}>
+                    <span>Voir la fiche complète</span>
+                    <ArrowRight size={14} className="ml-1.5" />
                   </Link>
+                </Button>
+                <Button onClick={onClose} variant="outline" className="h-11 rounded-full px-5 text-xs font-medium">
+                  Fermer
                 </Button>
               </div>
             </div>
-          </>
+          </div>
         )}
-      </motion.div>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 }
+
+export default ProductQuickView

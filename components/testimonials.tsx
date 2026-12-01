@@ -76,7 +76,7 @@ export function Testimonials() {
         </div>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {testimonials.map((item, index) => (
             <motion.div
               key={item.name}
@@ -87,7 +87,7 @@ export function Testimonials() {
                 delay: index * 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex flex-col justify-between p-8 rounded-3xl bg-[#FAF8F5]/80 dark:bg-stone-900/50 border border-stone-200/70 dark:border-stone-800/70 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400/50 hover:-translate-y-1.5"
+              className="flex flex-col justify-between p-6 sm:p-7 lg:p-8 rounded-3xl bg-[#FAF8F5]/80 dark:bg-stone-900/50 border border-stone-200/70 dark:border-stone-800/70 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400/50 hover:-translate-y-1.5"
             >
               <div>
                 {/* Header: Quote Icon & Rating */}
@@ -95,17 +95,21 @@ export function Testimonials() {
                   <div className="text-[#8C6542] dark:text-[#D4A574]">
                     <QuoteDown size={28} />
                   </div>
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} size={14} weight="Filled" className="text-amber-500 fill-amber-500" />
+                  <div
+                    className="flex items-center gap-1"
+                    role="img"
+                    aria-label={`Note : ${item.rating} sur 5 étoiles`}
+                  >
+                    {Array.from({ length: item.rating }).map((_, i) => (
+                      <Star key={i} size={14} weight="Filled" aria-hidden="true" className="text-amber-500 fill-amber-500" />
                     ))}
                   </div>
                 </div>
 
-                {/* Text */}
-                <p className="font-serif italic text-foreground/90 text-base md:text-lg leading-relaxed mb-6 font-normal">
+                {/* Quote Text */}
+                <blockquote className="font-serif italic text-foreground/90 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 font-normal">
                   &ldquo;{item.text}&rdquo;
-                </p>
+                </blockquote>
               </div>
 
               <div>

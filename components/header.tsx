@@ -41,7 +41,8 @@ export function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
     }
-    window.addEventListener("scroll", handleScroll)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -52,30 +53,30 @@ export function Header() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 pt-[env(safe-area-inset-top)]",
           !shouldBeTransparent
-            ? "bg-[#FAF8F5]/90 dark:bg-[#151210]/90 backdrop-blur-xl shadow-sm border-b border-stone-200/60 dark:border-stone-800/60"
+            ? "bg-[#FAF8F5]/92 dark:bg-[#151210]/92 backdrop-blur-xl shadow-sm border-b border-stone-200/60 dark:border-stone-800/60"
             : "bg-transparent"
         )}
       >
-        <nav className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <div className="flex items-center justify-between h-18 lg:h-20">
+        <nav aria-label="Navigation principale" className="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] lg:px-6 xl:px-8 max-w-7xl">
+          <div className="flex items-center justify-between gap-2 h-18 lg:h-20">
             {/* Logo */}
-            <div className="flex items-center justify-start lg:flex-1">
-              <Link href="/" className="flex items-center gap-2 z-10 group">
+            <div className="flex items-center justify-start shrink-0 xl:flex-1">
+              <Link href="/" className="flex items-center gap-2 z-10 group py-1">
                 <NextImage
                   src="/images/logo.png"
                   alt="Moomel - Cosmétique Botanique"
                   width={120}
                   height={38}
-                  className="h-8 lg:h-9 w-auto transition-transform duration-300 group-hover:scale-102"
+                  className="h-7 sm:h-8 lg:h-8 xl:h-9 w-auto transition-transform duration-300 group-hover:scale-102"
                   priority
                 />
               </Link>
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-4 xl:gap-8 shrink-0">
               {navLinks.map((link, index) => {
                 const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href))
                 return (
@@ -88,21 +89,22 @@ export function Header() {
                     <Link
                       href={link.href}
                       className={cn(
-                        "text-sm font-medium transition-colors relative py-1 tracking-wide",
+                        "text-[13px] xl:text-sm font-medium transition-colors relative py-2 tracking-wide whitespace-nowrap",
                         isActive 
                           ? (!shouldBeTransparent ? "text-[#8C6542] dark:text-[#D4A574]" : "text-white")
                           : (!shouldBeTransparent ? "text-foreground/75 hover:text-[#8C6542]" : "text-white/75 hover:text-white")
                       )}
                     >
                       {link.label}
-                      <motion.span 
-                        layoutId="nav-underline"
-                        className={cn(
-                          "absolute bottom-0 left-0 h-[2px] rounded-full transition-all duration-300",
-                          isActive ? "w-full" : "w-0",
-                          !shouldBeTransparent ? "bg-[#8C6542] dark:bg-[#D4A574]" : "bg-white"
-                        )} 
-                      />
+                      {isActive && (
+                        <motion.span 
+                          layoutId="nav-underline"
+                          className={cn(
+                            "absolute bottom-0 inset-x-0 h-[2px] rounded-full",
+                            !shouldBeTransparent ? "bg-[#8C6542] dark:bg-[#D4A574]" : "bg-white"
+                          )} 
+                        />
+                      )}
                     </Link>
                   </motion.div>
                 )
@@ -110,7 +112,7 @@ export function Header() {
             </div>
 
             {/* Right Section: Actions */}
-            <div className="flex items-center justify-end gap-1.5 lg:gap-2.5 lg:flex-1">
+            <div className="flex items-center justify-end gap-1 sm:gap-1.5 xl:gap-2.5 shrink-0 xl:flex-1">
               {/* Desktop Search */}
               <div className="hidden lg:flex items-center">
                 <Button
@@ -129,43 +131,45 @@ export function Header() {
                 </Button>
               </div>
 
-              {/* Notification Bell */}
-              <div className="hidden lg:flex items-center">
-                <NotificationBell />
-              </div>
+              {/* Notification Bell (only when signed in) */}
+              {session?.user && (
+                <div className="hidden lg:flex items-center">
+                  <NotificationBell transparent={shouldBeTransparent} />
+                </div>
+              )}
 
               {/* Wishlist Link */}
               <div className="hidden lg:flex items-center">
-                <Link href="/account/wishlist">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Soins favoris"
-                    className={cn(
-                      "rounded-full h-10 w-10 transition-all",
-                      !shouldBeTransparent 
-                        ? "hover:bg-stone-200/50 text-foreground" 
-                        : "text-white hover:bg-white/20"
-                    )}
-                  >
-                    <Heart size={19} />
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Cart Link with Badge */}
-              <Link href="/cart">
                 <Button
+                  asChild
                   variant="ghost"
                   size="icon"
-                  aria-label="Panier de soins"
                   className={cn(
-                    "relative rounded-full h-10 w-10 transition-colors",
+                    "rounded-full h-10 w-10 transition-all",
                     !shouldBeTransparent 
                       ? "hover:bg-stone-200/50 text-foreground" 
                       : "text-white hover:bg-white/20"
                   )}
                 >
+                  <Link href="/account/wishlist" aria-label="Soins favoris">
+                    <Heart size={19} />
+                  </Link>
+                </Button>
+              </div>
+
+              {/* Cart Link with Badge */}
+              <Button
+                asChild
+                variant="ghost"
+                size="icon"
+                className={cn(
+                  "relative rounded-full h-11 w-11 lg:h-10 lg:w-10 transition-colors",
+                  !shouldBeTransparent 
+                    ? "hover:bg-stone-200/50 text-foreground" 
+                    : "text-white hover:bg-white/20"
+                )}
+              >
+                <Link href="/cart" aria-label="Panier de soins">
                   <Bag2 size={20} />
                   {totalItems > 0 && (
                     <motion.span
@@ -173,7 +177,7 @@ export function Header() {
                       initial={{ scale: 0.8 }}
                       animate={{ scale: 1 }}
                       className={cn(
-                        "absolute -top-1 -right-1 h-5 w-5 rounded-full text-[10px] flex items-center justify-center font-bold shadow-md",
+                        "absolute -top-0.5 -right-0.5 h-5 min-w-5 px-1 rounded-full text-[10px] flex items-center justify-center font-bold shadow-md",
                         !shouldBeTransparent 
                           ? "bg-[#8C6542] text-white" 
                           : "bg-white text-stone-950"
@@ -182,15 +186,15 @@ export function Header() {
                       {totalItems}
                     </motion.span>
                   )}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
 
               {/* User Account / Profile */}
               <div className="hidden lg:flex items-center">
                 {session?.user ? (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="relative h-10 w-10 rounded-full p-0 overflow-hidden border border-stone-300 dark:border-stone-700">
+                      <Button variant="ghost" aria-label="Menu du compte" className="relative h-10 w-10 rounded-full p-0 overflow-hidden border border-stone-300 dark:border-stone-700">
                         <Avatar className="h-full w-full">
                           <AvatarImage src={session.user.image || ""} alt={session.user.name || "Client"} />
                           <AvatarFallback className="bg-[#8C6542]/10 text-[#8C6542] uppercase font-bold text-xs">
@@ -270,16 +274,17 @@ export function Header() {
                     </DropdownMenuContent>
                   </DropdownMenu>
                 ) : (
-                  <Link href="/account">
-                    <Button className={cn(
-                      "rounded-full px-5 py-2 text-xs font-medium tracking-wider uppercase transition-all shadow-sm",
+                  <Button
+                    asChild
+                    className={cn(
+                      "rounded-full px-3.5 xl:px-5 h-10 text-[11px] xl:text-xs font-medium tracking-wider uppercase transition-all shadow-sm whitespace-nowrap",
                       !shouldBeTransparent 
                         ? "bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-100" 
                         : "bg-white text-stone-950 hover:bg-white/90"
-                    )}>
-                      Connexion
-                    </Button>
-                  </Link>
+                    )}
+                  >
+                    <Link href="/account">Connexion</Link>
+                  </Button>
                 )}
               </div>
 
@@ -288,14 +293,14 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="Rechercher"
+                  aria-label="Rechercher un soin"
                   onClick={() => setIsSearchOpen(true)}
                   className={cn(
-                    "rounded-full h-9 w-9",
+                    "rounded-full h-11 w-11",
                     !shouldBeTransparent ? "text-foreground" : "text-white"
                   )}
                 >
-                  <Search size={18} />
+                  <Search size={19} />
                 </Button>
               </div>
 
@@ -304,9 +309,11 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="Menu"
+                  aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+                  aria-expanded={isMenuOpen}
+                  aria-controls="mobile-navigation-drawer"
                   className={cn(
-                    "rounded-full h-9 w-9", 
+                    "rounded-full h-11 w-11", 
                     !shouldBeTransparent || isMenuOpen ? "text-foreground" : "text-white"
                   )}
                   onClick={() => setIsMenuOpen(!isMenuOpen)}

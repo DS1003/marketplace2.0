@@ -37,7 +37,9 @@
       "price": 7500,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083174/moomel_marketplace/naturecasamance-mousse-nettoyante-hibiscus-150ml.jpg"
+      ],
       "source_pdf_page": 5,
       "source_notes": "Nom et format relevés dans le catalogue."
     },
@@ -62,7 +64,9 @@
       "price": 4000,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083176/moomel_marketplace/naturecasamance-masque-exfoliant-3-en-1-baobab-sidr-30g.jpg"
+      ],
       "source_pdf_page": 5,
       "source_notes": "Le catalogue indique un sachet de 30 g."
     },
@@ -90,7 +94,9 @@
       "price": 7000,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083180/moomel_marketplace/naturecasamance-huile-regeneratrice-baobab-madd-50ml.jpg"
+      ],
       "source_pdf_page": 5,
       "source_notes": "Le catalogue présente aussi cette référence dans les rituels botaniques (p. 7) et capillaires (p. 10). Dédupliquée pour le catalogue commercial."
     },
@@ -118,7 +124,9 @@
       "price": 8500,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083184/moomel_marketplace/naturecasamance-creme-nectar-soin-visage-100ml.jpg"
+      ],
       "source_pdf_page": 5,
       "source_notes": "Nom commercial « Crème nectar » relevé dans le catalogue."
     },
@@ -143,7 +151,9 @@
       "price": 9000,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083179/moomel_marketplace/naturecasamance-baume-hydratation-intense-175ml.jpg"
+      ],
       "source_pdf_page": 6,
       "source_notes": ""
     },
@@ -168,7 +178,9 @@
       "price": 9000,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083170/moomel_marketplace/naturecasamance-baume-eclat-175ml.jpg"
+      ],
       "source_pdf_page": 6,
       "source_notes": ""
     },
@@ -193,7 +205,9 @@
       "price": 9000,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083183/moomel_marketplace/naturecasamance-baume-nectar-175ml.jpg"
+      ],
       "source_pdf_page": 6,
       "source_notes": ""
     },
@@ -218,7 +232,9 @@
       "price": 9000,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083168/moomel_marketplace/naturecasamance-baume-apaisant-175ml.jpg"
+      ],
       "source_pdf_page": 6,
       "source_notes": ""
     },
@@ -246,7 +262,9 @@
       "price": 7000,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083177/moomel_marketplace/naturecasamance-elixir-botanique-50ml.jpg"
+      ],
       "source_pdf_page": 7,
       "source_notes": "Présenté en p. 7 et en p. 11 (rituel homme)."
     },
@@ -274,7 +292,9 @@
       "price": 7000,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083182/moomel_marketplace/naturecasamance-huile-baobab-aloe-vera-vit-e-50ml.jpg"
+      ],
       "source_pdf_page": 7,
       "source_notes": "Nom repris tel qu'il apparaît dans le catalogue."
     },
@@ -750,7 +770,9 @@
       "price": 8500,
       "currency": "XOF",
       "stock": null,
-      "images": [],
+      "images": [
+        "https://res.cloudinary.com/da1dmwqhb/image/upload/f_auto,q_auto/v1796083172/moomel_marketplace/naturecasamance-fluide-homme-100ml.jpg"
+      ],
       "source_pdf_page": 11,
       "source_notes": ""
     },

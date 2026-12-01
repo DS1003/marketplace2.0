@@ -1,21 +1,20 @@
 "use client"
 
 import { useState, useMemo, useRef, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { useSession } from "next-auth/react"
 import NextImage from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import {
-    Search, Filter, SliderHorizontal, ChevronDown, ChevronLeft, ChevronRight,
+    Search, SliderHorizontal, ChevronLeft, ChevronRight,
     Heart, Bag2, Star, ShieldCheck, Location, Leaf, Box, MedalStar,
-    ArrowRight, X, Eye, Sparkles, RotateLeft, MessageCircle, Check,
+    ArrowRight, X, Eye, Sparkles, RotateLeft, MessageCircle,
     Grid, Grid2, Tag
 } from "reicon-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
 import { Slider } from "@/components/ui/slider"
 import { Separator } from "@/components/ui/separator"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -28,11 +27,11 @@ import {
     SheetDescription,
 } from "@/components/ui/sheet"
 
-import { Newsletter } from "@/components/newsletter"
 import { FadeContent } from "@/components/ui/fade-content"
 import { useCart } from "@/providers/cart-provider"
+import { toggleWishlist } from "@/lib/actions/wishlist"
 import { toast } from "sonner"
-import { formatPrice, cn } from "@/lib/utils"
+import { formatPrice, cleanCatalogIntro, cn } from "@/lib/utils"
 
 // 1. Normalized Category Hierarchy
 export const CANONICAL_CATEGORIES = [
@@ -95,10 +94,10 @@ export const extractProductTags = (p: any): string[] => {
 }
 
 export const parseCleanDescription = (rawDesc: string = "") => {
-    if (!rawDesc) return { intro: "Formulation botanique vivante et artisanale, inspirée du patrimoine végétal sénégalais.", format: "", scent: "" }
-
-    const firstTagIndex = rawDesc.search(/\[(Spécifications|Actifs|Bienfaits|Provenance|Rituel)/i)
-    const intro = firstTagIndex !== -1 ? rawDesc.substring(0, firstTagIndex).trim() : rawDesc.trim()
+    const intro = cleanCatalogIntro(
+        rawDesc,
+        "Formulation botanique vivante et artisanale, inspirée du patrimoine végétal sénégalais."
+    )
 
     const formatMatch = rawDesc.match(/Format:\s*([^•\n\r\[]+)/i)
     const format = formatMatch ? formatMatch[1].trim() : ""
@@ -107,7 +106,7 @@ export const parseCleanDescription = (rawDesc: string = "") => {
     const scent = scentMatch ? scentMatch[1].trim() : ""
 
     return {
-        intro: intro || rawDesc,
+        intro,
         format,
         scent
     }
@@ -116,27 +115,45 @@ export const parseCleanDescription = (rawDesc: string = "") => {
 export default function MarketplaceClient({
     initialProducts,
     initialSellers,
-    initialCategory = "Tous les soins"
+    initialCategory = "Tous les soins",
+    initialTag = "",
+    initialQuery = "",
+    pageTitle = "La Boutique",
+    pageHighlight = "Botanique",
+    pageSubtitle = "Soins botaniques vivants nés de la flore sauvage de Casamance. Formulations pures, saines et pressées à froid pour magnifier l'éclat de votre peau.",
+    defaultSort = "preserve",
 }: {
     initialProducts: any[],
     initialSellers: any[],
-    initialCategory?: string
+    initialCategory?: string,
+    initialTag?: string,
+    initialQuery?: string,
+    pageTitle?: string,
+    pageHighlight?: string,
+    pageSubtitle?: string,
+    defaultSort?: string,
 }) {
-    // 1. Data consolidation & Normalization
+    const router = useRouter()
+    const { data: session } = useSession()
+
+    // 1. Data consolidation & Normalization (real ratings, reviews & wishlist state)
     const productsList = useMemo(() => {
-        return initialProducts.map((p: any, i: number) => {
+        return initialProducts.map((p: any, idx: number) => {
             const cat = normalizeCategory(p.category?.name)
-            const tags = extractProductTags(p)
-            const parsed = parseCleanDescription(p.description)
+            const parsed = parseCleanDescription(p.description || "")
+            const tags = extractProductTags({ ...p, description: parsed.intro })
             return {
                 id: p.id,
+                orderIndex: idx,
                 name: p.name,
-                price: p.price ?? null,
-                rating: 4.9,
-                reviews: (i * 17) % 90 + 10,
+                price: typeof p.price === "number" && p.price > 0 ? p.price : null,
+                stock: p.stock ?? 0,
+                rating: p.avgRating || 0,
+                reviews: p.reviewCount || 0,
+                isWishlisted: Boolean(p.isWishlisted),
                 seller: p.shop?.name || "Maison Moomel",
                 shopId: p.shop?.id || p.shopId || "",
-                location: (p.shop?.name || "").includes("NatureCasamance") || (p.shop?.name || "").includes("Casamance") ? "Casamance, Sénégal" : "Casamance, Sénégal",
+                location: "Casamance, Sénégal",
                 hasRealImage: Array.isArray(p.images) && p.images.length > 0 && !!p.images[0],
                 image: p.images?.[0] || "",
                 organic: true,
@@ -219,16 +236,34 @@ export default function MarketplaceClient({
     }, [initialCategory])
 
     const [activeCategory, setActiveCategory] = useState<string>(resolvedInitialCat)
-    const [selectedTags, setSelectedTags] = useState<string[]>([])
+    const [selectedTags, setSelectedTags] = useState<string[]>(initialTag ? [initialTag] : [])
     const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false)
     const [priceRange, setPriceRange] = useState<[number, number]>([0, maxPrice])
-    const [searchQuery, setSearchQuery] = useState("")
+    const [searchQuery, setSearchQuery] = useState(initialQuery)
     const [selectedProduct, setSelectedProduct] = useState<typeof productsList[0] | null>(null)
-    const [sortBy, setSortBy] = useState<string>("popular")
+    const [sortBy, setSortBy] = useState<string>(defaultSort)
     const [quickFilter, setQuickFilter] = useState<"all" | "quote" | "priced" | "bio">("all")
     const [selectedBrands, setSelectedBrands] = useState<string[]>([])
-    const [wishlistIds, setWishlistIds] = useState<string[]>([])
+    const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
+        initialProducts.filter((p: any) => p.isWishlisted).map((p: any) => p.id)
+    )
     const [gridCols, setGridCols] = useState<3 | 4>(4)
+
+    useEffect(() => {
+        setActiveCategory(resolvedInitialCat)
+    }, [resolvedInitialCat])
+
+    useEffect(() => {
+        if (initialTag) setSelectedTags([initialTag])
+    }, [initialTag])
+
+    useEffect(() => {
+        if (initialQuery !== undefined) setSearchQuery(initialQuery)
+    }, [initialQuery])
+
+    useEffect(() => {
+        setPriceRange([0, maxPrice])
+    }, [maxPrice])
 
     // Ribbon horizontal scroll management
     const categoryScrollRef = useRef<HTMLDivElement>(null)
@@ -279,7 +314,10 @@ export default function MarketplaceClient({
                 product.category.toLowerCase().includes(q) ||
                 product.description.toLowerCase().includes(q)
             
-            const matchesPrice = product.price === null || (product.price >= priceRange[0] && product.price <= priceRange[1])
+            const isPriceFiltered = priceRange[0] > 0 || priceRange[1] < maxPrice
+            const matchesPrice = isPriceFiltered
+                ? typeof product.price === "number" && product.price >= priceRange[0] && product.price <= priceRange[1]
+                : product.price === null || (product.price >= priceRange[0] && product.price <= priceRange[1])
             
             const matchesQuick = 
                 quickFilter === "all" ? true :
@@ -293,6 +331,9 @@ export default function MarketplaceClient({
         })
 
         return list.sort((a, b) => {
+            if (sortBy === "preserve") {
+                return a.orderIndex - b.orderIndex
+            }
             if (sortBy === "price-asc") {
                 if (a.price === null) return 1
                 if (b.price === null) return -1
@@ -311,7 +352,7 @@ export default function MarketplaceClient({
             }
             return b.reviews - a.reviews
         })
-    }, [productsList, activeCategory, selectedTags, searchQuery, priceRange, quickFilter, selectedBrands, sortBy])
+    }, [productsList, activeCategory, selectedTags, searchQuery, priceRange, maxPrice, quickFilter, selectedBrands, sortBy])
 
     // Active filter counter for badge
     const activeFiltersCount = useMemo(() => {
@@ -348,13 +389,27 @@ export default function MarketplaceClient({
         toast.success(`${product.name} ajouté à votre rituel.`)
     }
 
-    const toggleFavorite = (productId: string, e: React.MouseEvent) => {
+    const toggleFavorite = async (productId: string, e: React.MouseEvent) => {
         e.preventDefault()
         e.stopPropagation()
-        setWishlistIds(prev => 
-            prev.includes(productId) ? prev.filter(id => id !== productId) : [...prev, productId]
-        )
-        toast.success(wishlistIds.includes(productId) ? "Retiré des favoris" : "Ajouté à vos favoris")
+        if (!session) {
+            toast.error("Veuillez vous connecter pour enregistrer vos favoris.")
+            router.push("/account")
+            return
+        }
+        try {
+            const res = await toggleWishlist(productId)
+            if (res.success) {
+                setWishlistIds(prev =>
+                    res.isWishlisted ? [...prev, productId] : prev.filter(id => id !== productId)
+                )
+                toast.success(res.isWishlisted ? "Ajouté à vos favoris" : "Retiré des favoris")
+            } else {
+                toast.error(res.error || "Une erreur est survenue")
+            }
+        } catch {
+            toast.error("Une erreur est survenue")
+        }
     }
 
     const resetFilters = () => {
@@ -364,7 +419,7 @@ export default function MarketplaceClient({
         setPriceRange([0, maxPrice])
         setQuickFilter("all")
         setSelectedBrands([])
-        setSortBy("popular")
+        setSortBy(defaultSort)
     }
 
     const toggleTag = (tagId: string) => {
@@ -373,39 +428,46 @@ export default function MarketplaceClient({
         )
     }
 
-    return (
-        <div className="min-h-screen bg-[#FAF8F5] text-stone-900 selection:bg-amber-100 selection:text-amber-900 transition-colors">
+    const quoteCount = useMemo(() => productsList.filter(p => p.price === null).length, [productsList])
+    const pricedCount = useMemo(() => productsList.filter(p => typeof p.price === "number" && p.price > 0).length, [productsList])
 
-            {/* 1️⃣ Editorial Header Section — 2026 Minimalist Luxury */}
-            <header className="pt-24 pb-8 md:pt-32 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    return (
+        <div className="min-h-dvh bg-[#FAF8F5] text-stone-900 selection:bg-amber-100 selection:text-amber-900 transition-colors">
+
+            {/* 1️⃣ Editorial Header Section — Mobile-First Luxury */}
+            <header className="pt-22 pb-6 sm:pt-28 md:pt-32 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                 <FadeContent blur={true} duration={0.6}>
                     <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-                        <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.25em] text-[#8C6542] dark:text-[#D4A574] mb-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20">
-                            <Sparkles size={13} className="text-[#8C6542]" /> 
-                            Haute Cosmétique Botanique • Terroir de Casamance
+                        <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#8C6542] dark:text-[#D4A574] mb-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20 max-w-full">
+                            <Sparkles size={13} className="text-[#8C6542] shrink-0" /> 
+                            <span className="truncate">Haute Cosmétique Botanique • Casamance</span>
                         </span>
                         
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-foreground mb-4 font-serif leading-[1.12]">
-                            La Boutique <span className="italic font-normal text-[#8C6542] dark:text-[#D4A574]">Botanique</span>
+                        <h1 className="text-[clamp(2.1rem,4.5vw+0.9rem,3.75rem)] font-light tracking-tight text-foreground mb-3.5 font-serif leading-[1.12] text-balance">
+                            {pageTitle} <span className="italic font-normal text-[#8C6542] dark:text-[#D4A574]">{pageHighlight}</span>
                         </h1>
                         
-                        <p className="text-muted-foreground text-xs sm:text-sm md:text-base max-w-xl font-light leading-relaxed mb-8">
-                            Soins botaniques vivants nés de la flore sauvage de Casamance. Formulations pures, saines et pressées à froid pour magnifier l&apos;éclat de votre peau.
+                        <p className="text-muted-foreground text-xs sm:text-sm md:text-base max-w-xl font-light leading-relaxed mb-7">
+                            {pageSubtitle}
                         </p>
 
-                        {/* Minimalist Search Capsule */}
+                        {/* Minimalist Search Capsule (16px on mobile to prevent iOS Safari zoom) */}
                         <div className="relative w-full max-w-xl">
                             <Search size={18} className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-muted-foreground/60 pointer-events-none" />
                             <Input
-                                placeholder="Rechercher un rituel, un actif (baobab, touloucouna, hibiscus...)"
-                                className="w-full pl-11 sm:pl-12 pr-10 h-12 md:h-13 rounded-full border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 text-xs sm:text-sm placeholder:text-muted-foreground/60 focus:border-stone-950 dark:focus:border-stone-100 focus:ring-0 transition-colors shadow-xs"
+                                type="search"
+                                inputMode="search"
+                                aria-label="Rechercher un soin ou un actif"
+                                placeholder="Rechercher un soin, un actif (baobab, hibiscus...)"
+                                className="w-full pl-11 sm:pl-12 pr-12 h-12 md:h-13 rounded-full border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 text-base sm:text-sm placeholder:text-muted-foreground/60 focus:border-stone-950 dark:focus:border-stone-100 focus:ring-0 transition-colors shadow-xs"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
                             {searchQuery && (
                                 <button
+                                    type="button"
                                     onClick={() => setSearchQuery("")}
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 cursor-pointer transition-colors"
+                                    className="absolute right-1.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
                                     aria-label="Effacer la recherche"
                                 >
                                     <X size={16} />
@@ -415,12 +477,12 @@ export default function MarketplaceClient({
                     </div>
 
                     {/* Smooth Horizontal Category Ribbon */}
-                    <div className="relative mt-8 max-w-6xl mx-auto px-2 sm:px-4">
+                    <div className="relative mt-7 max-w-6xl mx-auto px-1 sm:px-4">
                         <button
                             type="button"
                             onClick={() => scrollCategories("left")}
                             className={cn(
-                                "absolute -left-1 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md flex items-center justify-center text-foreground hover:bg-stone-950 hover:text-white dark:hover:bg-white dark:hover:text-stone-950 transition-all cursor-pointer",
+                                "hidden sm:flex absolute -left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md items-center justify-center text-foreground hover:bg-stone-950 hover:text-white dark:hover:bg-white dark:hover:text-stone-950 transition-all cursor-pointer",
                                 !canScrollLeft && "opacity-0 pointer-events-none"
                             )}
                             aria-label="Faire défiler à gauche"
@@ -429,14 +491,14 @@ export default function MarketplaceClient({
                         </button>
 
                         <div className={cn(
-                            "pointer-events-none absolute left-3 top-0 bottom-0 w-8 sm:w-12 z-10 bg-gradient-to-r from-[#FAF8F5] dark:from-stone-950 to-transparent transition-opacity duration-300",
+                            "pointer-events-none absolute left-1 sm:left-3 top-0 bottom-0 w-6 sm:w-12 z-10 bg-gradient-to-r from-[#FAF8F5] dark:from-stone-950 to-transparent transition-opacity duration-300",
                             canScrollLeft ? "opacity-100" : "opacity-0"
                         )} />
 
                         <div 
                             ref={categoryScrollRef}
                             onScroll={checkScrollability}
-                            className="flex overflow-x-auto pb-1.5 gap-2 hide-scrollbar scroll-smooth w-full px-2"
+                            className="flex overflow-x-auto pb-1.5 gap-2 hide-scrollbar scroll-smooth w-full px-1 sm:px-2"
                             style={{
                                 scrollbarWidth: "none",
                                 msOverflowStyle: "none",
@@ -452,7 +514,7 @@ export default function MarketplaceClient({
                                             type="button"
                                             onClick={() => setActiveCategory(category)}
                                             className={cn(
-                                                "group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs md:text-sm font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer",
+                                                "group inline-flex items-center gap-2 rounded-full px-4 min-h-11 text-xs md:text-sm font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer",
                                                 isActive
                                                     ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950 shadow-sm"
                                                     : "bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-800 hover:border-stone-400"
@@ -474,7 +536,7 @@ export default function MarketplaceClient({
                         </div>
 
                         <div className={cn(
-                            "pointer-events-none absolute right-3 top-0 bottom-0 w-8 sm:w-12 z-10 bg-gradient-to-l from-[#FAF8F5] dark:from-stone-950 to-transparent transition-opacity duration-300",
+                            "pointer-events-none absolute right-1 sm:right-3 top-0 bottom-0 w-6 sm:w-12 z-10 bg-gradient-to-l from-[#FAF8F5] dark:from-stone-950 to-transparent transition-opacity duration-300",
                             canScrollRight ? "opacity-100" : "opacity-0"
                         )} />
 
@@ -482,7 +544,7 @@ export default function MarketplaceClient({
                             type="button"
                             onClick={() => scrollCategories("right")}
                             className={cn(
-                                "absolute -right-1 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md flex items-center justify-center text-foreground hover:bg-stone-950 hover:text-white dark:hover:bg-white dark:hover:text-stone-950 transition-all cursor-pointer",
+                                "hidden sm:flex absolute -right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md items-center justify-center text-foreground hover:bg-stone-950 hover:text-white dark:hover:bg-white dark:hover:text-stone-950 transition-all cursor-pointer",
                                 !canScrollRight && "opacity-0 pointer-events-none"
                             )}
                             aria-label="Faire défiler à droite"
@@ -493,16 +555,17 @@ export default function MarketplaceClient({
                 </FadeContent>
             </header>
 
-            {/* 2️⃣ Ergonomic Action Toolbar with Botanical Tags */}
-            <div className="sticky top-16 md:top-20 z-30 bg-[#FAF8F5]/90 dark:bg-stone-950/90 backdrop-blur-xl border-y border-stone-200/60 dark:border-stone-800/60 py-3 px-4 sm:px-6 lg:px-8 space-y-2.5">
-                <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            {/* 2️⃣ Ergonomic Sticky Action Toolbar (exact header height offset: top-18 on <lg, top-20 on lg+) */}
+            <div className="sticky top-18 lg:top-20 z-30 bg-[#FAF8F5]/92 dark:bg-stone-950/92 backdrop-blur-xl border-y border-stone-200/60 dark:border-stone-800/60 py-2.5 px-4 sm:px-6 lg:px-8 space-y-2">
+                <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
                     
-                    {/* Left: Quick chips */}
-                    <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar py-0.5">
+                    {/* Left: Scrollable Quick chips */}
+                    <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar py-0.5 min-w-0 flex-1">
                         <button
+                            type="button"
                             onClick={() => setQuickFilter("all")}
                             className={cn(
-                                "px-3.5 py-1.5 rounded-full text-xs font-medium transition-all shrink-0 cursor-pointer",
+                                "px-3.5 min-h-10 rounded-full text-xs font-medium transition-all shrink-0 cursor-pointer",
                                 quickFilter === "all"
                                     ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950"
                                     : "bg-white dark:bg-stone-900 text-muted-foreground border border-stone-200/80 dark:border-stone-800 hover:text-foreground"
@@ -512,54 +575,41 @@ export default function MarketplaceClient({
                         </button>
 
                         <button
-                            onClick={() => setQuickFilter("quote")}
-                            className={cn(
-                                "px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
-                                quickFilter === "quote"
-                                    ? "bg-[#8C6542] text-white"
-                                    : "bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574] border border-[#8C6542]/20 hover:bg-[#8C6542]/20"
-                            )}
-                        >
-                            <Sparkles size={13} />
-                            Collection 2026-2027 ({productsList.filter(p => p.price === null).length})
-                        </button>
-
-                        <button
+                            type="button"
                             onClick={() => setQuickFilter("priced")}
                             className={cn(
-                                "px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
+                                "px-3.5 min-h-10 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
                                 quickFilter === "priced"
                                     ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950"
                                     : "bg-white dark:bg-stone-900 text-muted-foreground border border-stone-200/80 dark:border-stone-800 hover:text-foreground"
                             )}
                         >
                             <Bag2 size={13} />
-                            Tarif immédiat ({productsList.filter(p => typeof p.price === "number").length})
+                            Tarif direct ({pricedCount})
                         </button>
 
                         <button
-                            onClick={() => setQuickFilter("bio")}
+                            type="button"
+                            onClick={() => setQuickFilter("quote")}
                             className={cn(
-                                "px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
-                                quickFilter === "bio"
-                                    ? "bg-emerald-800 text-white"
-                                    : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100"
+                                "px-3.5 min-h-10 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
+                                quickFilter === "quote"
+                                    ? "bg-[#8C6542] text-white"
+                                    : "bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574] border border-[#8C6542]/20 hover:bg-[#8C6542]/20"
                             )}
                         >
-                            <Leaf size={13} />
-                            100% Bio
+                            <Sparkles size={13} />
+                            Sur devis ({quoteCount})
                         </button>
                     </div>
 
                     {/* Right: Filter Drawer Trigger, Sort Dropdown & Density Toggle */}
-                    <div className="flex items-center gap-2.5 ml-auto">
-                        
-                        {/* Filter Drawer Trigger */}
+                    <div className="flex items-center gap-2 shrink-0">
                         <Button
                             variant="outline"
                             size="sm"
                             onClick={() => setIsFilterSheetOpen(true)}
-                            className="h-9 rounded-full border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 text-xs font-semibold px-3.5 hover:border-foreground transition-all cursor-pointer gap-1.5"
+                            className="h-10 rounded-full border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 text-xs font-semibold px-3.5 hover:border-foreground transition-all cursor-pointer gap-1.5"
                         >
                             <SliderHorizontal size={14} className="text-[#8C6542] dark:text-[#D4A574]" />
                             <span>Filtres</span>
@@ -570,26 +620,30 @@ export default function MarketplaceClient({
                             )}
                         </Button>
 
-                        {/* Sort Dropdown */}
-                        <Select value={sortBy} onValueChange={setSortBy}>
-                            <SelectTrigger className="w-[145px] sm:w-[170px] h-9 border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-full px-3 text-xs font-medium">
-                                <SelectValue placeholder="Trier" />
-                            </SelectTrigger>
-                            <SelectContent className="rounded-2xl border-stone-200 dark:border-stone-800">
-                                <SelectItem value="popular">Popularité & Avis</SelectItem>
-                                <SelectItem value="rating">Mieux notés</SelectItem>
-                                <SelectItem value="name-asc">Nom (A - Z)</SelectItem>
-                                <SelectItem value="price-asc">Prix : Croissant</SelectItem>
-                                <SelectItem value="price-desc">Prix : Décroissant</SelectItem>
-                            </SelectContent>
-                        </Select>
+                        <div className="hidden sm:block">
+                            <Select value={sortBy} onValueChange={setSortBy}>
+                                <SelectTrigger aria-label="Trier les soins" className="w-[160px] h-10 border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-full px-3.5 text-xs font-medium">
+                                    <SelectValue placeholder="Trier" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-2xl border-stone-200 dark:border-stone-800">
+                                    <SelectItem value="preserve">Sélection Maison</SelectItem>
+                                    <SelectItem value="popular">Plus commentés</SelectItem>
+                                    <SelectItem value="rating">Mieux notés</SelectItem>
+                                    <SelectItem value="name-asc">Nom (A - Z)</SelectItem>
+                                    <SelectItem value="price-asc">Prix : Croissant</SelectItem>
+                                    <SelectItem value="price-desc">Prix : Décroissant</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
 
-                        {/* Desktop Grid Density Toggle */}
                         <div className="hidden xl:flex items-center border border-stone-200/80 dark:border-stone-800 rounded-full p-0.5 bg-white dark:bg-stone-900">
                             <button
+                                type="button"
+                                aria-label="Grille 3 colonnes"
+                                aria-pressed={gridCols === 3}
                                 onClick={() => setGridCols(3)}
                                 className={cn(
-                                    "p-1.5 rounded-full transition-colors cursor-pointer",
+                                    "p-2 rounded-full transition-colors cursor-pointer",
                                     gridCols === 3 ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950" : "text-muted-foreground hover:text-foreground"
                                 )}
                                 title="Grille aérée (3 colonnes)"
@@ -597,9 +651,12 @@ export default function MarketplaceClient({
                                 <Grid2 size={15} />
                             </button>
                             <button
+                                type="button"
+                                aria-label="Grille 4 colonnes"
+                                aria-pressed={gridCols === 4}
                                 onClick={() => setGridCols(4)}
                                 className={cn(
-                                    "p-1.5 rounded-full transition-colors cursor-pointer",
+                                    "p-2 rounded-full transition-colors cursor-pointer",
                                     gridCols === 4 ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950" : "text-muted-foreground hover:text-foreground"
                                 )}
                                 title="Grille dense (4 colonnes)"
@@ -610,17 +667,18 @@ export default function MarketplaceClient({
                     </div>
                 </div>
 
-                {/* Botanical Tags Row */}
-                <div className="max-w-7xl mx-auto pt-2 border-t border-stone-200/50 dark:border-stone-800/50 flex items-center gap-2 overflow-x-auto hide-scrollbar py-0.5">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-[#8C6542] dark:text-[#D4A574] uppercase tracking-wider shrink-0 mr-1">
+                {/* Botanical Tags Row (visible from md+ so mobile sticky bar stays sleek; accessible inside Filter Sheet on mobile) */}
+                <div className="hidden md:flex max-w-7xl mx-auto pt-2 border-t border-stone-200/50 dark:border-stone-800/50 items-center gap-2 overflow-x-auto hide-scrollbar py-0.5">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#8C6542] dark:text-[#D4A574] uppercase tracking-wider shrink-0 mr-1">
                         <Tag size={13} />
                         <span>Actifs :</span>
                     </div>
 
                     <button
+                        type="button"
                         onClick={() => setSelectedTags([])}
                         className={cn(
-                            "px-2.5 py-1 rounded-full text-[11px] font-medium transition-all shrink-0 cursor-pointer",
+                            "px-3 min-h-8 rounded-full text-[11px] font-medium transition-all shrink-0 cursor-pointer",
                             selectedTags.length === 0
                                 ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950"
                                 : "bg-white dark:bg-stone-900 text-muted-foreground border border-stone-200/80 dark:border-stone-800 hover:text-foreground"
@@ -636,9 +694,10 @@ export default function MarketplaceClient({
                         return (
                             <button
                                 key={tag.id}
+                                type="button"
                                 onClick={() => toggleTag(tag.id)}
                                 className={cn(
-                                    "px-2.5 py-1 rounded-full text-[11px] font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1.5",
+                                    "px-3 min-h-8 rounded-full text-[11px] font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1.5",
                                     isSelected
                                         ? "bg-[#8C6542] text-white shadow-xs"
                                         : "bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-800 hover:border-[#8C6542]"
@@ -659,7 +718,8 @@ export default function MarketplaceClient({
             </div>
 
             {/* 3️⃣ Main Product Canvas */}
-            <main className="py-10 px-4 sm:px-6 lg:px-8 max-w-[1550px] mx-auto">
+            <section aria-label="Catalogue des soins" className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-[1550px] mx-auto">
+                <h2 className="sr-only">Catalogue des soins botaniques</h2>
                 
                 {/* Result header line with active tags */}
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-3 border-b border-stone-200/60 dark:border-stone-800/60 text-xs text-muted-foreground">
@@ -704,12 +764,12 @@ export default function MarketplaceClient({
                         </Button>
                     </div>
                 ) : (
-                    /* Dynamic Responsive Grid */
+                    /* Dynamic Mobile-First Responsive Grid */
                     <div className={cn(
-                        "grid grid-cols-2 gap-4 sm:gap-6 md:gap-7",
+                        "grid grid-cols-1 min-[380px]:grid-cols-2 gap-4 sm:gap-6 md:gap-7",
                         gridCols === 4 
-                            ? "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4" 
-                            : "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3"
+                            ? "lg:grid-cols-3 xl:grid-cols-4" 
+                            : "lg:grid-cols-3 xl:grid-cols-3"
                     )}>
                         {filteredProducts.map((product, index) => {
                             const isFavorited = wishlistIds.includes(product.id)
@@ -723,53 +783,55 @@ export default function MarketplaceClient({
                                 >
                                     <div className="h-full overflow-hidden border border-stone-200/80 dark:border-stone-800/80 bg-white dark:bg-stone-900/60 hover:border-stone-400 dark:hover:border-stone-600 hover:shadow-xl transition-all duration-500 rounded-3xl flex flex-col group/card relative">
                                         
-                                        {/* Top Card Visual Area */}
-                                        <div className="relative aspect-[4/5] overflow-hidden bg-stone-100 dark:bg-stone-950 border-b border-stone-100 dark:border-stone-800/60">
+                                        {/* Top Card Visual Area (Strict 4:5 Portrait) */}
+                                        <div className="relative aspect-[4/5] overflow-hidden bg-[#FAF8F5] dark:bg-stone-950 border-b border-stone-100 dark:border-stone-800/60">
                                             
-                                            {/* Wishlist Button */}
+                                            {/* Wishlist Button (44x44 touch target) */}
                                             <button
+                                                type="button"
                                                 onClick={(e) => toggleFavorite(product.id, e)}
-                                                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 dark:bg-stone-900/90 backdrop-blur-md flex items-center justify-center text-stone-500 hover:text-red-500 shadow-sm transition-all duration-300 cursor-pointer border border-stone-200/40"
+                                                className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 dark:bg-stone-900/90 backdrop-blur-md flex items-center justify-center text-stone-500 hover:text-red-500 shadow-xs transition-all duration-300 cursor-pointer border border-stone-200/40"
                                                 title={isFavorited ? "Retirer des favoris" : "Ajouter aux favoris"}
-                                                aria-label="Favori"
+                                                aria-label={isFavorited ? "Retirer des favoris" : "Ajouter aux favoris"}
                                             >
                                                 <Heart 
-                                                    size={16} 
+                                                    size={17} 
                                                     weight={isFavorited ? "Filled" : "Outline"}
                                                     className={cn("transition-transform active:scale-125", isFavorited && "text-red-500 fill-red-500")} 
                                                 />
                                             </button>
 
                                             {/* Card Presentation */}
-                                            <div 
-                                                className="w-full h-full cursor-pointer"
-                                                onClick={() => setSelectedProduct(product)}
+                                            <Link 
+                                                href={`/product/${product.id}`}
+                                                className="block w-full h-full"
                                             >
                                                 {product.hasRealImage ? (
                                                     <NextImage
                                                         src={product.image}
                                                         alt={product.name}
                                                         fill
-                                                        className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
-                                                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                                                        className="object-cover object-center transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
+                                                        sizes={
+                                                            gridCols === 3
+                                                                ? "(max-width: 379px) 92vw, (max-width: 1023px) 46vw, 31vw"
+                                                                : "(max-width: 379px) 92vw, (max-width: 1023px) 46vw, (max-width: 1279px) 31vw, 23vw"
+                                                        }
                                                     />
                                                 ) : (
-                                                    <div className="w-full h-full relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F4EFEA] to-[#EAE2D5] dark:from-stone-900 dark:via-stone-950 dark:to-stone-950 flex flex-col justify-between p-4 sm:p-6 text-center group-hover/card:scale-[1.02] transition-transform duration-700 select-none">
-                                                        <div className="absolute inset-3 border border-[#D9CDBA]/50 dark:border-stone-800 rounded-2xl pointer-events-none" />
+                                                    <div className="w-full h-full relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F4EFEA] to-[#EAE2D5] dark:from-stone-900 dark:via-stone-950 dark:to-stone-950 flex flex-col justify-between p-3.5 sm:p-6 text-center group-hover/card:scale-[1.02] transition-transform duration-700 select-none">
+                                                        <div className="absolute inset-2.5 sm:inset-3 border border-[#D9CDBA]/50 dark:border-stone-800 rounded-2xl pointer-events-none" />
 
                                                         {/* Packaging Header */}
-                                                        <div className="relative z-10 flex items-center justify-between w-full">
-                                                            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#8C6542] dark:text-[#D4A574]">
+                                                        <div className="relative z-10 flex items-center justify-between gap-1 w-full pr-10">
+                                                            <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8C6542] dark:text-[#D4A574] truncate">
                                                                 {product.category}
-                                                            </span>
-                                                            <span className="inline-flex items-center gap-1 text-[9px] font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300/40 px-2 py-0.5 rounded-full">
-                                                                <Leaf size={10} /> Bio
                                                             </span>
                                                         </div>
 
                                                         {/* Center Medallion */}
-                                                        <div className="relative z-10 flex flex-col items-center justify-center my-auto py-2">
-                                                            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white dark:bg-stone-900 shadow-md border border-[#8C6542]/30 flex items-center justify-center mb-2.5 p-2 group-hover/card:scale-110 transition-all duration-500 overflow-hidden">
+                                                        <div className="relative z-10 flex flex-col items-center justify-center my-auto py-1.5">
+                                                            <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white dark:bg-stone-900 shadow-md border border-[#8C6542]/30 flex items-center justify-center mb-2 p-2 group-hover/card:scale-110 transition-all duration-500 overflow-hidden">
                                                                 {product.seller === "NatureCasamance" ? (
                                                                     <NextImage
                                                                         src="/images/naturecasamance-logo.png"
@@ -779,35 +841,36 @@ export default function MarketplaceClient({
                                                                         className="object-contain"
                                                                     />
                                                                 ) : (
-                                                                    <Leaf size={22} className="text-[#8C6542]" />
+                                                                    <Leaf size={20} className="text-[#8C6542]" />
                                                                 )}
                                                             </div>
                                                             
-                                                            <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-1">
+                                                            <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-1 truncate max-w-full">
                                                                 {product.seller}
                                                             </span>
 
-                                                            <h4 className="font-serif text-xs sm:text-sm font-normal text-foreground leading-snug line-clamp-2 max-w-[200px] px-1">
+                                                            <p className="font-serif text-xs sm:text-sm font-normal text-foreground leading-snug line-clamp-2 max-w-[200px] px-1">
                                                                 {product.name}
-                                                            </h4>
+                                                            </p>
                                                         </div>
 
                                                         {/* Packaging Bottom Seal */}
                                                         <div className="relative z-10 pt-2 border-t border-[#D9CDBA]/40 dark:border-stone-800 flex items-center justify-between text-[9px] text-muted-foreground">
                                                             <span className="italic font-light">Casamance</span>
                                                             <span className="font-medium tracking-wider uppercase text-[8px] text-[#8C6542] bg-[#8C6542]/10 px-2 py-0.5 rounded-full">
-                                                                Édition Pure
+                                                                100% Bio
                                                             </span>
                                                         </div>
                                                     </div>
                                                 )}
-                                            </div>
+                                            </Link>
 
                                             {/* Hover Quick View Trigger button */}
-                                            <div className="absolute inset-x-4 bottom-4 translate-y-3 opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 transition-all duration-300 ease-out z-10 hidden sm:flex gap-1.5">
+                                            <div className="absolute inset-x-3.5 bottom-3.5 translate-y-2 opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100 transition-all duration-300 ease-out z-10 hidden lg:flex gap-1.5">
                                                 <Button
+                                                    type="button"
                                                     onClick={() => setSelectedProduct(product)}
-                                                    className="w-full bg-white/95 dark:bg-stone-900/95 hover:bg-white text-stone-900 dark:text-stone-100 backdrop-blur-md shadow-md rounded-full h-9 text-xs font-medium gap-1.5 cursor-pointer border border-stone-200/60 dark:border-stone-700"
+                                                    className="w-full bg-white/95 dark:bg-stone-900/95 hover:bg-white text-stone-900 dark:text-stone-100 backdrop-blur-md shadow-md rounded-full h-10 text-xs font-medium gap-1.5 cursor-pointer border border-stone-200/60 dark:border-stone-700"
                                                 >
                                                     <Eye size={14} /> Aperçu rapide
                                                 </Button>
@@ -815,19 +878,19 @@ export default function MarketplaceClient({
                                         </div>
 
                                         {/* Card Info & Details */}
-                                        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3 bg-white dark:bg-stone-900">
+                                        <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-3 bg-white dark:bg-stone-900">
                                             <div className="space-y-1.5">
-                                                <div className="flex items-center justify-between text-[10px] sm:text-[11px]">
-                                                    <span className="font-semibold text-[#8C6542] dark:text-[#D4A574] uppercase tracking-wider text-[9px] sm:text-[10px]">
+                                                <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
+                                                    <span className="font-semibold text-[#8C6542] dark:text-[#D4A574] uppercase tracking-wider text-[9px] sm:text-[10px] truncate">
                                                         {product.category}
                                                     </span>
-                                                    <span className="text-muted-foreground flex items-center gap-0.5 text-[9px]">
+                                                    <span className="hidden sm:flex text-muted-foreground items-center gap-0.5 text-[9px] shrink-0">
                                                         <Location size={11} className="text-[#8C6542]/70" /> Casamance
                                                     </span>
                                                 </div>
 
                                                 <Link href={`/product/${product.id}`} className="block">
-                                                    <h3 className="font-serif text-sm sm:text-base font-normal text-foreground line-clamp-1 hover:text-[#8C6542] transition-colors cursor-pointer">
+                                                    <h3 className="font-serif text-sm sm:text-base font-normal text-foreground line-clamp-2 min-h-[2.5em] leading-snug hover:text-[#8C6542] transition-colors cursor-pointer">
                                                         {product.name}
                                                     </h3>
                                                 </Link>
@@ -838,7 +901,7 @@ export default function MarketplaceClient({
 
                                                 {/* Mini Botanical Tag Chips on Card */}
                                                 {product.tags && product.tags.length > 0 && (
-                                                    <div className="flex flex-wrap gap-1 pt-1">
+                                                    <div className="hidden sm:flex flex-wrap gap-1 pt-1">
                                                         {product.tags.slice(0, 3).map((tag: string) => (
                                                             <span 
                                                                 key={tag}
@@ -851,45 +914,46 @@ export default function MarketplaceClient({
                                                 )}
                                             </div>
 
-                                            {/* Footer Price & CTAs */}
-                                            <div className="pt-3 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between gap-2">
+                                            {/* Footer Price & CTAs (stacks cleanly on narrow cards, side-by-side when spacious) */}
+                                            <div className="pt-3 border-t border-stone-100 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                                                 <div>
                                                     {product.price ? (
-                                                        <div className="flex flex-col">
-                                                            <span className="text-xs sm:text-sm md:text-base font-semibold text-foreground">{formatPrice(product.price)}</span>
-                                                        </div>
+                                                        <span className="text-sm md:text-base font-semibold text-foreground whitespace-nowrap">
+                                                            {formatPrice(product.price)}
+                                                        </span>
                                                     ) : (
-                                                        <div className="flex flex-col">
-                                                            <span className="text-[10px] font-semibold text-[#8C6542] bg-[#8C6542]/10 px-2.5 py-0.5 rounded-full inline-block">
-                                                                Sur devis
-                                                            </span>
-                                                        </div>
+                                                        <span className="text-[10px] font-semibold text-[#8C6542] bg-[#8C6542]/10 px-2.5 py-0.5 rounded-full inline-block">
+                                                            Sur devis
+                                                        </span>
                                                     )}
                                                 </div>
 
-                                                <div className="flex items-center gap-1.5">
+                                                <div className="flex items-center gap-1.5 w-full sm:w-auto">
                                                     {product.price ? (
                                                         <Button
                                                             size="sm"
-                                                            className="rounded-full h-8 px-3 text-xs font-medium bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 transition-all shadow-xs cursor-pointer gap-1.5"
+                                                            aria-label={`Ajouter ${product.name} au panier`}
+                                                            className="flex-1 sm:flex-initial rounded-full h-9 sm:h-9 px-3.5 text-xs font-medium bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 transition-all shadow-xs cursor-pointer gap-1.5"
                                                             onClick={(e) => handleAddToCart(product, e)}
                                                         >
-                                                            <Bag2 size={13} /> <span className="hidden sm:inline">Ajouter</span>
+                                                            <Bag2 size={13} /> <span>Ajouter</span>
                                                         </Button>
                                                     ) : (
                                                         <Button
                                                             size="sm"
                                                             variant="outline"
-                                                            className="rounded-full h-8 px-3 text-xs font-medium border-stone-200 dark:border-stone-700 hover:border-foreground transition-all cursor-pointer gap-1.5"
+                                                            aria-label={`Voir l'aperçu de ${product.name}`}
+                                                            className="flex-1 sm:flex-initial rounded-full h-9 sm:h-9 px-3.5 text-xs font-medium border-stone-200 dark:border-stone-700 hover:border-foreground transition-all cursor-pointer gap-1.5"
                                                             onClick={() => setSelectedProduct(product)}
                                                         >
-                                                            <Sparkles size={13} className="text-[#8C6542]" /> <span className="hidden sm:inline">Rituel</span>
+                                                            <Sparkles size={13} className="text-[#8C6542]" /> <span>Rituel</span>
                                                         </Button>
                                                     )}
                                                     
                                                     <Link
                                                         href={`/product/${product.id}`}
-                                                        className="h-8 w-8 rounded-full border border-stone-200 dark:border-stone-800 text-foreground hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-center transition-colors shrink-0"
+                                                        aria-label={`Consulter la fiche de ${product.name}`}
+                                                        className="h-9 w-9 rounded-full border border-stone-200 dark:border-stone-800 text-foreground hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-center transition-colors shrink-0"
                                                         title="Consulter le soin"
                                                     >
                                                         <ArrowRight size={14} />
@@ -913,69 +977,75 @@ export default function MarketplaceClient({
                         <Button 
                             variant="outline" 
                             onClick={resetFilters}
-                            className="rounded-full px-6 h-10 border-stone-300 dark:border-stone-700 text-xs font-medium hover:border-foreground cursor-pointer mt-2"
+                            className="rounded-full px-6 h-11 border-stone-300 dark:border-stone-700 text-xs font-medium hover:border-foreground cursor-pointer mt-2"
                         >
                             <RotateLeft size={14} className="mr-1.5" /> Afficher tout le catalogue ({productsList.length})
                         </Button>
                     )}
                 </div>
-            </main>
+            </section>
 
             {/* 4️⃣ Slide-Over Filter Drawer (`Sheet`) */}
             <Sheet open={isFilterSheetOpen} onOpenChange={setIsFilterSheetOpen}>
-                <SheetContent side="right" className="w-full sm:max-w-md bg-[#FAF8F5] dark:bg-stone-950 p-0 border-l border-stone-200/80 dark:border-stone-800 flex flex-col justify-between overflow-hidden">
+                <SheetContent side="right" className="w-full sm:max-w-md h-dvh max-h-dvh bg-[#FAF8F5] dark:bg-stone-950 p-0 border-l border-stone-200/80 dark:border-stone-800 flex flex-col justify-between overflow-hidden">
                     
-                    {/* Drawer Header */}
-                    <SheetHeader className="p-6 border-b border-stone-200/70 dark:border-stone-800 bg-white dark:bg-stone-900">
-                        <div className="flex items-center justify-between">
-                            <div>
-                                <SheetTitle className="text-xl font-normal font-serif text-foreground">
-                                    Filtres & Préférences
-                                </SheetTitle>
-                                <SheetDescription className="text-xs text-muted-foreground font-light mt-0.5">
-                                    Affinez votre sélection selon les rituels et actifs botaniques.
-                                </SheetDescription>
-                            </div>
-                            {activeFiltersCount > 0 && (
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={resetFilters}
-                                    className="h-8 text-xs text-[#8C6542] dark:text-[#D4A574] hover:underline flex items-center gap-1 cursor-pointer"
-                                >
-                                    <RotateLeft size={13} /> Réinitialiser
-                                </Button>
-                            )}
-                        </div>
+                    {/* Drawer Header (pr-12 prevents collision with Sheet close X button) */}
+                    <SheetHeader className="p-5 sm:p-6 pr-12 border-b border-stone-200/70 dark:border-stone-800 bg-white dark:bg-stone-900 text-left">
+                        <SheetTitle className="text-xl font-normal font-serif text-foreground">
+                            Filtres & Préférences
+                        </SheetTitle>
+                        <SheetDescription className="text-xs text-muted-foreground font-light mt-0.5">
+                            Affinez votre sélection selon les rituels et actifs botaniques.
+                        </SheetDescription>
                     </SheetHeader>
 
                     {/* Drawer Scrollable Body */}
-                    <div className="p-6 space-y-6 overflow-y-auto hide-scrollbar flex-1">
+                    <div className="p-5 sm:p-6 space-y-6 overflow-y-auto overscroll-contain hide-scrollbar flex-1">
                         
+                        {/* Mobile Sort Selector */}
+                        <div className="sm:hidden space-y-2.5">
+                            <h4 className="font-semibold text-xs uppercase tracking-wider text-foreground">Trier par</h4>
+                            <Select value={sortBy} onValueChange={setSortBy}>
+                                <SelectTrigger aria-label="Trier les soins" className="w-full h-11 border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-2xl px-4 text-sm font-medium">
+                                    <SelectValue placeholder="Trier" />
+                                </SelectTrigger>
+                                <SelectContent className="rounded-2xl border-stone-200 dark:border-stone-800">
+                                    <SelectItem value="preserve">Sélection Maison</SelectItem>
+                                    <SelectItem value="popular">Plus commentés</SelectItem>
+                                    <SelectItem value="rating">Mieux notés</SelectItem>
+                                    <SelectItem value="name-asc">Nom (A - Z)</SelectItem>
+                                    <SelectItem value="price-asc">Prix : Croissant</SelectItem>
+                                    <SelectItem value="price-desc">Prix : Décroissant</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <Separator className="bg-stone-200/60 dark:bg-stone-800/60 mt-4" />
+                        </div>
+
                         {/* Section: Catégories de soins */}
                         <div className="space-y-3">
                             <div className="flex items-center justify-between">
                                 <h4 className="font-semibold text-xs uppercase tracking-wider text-foreground">Catégories de soins</h4>
                                 <span className="text-[10px] text-muted-foreground">{categories.length} catégories</span>
                             </div>
-                            <div className="grid grid-cols-2 gap-1.5">
+                            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2">
                                 {categories.map(cat => {
                                     const isSelected = activeCategory === cat || (activeCategory === "Tous les produits" && cat === "Tous les soins")
                                     const count = categoryCounts[cat] || 0
                                     return (
                                         <button
                                             key={cat}
+                                            type="button"
                                             onClick={() => setActiveCategory(cat)}
                                             className={cn(
-                                                "p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between text-xs",
+                                                "p-3 min-h-11 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 text-xs",
                                                 isSelected
                                                     ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950 border-transparent shadow-xs"
                                                     : "bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 hover:border-stone-400"
                                             )}
                                         >
-                                            <span className="line-clamp-1">{cat}</span>
+                                            <span className="leading-snug">{cat}</span>
                                             <span className={cn(
-                                                "text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-1",
+                                                "text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0",
                                                 isSelected ? "bg-white/20 text-white dark:bg-stone-900/20 dark:text-stone-950" : "bg-stone-100 dark:bg-stone-800 text-muted-foreground"
                                             )}>
                                                 {count}
@@ -996,6 +1066,7 @@ export default function MarketplaceClient({
                                 </h4>
                                 {selectedTags.length > 0 && (
                                     <button
+                                        type="button"
                                         onClick={() => setSelectedTags([])}
                                         className="text-[10px] font-semibold text-[#8C6542] hover:underline cursor-pointer"
                                     >
@@ -1003,7 +1074,7 @@ export default function MarketplaceClient({
                                     </button>
                                 )}
                             </div>
-                            <div className="flex flex-wrap gap-1.5 p-3.5 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800">
+                            <div className="flex flex-wrap gap-2 p-3.5 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-800">
                                 {BOTANICAL_TAGS.map(tag => {
                                     const isChecked = selectedTags.includes(tag.id)
                                     const count = tagCounts[tag.id] || 0
@@ -1011,9 +1082,10 @@ export default function MarketplaceClient({
                                     return (
                                         <button
                                             key={tag.id}
+                                            type="button"
                                             onClick={() => toggleTag(tag.id)}
                                             className={cn(
-                                                "px-2.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5",
+                                                "px-3 min-h-9 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5",
                                                 isChecked
                                                     ? "bg-[#8C6542] text-white shadow-xs"
                                                     : "bg-[#FAF8F5] dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700 hover:border-[#8C6542]"
@@ -1040,9 +1112,10 @@ export default function MarketplaceClient({
                             <h4 className="font-semibold text-xs uppercase tracking-wider text-foreground">Disponibilité & Tarification</h4>
                             <div className="grid grid-cols-2 gap-2 text-xs">
                                 <button
+                                    type="button"
                                     onClick={() => setQuickFilter(quickFilter === "quote" ? "all" : "quote")}
                                     className={cn(
-                                        "p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1",
+                                        "p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1",
                                         quickFilter === "quote"
                                             ? "bg-[#8C6542] text-white border-[#8C6542] shadow-xs"
                                             : "bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 hover:border-stone-400"
@@ -1050,13 +1123,14 @@ export default function MarketplaceClient({
                                 >
                                     <Sparkles size={16} className={quickFilter === "quote" ? "text-white" : "text-[#8C6542]"} />
                                     <span className="font-semibold text-xs leading-tight">Collection 2026-2027</span>
-                                    <span className="text-[10px] opacity-80">Sur devis (35)</span>
+                                    <span className="text-[10px] opacity-80">Sur devis ({quoteCount})</span>
                                 </button>
 
                                 <button
+                                    type="button"
                                     onClick={() => setQuickFilter(quickFilter === "priced" ? "all" : "priced")}
                                     className={cn(
-                                        "p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1",
+                                        "p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1",
                                         quickFilter === "priced"
                                             ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950 border-transparent shadow-xs"
                                             : "bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 hover:border-stone-400"
@@ -1064,7 +1138,7 @@ export default function MarketplaceClient({
                                 >
                                     <Bag2 size={16} />
                                     <span className="font-semibold text-xs leading-tight">Tarifs affichés</span>
-                                    <span className="text-[10px] opacity-80">Commande directe (5)</span>
+                                    <span className="text-[10px] opacity-80">Commande directe ({pricedCount})</span>
                                 </button>
                             </div>
                         </div>
@@ -1114,13 +1188,24 @@ export default function MarketplaceClient({
 
                     </div>
 
-                    {/* Drawer Footer CTA */}
-                    <div className="p-4 border-t border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 flex gap-2">
+                    {/* Drawer Footer CTA (with safe-area bottom inset & clean reset action) */}
+                    <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 flex items-center gap-2.5">
+                        {activeFiltersCount > 0 && (
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={resetFilters}
+                                className="rounded-full h-12 px-4 text-xs font-medium border-stone-200 cursor-pointer shrink-0"
+                            >
+                                <RotateLeft size={14} className="mr-1.5" /> Réinitialiser
+                            </Button>
+                        )}
                         <Button 
+                            type="button"
                             onClick={() => setIsFilterSheetOpen(false)}
                             className="flex-1 bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 rounded-full h-12 text-sm font-medium shadow-md cursor-pointer"
                         >
-                            Afficher les {filteredProducts.length} soins
+                            Afficher ({filteredProducts.length})
                         </Button>
                     </div>
 
@@ -1129,19 +1214,20 @@ export default function MarketplaceClient({
 
             {/* 5️⃣ Quick View Dialog Modal */}
             <Dialog open={!!selectedProduct} onOpenChange={(open) => !open && setSelectedProduct(null)}>
-                <DialogContent className="sm:max-w-[850px] p-0 overflow-hidden rounded-[2.5rem] border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-2xl">
+                <DialogContent className="w-[calc(100vw-1.5rem)] sm:max-w-[850px] max-h-[90dvh] overflow-y-auto md:overflow-hidden p-0 rounded-[1.75rem] sm:rounded-[2.5rem] border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-2xl">
                     <DialogTitle className="sr-only">{selectedProduct?.name}</DialogTitle>
                     {selectedProduct && (
-                        <div className="flex flex-col md:flex-row h-full">
+                        <div className="flex flex-col md:flex-row md:items-stretch">
                             
-                            {/* Visual on the Left */}
-                            <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto min-h-[300px] md:min-h-[460px] bg-stone-100 dark:bg-stone-950">
+                            {/* Visual on the Left (4:5 portrait, never cropped) */}
+                            <div className="relative w-full max-w-[360px] mx-auto md:mx-0 md:max-w-none md:w-[42%] aspect-[4/5] shrink-0 bg-stone-100 dark:bg-stone-950">
                                 {selectedProduct.hasRealImage ? (
                                     <NextImage 
                                         src={selectedProduct.image} 
                                         alt={selectedProduct.name} 
                                         fill 
-                                        className="object-cover" 
+                                        className="object-cover object-center" 
+                                        sizes="(max-width: 768px) 360px, 360px"
                                     />
                                 ) : (
                                     <div className="w-full h-full relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F4EFEA] to-[#EAE2D5] dark:from-stone-900 dark:via-stone-950 dark:to-stone-950 flex flex-col justify-between p-8 text-center select-none">
@@ -1189,7 +1275,7 @@ export default function MarketplaceClient({
                             </div>
 
                             {/* Details on the Right */}
-                            <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between bg-white dark:bg-stone-900 space-y-5">
+                            <div className="w-full md:flex-1 min-w-0 p-5 sm:p-6 md:p-8 flex flex-col justify-between bg-white dark:bg-stone-900 space-y-5">
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold text-[#8C6542] dark:text-[#D4A574] uppercase tracking-wider">
@@ -1204,15 +1290,21 @@ export default function MarketplaceClient({
                                         {selectedProduct.name}
                                     </h2>
 
-                                    <div className="flex items-center gap-2">
-                                        <div className="flex items-center text-amber-500">
-                                            {[1, 2, 3, 4, 5].map((s) => (
-                                                <Star key={s} size={15} weight="Filled" className="fill-amber-500 text-amber-500" />
-                                            ))}
+                                    {selectedProduct.reviews > 0 ? (
+                                        <div className="flex items-center gap-2">
+                                            <div className="flex items-center text-amber-500">
+                                                {[1, 2, 3, 4, 5].map((s) => (
+                                                    <Star key={s} size={15} weight={s <= Math.round(selectedProduct.rating) ? "Filled" : "Outline"} className={s <= Math.round(selectedProduct.rating) ? "fill-amber-500 text-amber-500" : "text-stone-300"} />
+                                                ))}
+                                            </div>
+                                            <span className="text-xs font-semibold">{selectedProduct.rating.toFixed(1)}</span>
+                                            <span className="text-xs text-muted-foreground">({selectedProduct.reviews} avis)</span>
                                         </div>
-                                        <span className="text-xs font-semibold">{selectedProduct.rating}</span>
-                                        <span className="text-xs text-muted-foreground">({selectedProduct.reviews} avis)</span>
-                                    </div>
+                                    ) : (
+                                        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8C6542]">
+                                            <Sparkles size={13} /> Collection Botanique Casamance
+                                        </div>
+                                    )}
 
                                     <p className="text-sm text-muted-foreground leading-relaxed font-light line-clamp-3 pt-1">
                                         &ldquo;{selectedProduct.description}&rdquo;
@@ -1345,11 +1437,12 @@ export default function MarketplaceClient({
                         }
                     ].map((item, idx) => (
                         <div key={item.title} className="group relative overflow-hidden rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400">
-                            <div className="relative h-48 w-full overflow-hidden bg-stone-100 dark:bg-stone-950">
+                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100 dark:bg-stone-950">
                                 <NextImage 
                                     src={item.image} 
                                     alt={item.title} 
                                     fill 
+                                    sizes="(max-width: 767px) 92vw, 31vw"
                                     className="object-cover group-hover:scale-105 transition-transform duration-700" 
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -1369,31 +1462,31 @@ export default function MarketplaceClient({
             </section>
 
             {/* 7️⃣ Botanical Trust Ribbon */}
-            <section className="py-12 px-4 bg-white dark:bg-stone-900/60 border-y border-stone-200/60 dark:border-stone-800/60">
+            <section className="py-12 px-4 bg-white dark:bg-stone-900/60 border-t border-stone-200/60 dark:border-stone-800/60">
                 <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                        <div className="flex flex-col items-center text-center px-4">
+                    <div className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+                        <div className="flex flex-col items-center text-center px-3">
                             <div className="w-12 h-12 bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574] rounded-2xl flex items-center justify-center mb-3">
                                 <Leaf size={22} />
                             </div>
                             <h4 className="font-semibold text-sm mb-1 text-foreground">100% Botanique</h4>
                             <p className="text-xs text-muted-foreground font-light">Sans conservateurs de synthèse</p>
                         </div>
-                        <div className="flex flex-col items-center text-center px-4">
+                        <div className="flex flex-col items-center text-center px-3">
                             <div className="w-12 h-12 bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574] rounded-2xl flex items-center justify-center mb-3">
                                 <MedalStar size={22} />
                             </div>
                             <h4 className="font-semibold text-sm mb-1 text-foreground">Savoir-Faire Artisanal</h4>
                             <p className="text-xs text-muted-foreground font-light">Pression à froid & saponification</p>
                         </div>
-                        <div className="flex flex-col items-center text-center px-4">
+                        <div className="flex flex-col items-center text-center px-3">
                             <div className="w-12 h-12 bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574] rounded-2xl flex items-center justify-center mb-3">
                                 <ShieldCheck size={22} />
                             </div>
                             <h4 className="font-semibold text-sm mb-1 text-foreground">Haute Tolérance</h4>
                             <p className="text-xs text-muted-foreground font-light">Adapté aux peaux délicates</p>
                         </div>
-                        <div className="flex flex-col items-center text-center px-4">
+                        <div className="flex flex-col items-center text-center px-3">
                             <div className="w-12 h-12 bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574] rounded-2xl flex items-center justify-center mb-3">
                                 <Box size={22} />
                             </div>
@@ -1403,9 +1496,6 @@ export default function MarketplaceClient({
                     </div>
                 </div>
             </section>
-
-            {/* 8️⃣ Newsletter */}
-            <Newsletter />
 
         </div>
     )

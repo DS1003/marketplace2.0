@@ -7,9 +7,9 @@ export default function ShopLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-dvh bg-background overflow-x-clip">
       <Header />
-      <main className="flex-1 w-full flex flex-col">
+      <main id="main-content" className="flex-1 w-full flex flex-col min-w-0">
         {children}
       </main>
       <Footer />

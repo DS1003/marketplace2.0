@@ -25,6 +25,8 @@ const publicRoutes = [
   "/best-sellers",
   "/new",
   "/deals",
+  "/cart",
+  "/track",
 ]
 
 // Route prefixes that are always public

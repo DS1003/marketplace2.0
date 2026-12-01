@@ -79,7 +79,7 @@ export function WhyChooseUs() {
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6 lg:gap-8">
           {features.map((feature, index) => {
             const Icon = feature.icon
             return (
@@ -92,7 +92,7 @@ export function WhyChooseUs() {
                   delay: index * 0.1,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex flex-col justify-between p-8 rounded-3xl bg-white dark:bg-stone-900/60 border border-stone-200/70 dark:border-stone-800/70 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400/50 hover:-translate-y-1.5"
+                className="group flex flex-col justify-between p-6 sm:p-7 rounded-3xl bg-white dark:bg-stone-900/60 border border-stone-200/70 dark:border-stone-800/70 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400/50 hover:-translate-y-1.5"
               >
                 <div>
                   {/* Icon */}

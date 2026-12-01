@@ -100,19 +100,22 @@ export function GoogleOneTapPrompt() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -20, scale: 0.9 }}
         transition={{ type: "spring", damping: 25, stiffness: 300 }}
-        className="fixed top-20 right-4 sm:right-6 z-[100] max-w-[340px] w-full"
+        className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 z-40 sm:w-[340px] max-w-[340px] ml-auto"
       >
-        <div className="relative bg-white/95 backdrop-blur-xl border border-stone-200/90 rounded-[2rem] p-5 shadow-2xl shadow-[#2D241E]/15 overflow-hidden">
+        <div className="relative bg-white/95 backdrop-blur-xl border border-stone-200/90 rounded-[1.75rem] p-5 shadow-2xl shadow-[#2D241E]/15 overflow-hidden">
           {/* Top ambient gold line */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-primary to-amber-400" />
 
           {/* Close button */}
           <button
+            type="button"
             onClick={handleDismiss}
-            className="absolute top-4 right-4 h-7 w-7 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-500 hover:text-[#2D241E] transition-colors"
-            aria-label="Fermer"
+            className="absolute top-2.5 right-2.5 h-10 w-10 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500 hover:text-[#2D241E] transition-colors cursor-pointer"
+            aria-label="Fermer la fenêtre de connexion rapide"
           >
-            <X className="h-4 w-4" />
+            <span className="h-7 w-7 rounded-full bg-stone-100 flex items-center justify-center">
+              <X className="h-4 w-4" />
+            </span>
           </button>
 
           {/* Content */}

@@ -95,30 +95,44 @@ export function FeaturedCategories() {
           </motion.p>
         </div>
 
-        {/* Collections Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {collections.map((item, index) => (
-            <motion.div
-              key={item.name}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{
-                duration: 0.7,
-                delay: index * 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className={index === 0 ? "md:col-span-2 md:row-span-1 lg:col-span-2" : ""}
-            >
-              <Link href={item.href} className="group block relative w-full h-full">
-                <div className="relative overflow-hidden rounded-3xl border border-stone-200/70 dark:border-stone-800/70 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400/50 bg-stone-900 min-h-[320px] md:min-h-[380px] flex flex-col justify-end">
-                  {/* Image */}
-                  <NextImage
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    className="object-cover transition-transform duration-1000 ease-[0.22,1,0.36,1] group-hover:scale-105 opacity-85 group-hover:opacity-95"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
+        {/* Collections Grid — Balanced Bento (no orphan slots on md or lg) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
+          {collections.map((item, index) => {
+            const spanClass =
+              index === 0
+                ? "md:col-span-2 lg:col-span-2"
+                : index === 3
+                ? "lg:col-span-2"
+                : index === 5
+                ? "md:col-span-2 lg:col-span-2"
+                : ""
+            const isWide = index === 0 || index === 3 || index === 5
+            return (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                transition={{
+                  duration: 0.7,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={spanClass}
+              >
+                <Link href={item.href} className="group block relative w-full h-full">
+                  <div className="relative overflow-hidden rounded-3xl border border-stone-200/70 dark:border-stone-800/70 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400/50 bg-stone-900 min-h-[280px] sm:min-h-[320px] md:min-h-[360px] flex flex-col justify-end">
+                    {/* Image */}
+                    <NextImage
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      className="object-cover object-center transition-transform duration-1000 ease-[0.22,1,0.36,1] group-hover:scale-105 opacity-85 group-hover:opacity-95"
+                      sizes={
+                        isWide
+                          ? "(max-width: 1023px) 95vw, 66vw"
+                          : "(max-width: 767px) 95vw, (max-width: 1023px) 48vw, 33vw"
+                      }
+                    />
 
                   {/* Gradient masks */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
@@ -148,8 +162,9 @@ export function FeaturedCategories() {
                   </div>
                 </div>
               </Link>
-            </motion.div>
-          ))}
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>

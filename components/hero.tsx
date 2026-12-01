@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import NextImage from "next/image"
 import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "reicon-react"
 
@@ -48,14 +48,17 @@ const slides = [
 
 export function Hero() {
   const [current, setCurrent] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
-  // Auto slide with smooth pause
+  // Auto slide with smooth pause on hover/focus or reduced motion
   useEffect(() => {
+    if (isPaused || prefersReducedMotion) return
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length)
     }, 7500)
     return () => clearInterval(timer)
-  }, [])
+  }, [isPaused, prefersReducedMotion])
 
   const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length)
   const prevSlide = () => setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1))
@@ -64,20 +67,30 @@ export function Hero() {
   const currentSlide = slides[current]
 
   return (
-    <section className="relative h-[100dvh] min-h-[640px] w-full overflow-hidden bg-[#151210]">
+    <section
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setIsPaused(false)
+        }
+      }}
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#151210] flex flex-col justify-between pt-24 pb-[max(2rem,env(safe-area-inset-bottom))] lg:pt-28 lg:pb-12"
+    >
       {/* Cinematic Background Slides with Ken Burns Effect */}
       <AnimatePresence initial={false}>
         <motion.div
           key={current}
-          initial={{ opacity: 0, scale: 1.08 }}
+          initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.08 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: prefersReducedMotion ? 0.35 : 1.6, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
           <NextImage
             src={currentSlide.image}
-            alt={currentSlide.title1}
+            alt={`${currentSlide.title1} ${currentSlide.title2}`}
             fill
             priority
             className="object-cover"
@@ -91,36 +104,36 @@ export function Hero() {
       </AnimatePresence>
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto w-full h-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center">
+      <div className="relative z-10 my-auto mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide.id}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 28 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="max-w-4xl pt-14 md:pt-20"
+            exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -20 }}
+            transition={{ duration: prefersReducedMotion ? 0.25 : 0.85, ease: [0.22, 1, 0.36, 1], delay: prefersReducedMotion ? 0 : 0.15 }}
+            className="w-full max-w-4xl"
           >
             {/* Pill Badge */}
             <div className="mb-5 md:mb-8 flex justify-center">
               <motion.div
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 md:px-5 py-1.5 md:py-2 text-[11px] md:text-xs font-medium tracking-[0.15em] uppercase text-white backdrop-blur-xl shadow-2xl"
+                transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, delay: prefersReducedMotion ? 0 : 0.3 }}
+                className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 sm:px-5 py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.12em] sm:tracking-[0.15em] uppercase text-white backdrop-blur-xl shadow-2xl"
               >
-                <Sparkles size={14} className="text-[#E8DFC9]" />
-                {currentSlide.badge}
+                <Sparkles size={14} className="text-[#E8DFC9] shrink-0" />
+                <span className="truncate sm:whitespace-normal">{currentSlide.badge}</span>
               </motion.div>
             </div>
 
             {/* Editorial Title */}
             <div className="flex flex-col mb-5 md:mb-8">
               <motion.h1
-                className="font-serif text-[clamp(2.2rem,8vw,5.5rem)] font-light tracking-tight text-white leading-[1.08]"
-                initial={{ opacity: 0, y: 20 }}
+                className="font-serif text-[clamp(2rem,8vw,5.5rem)] font-light tracking-tight text-white leading-[1.08]"
+                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+                transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.4, ease: "easeOut" }}
               >
                 {currentSlide.title1} <br className="hidden sm:inline" />
                 <span className="font-serif italic font-normal text-[#FAF8F5]">
@@ -131,30 +144,30 @@ export function Hero() {
 
             {/* Description */}
             <motion.p
-              className="mx-auto mb-8 md:mb-12 max-w-xl md:max-w-2xl text-sm md:text-lg font-light leading-relaxed text-white/85 px-4 font-sans"
+              className="mx-auto mb-8 md:mb-12 max-w-xl md:max-w-2xl text-sm sm:text-base md:text-lg font-light leading-relaxed text-white/85 font-sans"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.6 }}
             >
               {currentSlide.description}
             </motion.p>
 
             {/* Call To Actions */}
             <motion.div
-              className="flex flex-col sm:flex-row gap-3 md:gap-5 justify-center items-center px-4"
-              initial={{ opacity: 0, y: 12 }}
+              className="flex flex-col sm:flex-row gap-3 md:gap-5 justify-center items-center"
+              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.75 }}
+              transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.75 }}
             >
               <div className="w-full sm:w-auto">
                 <Button
                   asChild
                   size="lg"
-                  className="group relative h-13 md:h-14 w-full sm:w-auto overflow-hidden rounded-full bg-white px-8 md:px-10 text-sm md:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5]"
+                  className="group relative min-h-13 md:min-h-14 h-auto py-3 w-full sm:w-auto overflow-hidden rounded-full bg-white px-6 sm:px-8 md:px-10 text-sm md:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5] whitespace-normal text-center"
                 >
                   <Link href={currentSlide.primaryHref} className="relative z-10 flex items-center justify-center gap-2">
                     <span>{currentSlide.primaryCTA}</span>
-                    <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight size={18} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </Button>
               </div>
@@ -164,10 +177,10 @@ export function Hero() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="group h-13 md:h-14 w-full sm:w-auto rounded-full border border-white/25 bg-white/5 text-white px-8 md:px-10 text-sm md:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950"
+                  className="group min-h-13 md:min-h-14 h-auto py-3 w-full sm:w-auto rounded-full border border-white/25 bg-white/5 text-white px-6 sm:px-8 md:px-10 text-sm md:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950 whitespace-normal text-center"
                 >
                   <Link href={currentSlide.secondaryHref} className="flex items-center justify-center gap-2">
-                    <Sparkles size={16} className="text-[#E8DFC9] group-hover:text-stone-950 transition-colors" />
+                    <Sparkles size={16} className="shrink-0 text-[#E8DFC9] group-hover:text-stone-950 transition-colors" />
                     <span>{currentSlide.secondaryCTA}</span>
                   </Link>
                 </Button>
@@ -177,32 +190,34 @@ export function Hero() {
         </AnimatePresence>
       </div>
 
-      {/* 2026 Ergonomic Navigation Controls */}
-      <div className="absolute bottom-8 lg:bottom-12 inset-x-0 z-30 mx-auto w-full max-w-7xl px-6 lg:px-8 flex items-center justify-between">
+      {/* Ergonomic Navigation Controls in Normal Flow */}
+      <div className="relative z-30 mt-8 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Minimalist Slide Progress Indicator */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           {slides.map((_, idx) => (
             <button
               key={idx}
+              type="button"
               onClick={() => jumpToSlide(idx)}
-              className="py-3 flex items-center cursor-pointer group"
+              className="min-h-11 px-1 flex items-center cursor-pointer group"
               aria-label={`Aller au rituel ${idx + 1}`}
+              aria-current={current === idx ? "true" : undefined}
             >
               <motion.div
                 animate={{
                   width: current === idx ? 48 : 14,
                   backgroundColor: current === idx ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.3)"
                 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: prefersReducedMotion ? 0.15 : 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="h-[2px] rounded-full group-hover:bg-white/80 transition-colors"
-                layout
+                layout={!prefersReducedMotion}
               />
             </button>
           ))}
         </div>
 
         {/* Counter & Arrows */}
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4 sm:gap-5">
           <div className="hidden sm:flex items-center text-white/60 font-mono text-xs tracking-widest">
             <span className="text-white font-semibold">0{current + 1}</span>
             <span className="mx-2 text-white/30">/</span>
@@ -211,6 +226,7 @@ export function Hero() {
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={prevSlide}
               className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/25 backdrop-blur-xl text-white transition-all duration-300 hover:bg-white hover:text-stone-950 hover:scale-105 active:scale-95"
               aria-label="Rituel précédent"
@@ -218,6 +234,7 @@ export function Hero() {
               <ChevronLeft size={20} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
             </button>
             <button
+              type="button"
               onClick={nextSlide}
               className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/25 backdrop-blur-xl text-white transition-all duration-300 hover:bg-white hover:text-stone-950 hover:scale-105 active:scale-95"
               aria-label="Rituel suivant"

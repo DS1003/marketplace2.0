@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import NextImage from "next/image"
@@ -21,6 +22,22 @@ interface MobileMenuProps {
 export function MobileMenu({ isOpen, setIsOpen, pathname, session, totalItems, navLinks }: MobileMenuProps) {
   const router = useRouter()
 
+  useEffect(() => {
+    if (!isOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isOpen, setIsOpen])
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -32,14 +49,18 @@ export function MobileMenu({ isOpen, setIsOpen, pathname, session, totalItems, n
           onClick={() => setIsOpen(false)}
         >
           <motion.div
+            id="mobile-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu de navigation"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="absolute right-0 top-0 h-full w-[85%] max-w-sm bg-[#FAF8F5] dark:bg-stone-950 shadow-2xl flex flex-col border-l border-stone-200/60 dark:border-stone-800/60"
+            transition={{ type: "spring", damping: 26, stiffness: 220 }}
+            className="absolute right-0 top-0 h-dvh w-[min(88vw,22rem)] bg-[#FAF8F5] dark:bg-stone-950 shadow-2xl flex flex-col border-l border-stone-200/60 dark:border-stone-800/60"
             onClick={(e: React.MouseEvent) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-6 border-b border-stone-200/60 dark:border-stone-800/60">
+            <div className="flex items-center justify-between px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] border-b border-stone-200/60 dark:border-stone-800/60 shrink-0">
               <NextImage
                 src="/images/logo.png"
                 alt="Moomel"
@@ -50,118 +71,136 @@ export function MobileMenu({ isOpen, setIsOpen, pathname, session, totalItems, n
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Fermer le menu"
                 onClick={() => setIsOpen(false)}
-                className="rounded-full h-9 w-9 text-foreground"
+                className="rounded-full h-11 w-11 text-foreground"
               >
                 <X size={20} />
               </Button>
             </div>
 
-            <div className="flex-1 overflow-y-auto py-6">
-              <div className="px-6 space-y-1">
-                {navLinks.map((link, index) => {
-                  const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href))
-                  return (
-                    <motion.div
-                      key={link.href}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.04 }}
-                    >
-                      <Link
-                        href={link.href}
-                        className={cn(
-                          "flex items-center justify-between py-3.5 text-lg font-medium border-b border-stone-200/40 dark:border-stone-800/40 transition-all font-serif",
-                          isActive 
-                            ? "text-[#8C6542] dark:text-[#D4A574] translate-x-1" 
-                            : "text-foreground hover:translate-x-1"
-                        )}
-                        onClick={() => setIsOpen(false)}
+            <div className="flex-1 overflow-y-auto overscroll-contain flex flex-col justify-between py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+              <div>
+                <div className="px-5 space-y-1">
+                  {navLinks.map((link, index) => {
+                    const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href))
+                    return (
+                      <motion.div
+                        key={link.href}
+                        initial={{ opacity: 0, x: 16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.03 }}
                       >
-                        <span className="flex items-center gap-2.5">
-                          {isActive && <div className="h-1.5 w-1.5 rounded-full bg-[#8C6542] dark:bg-[#D4A574]" />}
-                          {link.label}
-                        </span>
-                        <ChevronRight size={18} className={cn("transition-transform opacity-40", isActive && "text-[#8C6542] dark:text-[#D4A574] opacity-100")} />
-                      </Link>
-                    </motion.div>
-                  )
-                })}
-              </div>
+                        <Link
+                          href={link.href}
+                          className={cn(
+                            "flex items-center justify-between py-3.5 min-h-12 text-lg font-medium border-b border-stone-200/40 dark:border-stone-800/40 transition-all font-serif",
+                            isActive 
+                              ? "text-[#8C6542] dark:text-[#D4A574] translate-x-1" 
+                              : "text-foreground hover:translate-x-1"
+                          )}
+                          onClick={() => setIsOpen(false)}
+                        >
+                          <span className="flex items-center gap-2.5">
+                            {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#8C6542] dark:bg-[#D4A574]" />}
+                            {link.label}
+                          </span>
+                          <ChevronRight size={18} className={cn("transition-transform opacity-40 shrink-0", isActive && "text-[#8C6542] dark:text-[#D4A574] opacity-100")} />
+                        </Link>
+                      </motion.div>
+                    )
+                  })}
+                </div>
 
-              <div className="mt-8 px-6">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Accès Rapide</p>
-                <div className="grid grid-cols-2 gap-3">
-                  <Link 
-                    href="/account" 
-                    className="flex flex-col items-center justify-center p-4 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/60 dark:border-stone-800/60 gap-2 shadow-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <User size={20} className="text-[#8C6542] dark:text-[#D4A574]" />
-                    <span className="text-xs font-medium tracking-tight">Mon Compte</span>
-                  </Link>
+                <div className="mt-6 px-5">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Accès Rapide</p>
+                  <div className="grid grid-cols-3 gap-2.5">
+                    <Link 
+                      href="/account" 
+                      className="flex flex-col items-center justify-center p-3 min-h-[4.5rem] bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/60 dark:border-stone-800/60 gap-1.5 shadow-xs text-center"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <User size={19} className="text-[#8C6542] dark:text-[#D4A574]" />
+                      <span className="text-[11px] font-medium tracking-tight leading-tight">Compte</span>
+                    </Link>
 
-                  <Link 
-                    href="/cart" 
-                    className="flex flex-col items-center justify-center p-4 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/60 dark:border-stone-800/60 gap-2 shadow-sm relative"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <Bag2 size={20} className="text-[#8C6542] dark:text-[#D4A574]" />
-                    {totalItems > 0 && (
-                      <span className="absolute top-3 right-5 h-4 w-4 rounded-full bg-[#8C6542] text-white text-[9px] flex items-center justify-center font-bold">
-                        {totalItems}
-                      </span>
-                    )}
-                    <span className="text-xs font-medium tracking-tight">Panier</span>
-                  </Link>
+                    <Link 
+                      href="/account/wishlist" 
+                      className="flex flex-col items-center justify-center p-3 min-h-[4.5rem] bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/60 dark:border-stone-800/60 gap-1.5 shadow-xs text-center"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <Heart size={19} className="text-[#8C6542] dark:text-[#D4A574]" />
+                      <span className="text-[11px] font-medium tracking-tight leading-tight">Favoris</span>
+                    </Link>
+
+                    <Link 
+                      href="/cart" 
+                      className="flex flex-col items-center justify-center p-3 min-h-[4.5rem] bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/60 dark:border-stone-800/60 gap-1.5 shadow-xs text-center"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <div className="relative">
+                        <Bag2 size={19} className="text-[#8C6542] dark:text-[#D4A574]" />
+                        {totalItems > 0 && (
+                          <span className="absolute -top-1.5 -right-2.5 h-4 min-w-4 px-1 rounded-full bg-[#8C6542] text-white text-[9px] flex items-center justify-center font-bold">
+                            {totalItems}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[11px] font-medium tracking-tight leading-tight">Panier</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="p-6 border-t border-stone-200/60 dark:border-stone-800/60 bg-white/50 dark:bg-stone-900/40">
-              {((session?.user?.role as string) === "SUPER_ADMIN" || (session?.user?.role as string) === "SELLER" || session?.user?.hasShop) && (
-                <Link 
-                  href={(session?.user?.role as string) === "SUPER_ADMIN" ? "/admin" : "/seller"} 
-                  onClick={() => setIsOpen(false)}
-                >
-                  <Button className="w-full h-12 rounded-xl bg-[#8C6542] text-white hover:bg-[#8C6542]/90 font-medium tracking-wider uppercase text-[10px] mb-3 flex items-center justify-center gap-2 shadow-md">
-                    <Category size={16} /> 
-                    {(session?.user?.role as string) === "SUPER_ADMIN" ? "Panel Admin" : "Espace Apothicaire"}
+              <div className="mt-6 pt-5 px-5 border-t border-stone-200/60 dark:border-stone-800/60 space-y-3">
+                {((session?.user?.role as string) === "SUPER_ADMIN" || (session?.user?.role as string) === "SELLER" || session?.user?.hasShop) && (
+                  <Button
+                    asChild
+                    className="w-full h-12 rounded-xl bg-[#8C6542] text-white hover:bg-[#8C6542]/90 font-medium tracking-wider uppercase text-[11px] flex items-center justify-center gap-2 shadow-md"
+                  >
+                    <Link 
+                      href={(session?.user?.role as string) === "SUPER_ADMIN" ? "/admin" : "/seller"} 
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <Category size={16} /> 
+                      {(session?.user?.role as string) === "SUPER_ADMIN" ? "Panel Admin" : "Espace Apothicaire"}
+                    </Link>
                   </Button>
-                </Link>
-              )}
+                )}
 
-              <Button 
-                onClick={async () => {
-                  setIsOpen(false)
-                  if (!session?.user) {
-                    router.push("/account")
-                  } else {
-                    await signOut({ callbackUrl: "/", redirect: true })
-                  }
-                }}
-                className="w-full h-12 rounded-xl bg-stone-950 text-white hover:bg-stone-800 font-medium tracking-wider uppercase text-[10px] mb-4"
-              >
-                {!session?.user ? "Connexion" : "Déconnexion"}
-              </Button>
+                <Button 
+                  onClick={async () => {
+                    setIsOpen(false)
+                    if (!session?.user) {
+                      router.push("/account")
+                    } else {
+                      await signOut({ callbackUrl: "/", redirect: true })
+                    }
+                  }}
+                  className="w-full h-12 rounded-xl bg-stone-950 text-white hover:bg-stone-800 font-medium tracking-wider uppercase text-[11px]"
+                >
+                  {!session?.user ? "Connexion / Inscription" : "Déconnexion"}
+                </Button>
 
-              <div className="flex justify-center gap-4">
-                <a 
-                  href="https://instagram.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  aria-label="Instagram"
-                  className="h-9 w-9 rounded-full bg-white dark:bg-stone-900 border border-stone-200/60 dark:border-stone-800/60 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Instagram size={17} />
-                </a>
-                <a 
-                  href="/" 
-                  aria-label="Site officiel"
-                  className="h-9 w-9 rounded-full bg-white dark:bg-stone-900 border border-stone-200/60 dark:border-stone-800/60 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Global size={17} />
-                </a>
+                <div className="flex justify-center gap-3 pt-1">
+                  <a 
+                    href="https://instagram.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    aria-label="Instagram"
+                    className="h-11 w-11 rounded-full bg-white dark:bg-stone-900 border border-stone-200/60 dark:border-stone-800/60 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <Instagram size={18} />
+                  </a>
+                  <Link 
+                    href="/" 
+                    aria-label="Site officiel"
+                    onClick={() => setIsOpen(false)}
+                    className="h-11 w-11 rounded-full bg-white dark:bg-stone-900 border border-stone-200/60 dark:border-stone-800/60 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <Global size={18} />
+                  </Link>
+                </div>
               </div>
             </div>
           </motion.div>

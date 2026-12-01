@@ -9,12 +9,13 @@ import { Card } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { getNotifications, markAsRead } from "@/lib/actions/notifications"
 
-export function NotificationBell() {
+export function NotificationBell({ transparent = false }: { transparent?: boolean }) {
     const [isOpen, setIsOpen] = useState(false)
     const [notifications, setNotifications] = useState<any[]>([])
 
     useEffect(() => {
         const fetchNotifications = async () => {
+            if (typeof document !== "undefined" && document.visibilityState === "hidden") return
             try {
                 const data = await getNotifications()
                 if (data && Array.isArray(data)) {
@@ -29,6 +30,15 @@ export function NotificationBell() {
         return () => clearInterval(interval)
     }, [])
 
+    useEffect(() => {
+        if (!isOpen) return
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setIsOpen(false)
+        }
+        window.addEventListener("keydown", onKey)
+        return () => window.removeEventListener("keydown", onKey)
+    }, [isOpen])
+
     const unreadCount = notifications.filter(n => !n.read).length
 
     const handleRead = async (id: string) => {
@@ -42,10 +52,17 @@ export function NotificationBell() {
                 variant="ghost" 
                 size="icon" 
                 aria-label="Notifications"
-                className="relative rounded-full h-10 w-10 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 transition-colors"
+                aria-expanded={isOpen}
+                aria-haspopup="true"
+                className={cn(
+                    "relative rounded-full h-10 w-10 transition-colors",
+                    transparent
+                        ? "text-white hover:bg-white/20"
+                        : "text-foreground hover:bg-stone-200/50 dark:hover:bg-stone-800/50"
+                )}
                 onClick={() => setIsOpen(!isOpen)}
             >
-                <Bell size={19} className="text-foreground" />
+                <Bell size={19} className={transparent ? "text-white" : "text-foreground"} />
                 {unreadCount > 0 && (
                     <span className="absolute -top-1 -right-1 h-4 w-4 bg-[#8C6542] text-white text-[9px] font-bold rounded-full flex items-center justify-center animate-pulse border-2 border-white dark:border-stone-900 shadow-sm">
                         {unreadCount}
@@ -61,7 +78,7 @@ export function NotificationBell() {
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                            className="absolute right-0 mt-3 w-80 z-50 origin-top-right"
+                            className="absolute right-0 mt-3 w-[min(20rem,calc(100vw-2rem))] z-50 origin-top-right"
                         >
                             <Card className="border border-stone-200/70 dark:border-stone-800/70 shadow-2xl bg-[#FAF8F5]/95 dark:bg-stone-900/95 backdrop-blur-xl rounded-3xl overflow-hidden">
                                 <div className="p-4 border-b border-stone-200/50 dark:border-stone-800/50 flex items-center justify-between">
@@ -74,10 +91,11 @@ export function NotificationBell() {
                                 <div className="max-h-[22rem] overflow-y-auto">
                                     {notifications.length > 0 ? (
                                         notifications.map((n) => (
-                                            <div 
+                                            <button 
                                                 key={n.id}
+                                                type="button"
                                                 className={cn(
-                                                    "p-3.5 border-b border-stone-100 dark:border-stone-800/50 flex gap-3 transition-colors cursor-pointer hover:bg-stone-200/30 dark:hover:bg-stone-800/30",
+                                                    "w-full text-left p-3.5 border-b border-stone-100 dark:border-stone-800/50 flex gap-3 transition-colors cursor-pointer hover:bg-stone-200/30 dark:hover:bg-stone-800/30",
                                                     !n.read && "bg-[#8C6542]/5"
                                                 )}
                                                 onClick={() => handleRead(n.id)}
@@ -95,9 +113,9 @@ export function NotificationBell() {
                                                 <div className="space-y-0.5 min-w-0 flex-1">
                                                     <p className="text-xs font-semibold text-foreground line-clamp-1">{n.title}</p>
                                                     <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">{n.message}</p>
-                                                    <p className="text-[9px] text-muted-foreground/60 font-mono">{new Date(n.createdAt).toLocaleDateString()}</p>
+                                                    <p className="text-[9px] text-muted-foreground/60 font-mono">{new Date(n.createdAt).toLocaleDateString('fr-FR')}</p>
                                                 </div>
-                                            </div>
+                                            </button>
                                         ))
                                     ) : (
                                         <div className="py-10 flex flex-col items-center justify-center text-center px-4 space-y-2">

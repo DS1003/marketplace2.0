@@ -8,52 +8,41 @@ import { Button } from "@/components/ui/button"
 export function ScrollToTop() {
     const [isVisible, setIsVisible] = useState(false)
 
-    // Show button when page is scrolled up to given distance
-    const toggleVisibility = () => {
-        if (window.scrollY > 300) {
-            setIsVisible(true)
-        } else {
-            setIsVisible(false)
-        }
-    }
-
-    // Set the top cordinate to 0
-    // make scrolling smooth
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-        })
-    }
-
     useEffect(() => {
-        window.addEventListener("scroll", toggleVisibility)
+        const toggleVisibility = () => {
+            setIsVisible(window.scrollY > 360)
+        }
+        toggleVisibility()
+        window.addEventListener("scroll", toggleVisibility, { passive: true })
         return () => window.removeEventListener("scroll", toggleVisibility)
     }, [])
+
+    const scrollToTop = () => {
+        const prefersReduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        window.scrollTo({
+            top: 0,
+            behavior: prefersReduced ? "auto" : "smooth",
+        })
+    }
 
     return (
         <AnimatePresence>
             {isVisible && (
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.5, y: 20 }}
+                    initial={{ opacity: 0, scale: 0.8, y: 16 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.5, y: 20 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="fixed bottom-8 right-8 z-[100]"
+                    exit={{ opacity: 0, scale: 0.8, y: 16 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
+                    className="fixed bottom-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.75rem))] lg:bottom-8 right-4 sm:right-6 lg:right-8 z-30"
                 >
-                    <motion.div
-                        whileHover={{ y: -5 }}
-                        whileTap={{ scale: 0.9 }}
+                    <Button
+                        size="icon"
+                        onClick={scrollToTop}
+                        className="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-primary text-primary-foreground shadow-xl hover:bg-primary/90 transition-transform active:scale-95 border border-white/20 backdrop-blur-md cursor-pointer"
+                        aria-label="Retour en haut de page"
                     >
-                        <Button
-                            size="icon"
-                            onClick={scrollToTop}
-                            className="h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-2xl hover:bg-primary/90 transition-colors border border-white/20 backdrop-blur-md"
-                            aria-label="Scroll to top"
-                        >
-                            <ArrowUp className="h-6 w-6" />
-                        </Button>
-                    </motion.div>
+                        <ArrowUp className="h-5 w-5" />
+                    </Button>
                 </motion.div>
             )}
         </AnimatePresence>

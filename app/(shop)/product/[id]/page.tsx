@@ -2,6 +2,7 @@ import { Metadata, ResolvingMetadata } from "next"
 import { notFound } from "next/navigation"
 import { getProductById, getRelatedProducts } from "@/lib/actions/public"
 import { getProductReviews } from "@/lib/actions/reviews"
+import { cleanCatalogIntro } from "@/lib/utils"
 import ProductClient from "./product-client"
 
 export const dynamic = 'force-dynamic'
@@ -21,19 +22,20 @@ export async function generateMetadata(
 
   const product = res.data
   const previousImages = (await parent).openGraph?.images || []
+  const cleanDesc = cleanCatalogIntro(product.description, `Découvrez ${product.name} sur Moomel.`).slice(0, 160)
 
   return {
     title: `${product.name} | Moomel`,
-    description: product.description || `Achetez ${product.name} sur Moomel.`,
+    description: cleanDesc,
     openGraph: {
       title: `${product.name} | Moomel`,
-      description: product.description || `Achetez ${product.name} sur Moomel.`,
+      description: cleanDesc,
       images: product.images?.[0] ? [{ url: product.images[0] }, ...previousImages] : previousImages,
     },
     twitter: {
       card: "summary_large_image",
       title: `${product.name} | Moomel`,
-      description: product.description || `Achetez ${product.name} sur Moomel.`,
+      description: cleanDesc,
       images: product.images?.[0] ? [product.images[0]] : [],
     },
   }

@@ -114,9 +114,12 @@ export function LoginForm() {
                       <Sms className="h-4.5 w-4.5" />
                     </div>
                     <Input 
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
                       placeholder="votre.email@domaine.com" 
                       {...field} 
-                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-13 pl-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
+                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-13 pl-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-base sm:text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
                     />
                   </div>
                 </FormControl>
@@ -131,11 +134,11 @@ export function LoginForm() {
             name="password"
             render={({ field }) => (
               <FormItem className="space-y-2">
-                <div className="flex items-center justify-between ml-1">
+                <div className="flex items-center justify-between gap-2 ml-1">
                   <FormLabel className="text-[10px] font-bold uppercase tracking-widest text-[#2D241E]/70">
                     Mot de passe
                   </FormLabel>
-                  <Button variant="link" size="sm" type="button" className="h-auto p-0 text-[10px] font-bold text-primary uppercase tracking-widest hover:no-underline hover:opacity-80 transition-opacity">
+                  <Button variant="link" size="sm" type="button" className="min-h-11 -my-2 px-1 text-[10px] font-bold text-primary uppercase tracking-widest hover:no-underline hover:opacity-80 transition-opacity">
                     Mot de passe oublié ?
                   </Button>
                 </div>
@@ -146,14 +149,16 @@ export function LoginForm() {
                     </div>
                     <Input 
                       type={showPassword ? "text" : "password"} 
+                      autoComplete="current-password"
                       placeholder="••••••••••••" 
                       {...field} 
-                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-13 pl-12 pr-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
+                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-13 pl-12 pr-13 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-base sm:text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
                     />
                     <button
                       type="button"
+                      aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-4 flex items-center text-stone-400 hover:text-[#2D241E] transition-colors focus:outline-none"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-stone-400 hover:text-[#2D241E] transition-colors focus:outline-none"
                     >
                       {showPassword ? (
                         <EyeSlash className="h-4.5 w-4.5" />

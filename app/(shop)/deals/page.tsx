@@ -3,18 +3,27 @@ import { getPublicProducts, getPublicSellers } from "@/lib/actions/public"
 import MarketplaceClient from "../marketplace/marketplace-client"
 
 export const metadata = {
-  title: "Promotions | Moomel",
-  description: "Nos rituels d'exception à prix préférentiels.",
+  title: "Sélection Privilège | Moomel",
+  description: "Nos rituels d'exception à tarif direct.",
 }
 
 export default async function DealsPage() {
-    const productsRes = await getPublicProducts()
-    const sellersRes = await getPublicSellers()
+    const [productsRes, sellersRes] = await Promise.all([
+        getPublicProducts(),
+        getPublicSellers(),
+    ])
 
     const products = productsRes.success ? (productsRes.data || []) : []
     const sellers = sellersRes.success ? (sellersRes.data || []) : []
 
-    // If there is no specific 'sale' field yet, we might want to just show all for now
-    // or if you have some discount logic, apply it here.
-    return <MarketplaceClient initialProducts={products} initialSellers={sellers} />
+    return (
+        <MarketplaceClient
+            initialProducts={products}
+            initialSellers={sellers}
+            pageTitle="Sélection"
+            pageHighlight="Privilège"
+            pageSubtitle="Nos rituels d'exception et coffrets découverte disponibles en commande directe."
+            defaultSort="price-asc"
+        />
+    )
 }

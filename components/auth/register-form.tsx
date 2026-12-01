@@ -161,9 +161,10 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
                       <User className="h-4.5 w-4.5" />
                     </div>
                     <Input 
+                      autoComplete="name"
                       placeholder="Anta Diop" 
                       {...field} 
-                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-12 pl-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
+                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-12 pl-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-base sm:text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
                     />
                   </div>
                 </FormControl>
@@ -187,9 +188,12 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
                       <Sms className="h-4.5 w-4.5" />
                     </div>
                     <Input 
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
                       placeholder="votre.email@domaine.com" 
                       {...field} 
-                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-12 pl-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
+                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-12 pl-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-base sm:text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
                     />
                   </div>
                 </FormControl>
@@ -214,14 +218,16 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
                     </div>
                     <Input 
                       type={showPassword ? "text" : "password"} 
+                      autoComplete="new-password"
                       placeholder="••••••••••••" 
                       {...field} 
-                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-12 pl-12 pr-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
+                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-12 pl-12 pr-13 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-base sm:text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
                     />
                     <button
                       type="button"
+                      aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-4 flex items-center text-stone-400 hover:text-[#2D241E] transition-colors focus:outline-none"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-stone-400 hover:text-[#2D241E] transition-colors focus:outline-none"
                     >
                       {showPassword ? (
                         <EyeSlash className="h-4.5 w-4.5" />
@@ -265,10 +271,23 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
                     </div>
                     <Input 
                       type={showPassword ? "text" : "password"} 
+                      autoComplete="new-password"
                       placeholder="••••••••••••" 
                       {...field} 
-                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-12 pl-12 pr-12 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
+                      className="bg-[#FBF9F5] border border-stone-200/80 rounded-2xl h-12 pl-12 pr-13 focus:bg-white focus:ring-2 focus:ring-[#2D241E]/10 focus:border-[#2D241E] transition-all text-base sm:text-sm font-medium text-[#2D241E] placeholder:text-stone-400 shadow-inner"
                     />
+                    <button
+                      type="button"
+                      aria-label={showPassword ? "Masquer la confirmation du mot de passe" : "Afficher la confirmation du mot de passe"}
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-xl flex items-center justify-center text-stone-400 hover:text-[#2D241E] transition-colors focus:outline-none"
+                    >
+                      {showPassword ? (
+                        <EyeSlash className="h-4.5 w-4.5" />
+                      ) : (
+                        <Eye className="h-4.5 w-4.5" />
+                      )}
+                    </button>
                   </div>
                 </FormControl>
                 <FormMessage className="text-[10px] font-bold text-destructive ml-1" />

@@ -37,8 +37,8 @@ const slides = [
   },
   {
     id: 3,
-    image: "/images/hero-engagement-local-v2.jpg",
-    imageClass: "object-cover object-center",
+    image: "/images/hero-engagement-local-v3.jpg",
+    imageClass: "object-cover object-top",
     badge: "Engagement Local",
     title1: "Engagement Local &",
     title2: "Terroir Vivant",

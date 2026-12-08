@@ -202,7 +202,7 @@ export function Header() {
               {/* User Account / Profile */}
               <div className="hidden lg:flex items-center">
                 {session?.user ? (
-                  <DropdownMenu>
+                  <DropdownMenu modal={false}>
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="ghost"

@@ -97,19 +97,26 @@ function parseProductDescription(rawDescription?: string | null) {
     if (!rawDescription) {
         return {
             intro: "Formulation botanique artisanale, confectionnée dans le respect du terroir et des savoir-faire ancestraux du Sénégal.",
+            detailedDescription: "",
+            ritualSteps: [] as string[],
             specs: [] as { label: string; value: string }[],
             actives: [] as string[],
+            activesDetails: [] as { name: string; description?: string }[],
+            ingredients: [] as string[],
             benefits: [] as string[],
             provenance: [] as string[]
         }
     }
 
     const lines = rawDescription.split("\n")
-    let currentSection: "intro" | "specs" | "actives" | "benefits" | "provenance" = "intro"
+    let currentSection: "intro" | "detailed" | "ritual" | "specs" | "actives" | "ingredients" | "benefits" | "provenance" = "intro"
 
     const introLines: string[] = []
+    const detailedLines: string[] = []
+    const ritualLines: string[] = []
     const specsLines: string[] = []
     const activesLines: string[] = []
+    const ingredientsLines: string[] = []
     const benefitsLines: string[] = []
     const provenanceLines: string[] = []
 
@@ -118,6 +125,14 @@ function parseProductDescription(rawDescription?: string | null) {
         if (!line) continue
 
         const lower = line.toLowerCase()
+        if (lower.includes("[description détaillée]") || lower.includes("[description detaillee]")) {
+            currentSection = "detailed"
+            continue
+        }
+        if (lower.includes("[rituel]") || lower.includes("[conseils d'utilisation]") || lower.includes("[conseils d’utilisation]")) {
+            currentSection = "ritual"
+            continue
+        }
         if (lower.includes("[spécifications]") || lower.includes("[specifications]")) {
             currentSection = "specs"
             continue
@@ -126,18 +141,25 @@ function parseProductDescription(rawDescription?: string | null) {
             currentSection = "actives"
             continue
         }
+        if (lower.includes("[ingrédients]") || lower.includes("[ingredients]") || lower.includes("[inci]")) {
+            currentSection = "ingredients"
+            continue
+        }
         if (lower.includes("[bienfaits]")) {
             currentSection = "benefits"
             continue
         }
-        if (lower.includes("[provenance]") || lower.includes("[rituel]")) {
+        if (lower.includes("[provenance]")) {
             currentSection = "provenance"
             continue
         }
 
         if (currentSection === "intro") introLines.push(line)
+        else if (currentSection === "detailed") detailedLines.push(line)
+        else if (currentSection === "ritual") ritualLines.push(line)
         else if (currentSection === "specs") specsLines.push(line)
         else if (currentSection === "actives") activesLines.push(line)
+        else if (currentSection === "ingredients") ingredientsLines.push(line)
         else if (currentSection === "benefits") benefitsLines.push(line)
         else if (currentSection === "provenance") provenanceLines.push(line)
     }
@@ -150,14 +172,38 @@ function parseProductDescription(rawDescription?: string | null) {
         }
     })
 
-    const actives = activesLines.join(", ").split(",").map(s => s.trim()).filter(Boolean)
+    const activesDetails: { name: string; description?: string }[] = []
+    const hasDetailedActives = activesLines.some(l => l.includes(":"))
+    if (hasDetailedActives) {
+        activesLines.forEach(line => {
+            const idx = line.indexOf(":")
+            if (idx > -1) {
+                activesDetails.push({
+                    name: line.slice(0, idx).trim(),
+                    description: line.slice(idx + 1).trim()
+                })
+            } else {
+                activesDetails.push({ name: line.trim() })
+            }
+        })
+    }
+
+    const actives = hasDetailedActives
+        ? activesDetails.map(a => a.name)
+        : activesLines.join(", ").split(",").map(s => s.trim()).filter(Boolean)
+
+    const ingredients = ingredientsLines.join(", ").split(",").map(s => s.trim()).filter(Boolean)
     const benefits = benefitsLines.join(", ").split(",").map(s => s.trim()).filter(Boolean)
     const provenance = provenanceLines.join(" • ").split("•").map(s => s.trim()).filter(Boolean)
 
     return {
         intro: cleanCatalogIntro(introLines.join(" ").trim()),
+        detailedDescription: detailedLines.join(" ").trim(),
+        ritualSteps: ritualLines,
         specs,
         actives,
+        activesDetails,
+        ingredients,
         benefits,
         provenance
     }
@@ -724,15 +770,21 @@ export default function ProductClient({
                                         </a>
                                     </div>
 
-                                    {/* 4. Les badges (actifs) */}
+                                    {/* 4. Les badges (actifs / avantages) */}
                                     <div className="flex flex-wrap items-center gap-2.5">
-                                        {(detectedTags.length > 0
-                                            ? detectedTags.slice(0, 4).map((t) => ({ key: t.id, label: t.label, emoji: t.emoji }))
-                                            : topAdvantages.slice(0, 3).map((adv, idx) => ({
-                                                key: `adv-${idx}`,
-                                                label: adv,
-                                                emoji: idx === 0 ? "🌿" : idx === 1 ? "✨" : "💧"
+                                        {(parsedData.benefits.length >= 3
+                                            ? parsedData.benefits.slice(0, 3).map((b, idx) => ({
+                                                key: `benefit-${idx}`,
+                                                label: b.charAt(0).toUpperCase() + b.slice(1),
+                                                emoji: idx === 0 ? "🌿" : idx === 1 ? "✨" : "🛡️"
                                             }))
+                                            : detectedTags.length > 0
+                                                ? detectedTags.slice(0, 4).map((t) => ({ key: t.id, label: t.label, emoji: t.emoji }))
+                                                : topAdvantages.slice(0, 3).map((adv, idx) => ({
+                                                    key: `adv-${idx}`,
+                                                    label: adv,
+                                                    emoji: idx === 0 ? "🌿" : idx === 1 ? "✨" : "💧"
+                                                }))
                                         ).map((badge) => (
                                             <span
                                                 key={badge.key}
@@ -1024,15 +1076,39 @@ export default function ProductClient({
                                                                                         </h3>
                                                                                     </div>
 
-                                                                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                                                    {parsedData.detailedDescription && (
                                                                                         <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
-                                                                                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
-                                                                                                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                                                                                                Application recommandée
+                                                                                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2D241E]">
+                                                                                                Description détaillée
                                                                                             </h3>
                                                                                             <p className="text-xs sm:text-sm text-[#3F3127] font-light leading-relaxed">
-                                                                                                {applicationRitual}
+                                                                                                {parsedData.detailedDescription}
                                                                                             </p>
+                                                                                        </div>
+                                                                                    )}
+
+                                                                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                                                        <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2.5">
+                                                                                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
+                                                                                                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                                                                                                Conseils d&apos;utilisation
+                                                                                            </h3>
+                                                                                            {parsedData.ritualSteps.length > 0 ? (
+                                                                                                <ol className="space-y-2 text-xs sm:text-sm text-[#3F3127] font-light leading-relaxed">
+                                                                                                    {parsedData.ritualSteps.map((step, i) => (
+                                                                                                        <li key={i} className="flex items-start gap-2.5">
+                                                                                                            <span className="w-5 h-5 rounded-full bg-[#8C6542]/15 text-[#8C6542] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                                                                                                {i + 1}
+                                                                                                            </span>
+                                                                                                            <span>{step}</span>
+                                                                                                        </li>
+                                                                                                    ))}
+                                                                                                </ol>
+                                                                                            ) : (
+                                                                                                <p className="text-xs sm:text-sm text-[#3F3127] font-light leading-relaxed">
+                                                                                                    {applicationRitual}
+                                                                                                </p>
+                                                                                            )}
                                                                                         </div>
 
                                                                                         <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
@@ -1070,7 +1146,30 @@ export default function ProductClient({
                                                                                             </span>
                                                                                         </div>
 
-                                                                                        {detectedTags.length > 0 ? (
+                                                                                        {parsedData.activesDetails.length > 0 ? (
+                                                                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                                                                {parsedData.activesDetails.map((item, idx) => (
+                                                                                                    <div
+                                                                                                        key={idx}
+                                                                                                        className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] flex items-start gap-4"
+                                                                                                    >
+                                                                                                        <div className="w-11 h-11 rounded-2xl bg-white border border-[#E8DFC9] flex items-center justify-center text-xl shrink-0 shadow-xs">
+                                                                                                            {idx === 0 ? "🌺" : "✨"}
+                                                                                                        </div>
+                                                                                                        <div className="space-y-1 flex-1 min-w-0">
+                                                                                                            <h3 className="text-sm font-bold font-serif text-[#2D241E]">
+                                                                                                                {item.name}
+                                                                                                            </h3>
+                                                                                                            {item.description && (
+                                                                                                                <p className="text-xs text-[#5C493C] font-light leading-relaxed">
+                                                                                                                    {item.description}
+                                                                                                                </p>
+                                                                                                            )}
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                ))}
+                                                                                            </div>
+                                                                                        ) : detectedTags.length > 0 ? (
                                                                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                                                                 {detectedTags.map((tag) => {
                                                                                                     const passport = BOTANICAL_PASSPORTS[tag.id]
@@ -1111,6 +1210,27 @@ export default function ProductClient({
                                                                                             </div>
                                                                                         )}
                                                                                     </div>
+
+                                                                                    {parsedData.ingredients.length > 0 && (
+                                                                                        <div className="space-y-3 pt-2 border-t border-[#E8DFC9]/60">
+                                                                                            <div className="flex items-center gap-2 text-[#8C6542]">
+                                                                                                <Leaf className="w-4 h-4 text-emerald-700" />
+                                                                                                <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                                                                    Ingrédients complémentaires (INCI)
+                                                                                                </span>
+                                                                                            </div>
+                                                                                            <div className="flex flex-wrap gap-2">
+                                                                                                {parsedData.ingredients.map((ing, i) => (
+                                                                                                    <span
+                                                                                                        key={i}
+                                                                                                        className="px-3 py-1.5 rounded-full bg-[#FAF8F5] border border-[#E8DFC9] text-xs font-medium text-[#2D241E]"
+                                                                                                    >
+                                                                                                        {ing}
+                                                                                                    </span>
+                                                                                                ))}
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    )}
 
                                                                                     <div className="space-y-4 pt-2 border-t border-[#E8DFC9]/60">
                                                                                         <div className="flex items-center gap-2 text-[#8C6542]">

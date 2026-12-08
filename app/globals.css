@@ -206,6 +206,16 @@
   }
 }
 
+/* Native OS Scrollbar tinted in Moomel's palette (preserves 100% native GPU fluidity) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #8C6542 #FDFBF7;
+}
+
+html.dark {
+  scrollbar-color: #C79A6B #151210;
+}
+
 /* Global Scrollbar Hiding (Chrome, Safari, Edge, Firefox) */
 .hide-scrollbar,
 .no-scrollbar,

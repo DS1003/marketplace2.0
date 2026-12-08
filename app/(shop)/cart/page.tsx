@@ -5,9 +5,10 @@ import Link from "next/link"
 import NextImage from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-    ShoppingBag, Trash2, Plus, Minus, ArrowRight, Heart,
+    Trash2, Plus, Minus, ArrowRight, Heart,
     ShieldCheck, Truck, CornerDownLeft, ArrowLeft, Info, HelpCircle, Leaf
 } from "lucide-react"
+import { ShoppingCart } from "reicon-react"
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -63,7 +64,7 @@ export default function CartPage() {
             <div className="min-h-dvh bg-[#FDFBF7]">
                 <section className="pt-24 sm:pt-32 lg:pt-36 pb-24 px-4 flex flex-col items-center justify-center text-center space-y-8">
                     <div className="w-20 h-20 sm:w-24 sm:h-24 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-2">
-                        <ShoppingBag className="w-9 h-9 sm:w-10 sm:h-10" />
+                        <ShoppingCart size={36} className="w-9 h-9 sm:w-10 sm:h-10" />
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-bold text-[#2D241E]">Votre panier est vide</h1>
                     <p className="text-sm sm:text-base text-muted-foreground max-w-md italic">

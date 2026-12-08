@@ -11,7 +11,7 @@ const slides = [
   {
     id: 1,
     image: "/images/hero-beaute-naturelle.jpg",
-    imageClass: "object-cover object-[70%_25%] md:object-center",
+    imageClass: "object-cover object-[84%_18%] md:object-center",
     badge: "Beauté Naturelle",
     title1: "Beauté Naturelle &",
     title2: "Savoir-Faire Local",
@@ -38,7 +38,7 @@ const slides = [
   {
     id: 3,
     image: "/images/hero-engagement-local-v3.jpg",
-    imageClass: "object-cover object-top",
+    imageClass: "object-cover object-[50%_15%] md:object-top",
     badge: "Engagement Local",
     title1: "Engagement Local &",
     title2: "Terroir Vivant",
@@ -80,7 +80,7 @@ export function Hero() {
           setIsPaused(false)
         }
       }}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#151210] flex flex-col justify-between pt-20 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pt-20 lg:pb-5 xl:pt-24 xl:pb-10"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#151210] flex flex-col justify-between pt-18 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pt-20 lg:pb-5 xl:pt-24 xl:pb-10"
     >
       {/* Cinematic Background Slides with Ken Burns Effect */}
       <AnimatePresence initial={false}>
@@ -138,14 +138,14 @@ export function Hero() {
               sizes="100vw"
             />
           )}
-          {/* Light vignette preserving luminous warm tones while keeping white text legible */}
-          <div className="absolute inset-0 bg-black/10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/15 to-transparent" />
+          {/* Mobile bottom-weighted scrim for clean portrait headroom + readable text */}
+          <div className="absolute inset-0 bg-black/5 md:bg-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent md:from-black/45 md:via-black/15" />
         </motion.div>
       </AnimatePresence>
 
-      {/* Main Content Container */}
-      <div className="relative z-10 my-auto mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center">
+      {/* Main Content Container (Bottom-anchored on mobile so portraits shine above, centered on md+) */}
+      <div className="relative z-10 mt-auto mb-3 md:my-auto mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSlide.id}
@@ -161,23 +161,23 @@ export function Hero() {
                   initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, delay: prefersReducedMotion ? 0 : 0.3 }}
-                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 sm:px-5 py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.12em] sm:tracking-[0.15em] uppercase text-white backdrop-blur-xl shadow-2xl"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 sm:px-5 py-1 sm:py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-[#FAF8F5] backdrop-blur-xl shadow-lg"
                 >
-                  <Sparkles size={14} className="text-[#E8DFC9] shrink-0" />
+                  <Sparkles size={13} className="text-[#F5E6CC] shrink-0" />
                   <span className="truncate sm:whitespace-normal">{currentSlide.badge}</span>
                 </motion.div>
               </div>
 
               {/* Editorial Title */}
-                <div className="flex flex-col mb-3 lg:mb-4 xl:mb-7">
+                <div className="flex flex-col mb-2.5 sm:mb-3 lg:mb-4 xl:mb-7">
                   <motion.h1
-                    className="font-serif text-[clamp(1.85rem,4.4vw+0.4rem,4.75rem)] font-light tracking-tight text-white leading-[1.08]"
+                    className="font-serif text-[clamp(2.15rem,8.5vw,4.75rem)] md:text-[clamp(1.85rem,4.4vw+0.4rem,4.75rem)] font-normal md:font-light tracking-tight text-white leading-[1.06] drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]"
                     initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.4, ease: "easeOut" }}
                   >
-                    {currentSlide.title1} <br className="hidden sm:inline" />
-                    <span className="font-serif italic font-normal text-[#FAF8F5]">
+                    {currentSlide.title1} <br />
+                    <span className="font-serif italic font-medium text-[#F5E6CC]">
                       {currentSlide.title2}
                     </span>
                   </motion.h1>
@@ -185,7 +185,7 @@ export function Hero() {
 
                 {/* Description */}
                 <motion.p
-                  className="mx-auto mb-5 lg:mb-6 xl:mb-10 max-w-xl md:max-w-2xl text-sm sm:text-[15px] xl:text-lg font-light leading-relaxed text-white/85 font-sans"
+                  className="mx-auto mb-5 sm:mb-6 lg:mb-6 xl:mb-10 max-w-[330px] sm:max-w-xl md:max-w-2xl text-[13.5px] sm:text-[15px] xl:text-lg font-normal md:font-light leading-relaxed text-white/95 md:text-white/85 font-sans drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.6 }}
@@ -195,30 +195,30 @@ export function Hero() {
 
                 {/* Call To Actions */}
                 <motion.div
-                  className="flex flex-col sm:flex-row gap-3 md:gap-5 justify-center items-center"
+                  className="flex flex-row flex-wrap gap-2.5 sm:gap-3 md:gap-5 justify-center items-center"
                   initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.75 }}
                 >
-                  <div className="w-full sm:w-auto">
+                  <div>
                     <Button
                       asChild
                       size="lg"
-                      className="group relative min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 w-full sm:w-auto overflow-hidden rounded-full bg-white px-6 sm:px-7 xl:px-10 text-sm xl:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5] whitespace-normal text-center"
+                      className="group relative min-h-10 sm:min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 overflow-hidden rounded-full bg-white px-5 sm:px-7 xl:px-10 text-xs sm:text-sm xl:text-base font-semibold text-stone-950 shadow-xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5] whitespace-nowrap"
                     >
-                      <Link href={currentSlide.primaryHref} className="relative z-10 flex items-center justify-center gap-2">
+                      <Link href={currentSlide.primaryHref} className="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2">
                         <span>{currentSlide.primaryCTA}</span>
-                        <ArrowRight size={18} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                        <ArrowRight size={15} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                       </Link>
                     </Button>
                   </div>
 
-                  <div className="w-full sm:w-auto">
+                  <div>
                     <Button
                       asChild
                       size="lg"
                       variant="outline"
-                      className="group min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 w-full sm:w-auto rounded-full border border-white/25 bg-white/5 text-white px-6 sm:px-7 xl:px-10 text-sm xl:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950 whitespace-normal text-center"
+                      className="group min-h-10 sm:min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 rounded-full border border-white/35 bg-black/25 md:bg-white/5 text-white px-4 sm:px-7 xl:px-10 text-xs sm:text-sm xl:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950 whitespace-nowrap"
                     >
                       <Link href={currentSlide.secondaryHref} className="flex items-center justify-center gap-2">
                         <Sparkles size={16} className="shrink-0 text-[#E8DFC9] group-hover:text-stone-950 transition-colors" />

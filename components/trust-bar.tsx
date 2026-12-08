@@ -38,10 +38,10 @@ export function TrustBar() {
   return (
     <section 
       ref={ref} 
-      className="relative border-y border-stone-200/70 dark:border-stone-800/70 bg-[#FAF8F5]/95 dark:bg-stone-950/90 backdrop-blur-md py-6 md:py-8 transition-colors"
+      className="relative border-y border-stone-200/70 dark:border-stone-800/70 bg-[#FAF8F5]/95 dark:bg-stone-950/90 backdrop-blur-md py-5 md:py-8 transition-colors"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 lg:gap-6">
           {trustItems.map((item, index) => {
             const Icon = item.icon
             return (
@@ -54,10 +54,10 @@ export function TrustBar() {
                   delay: index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group relative flex items-center gap-4 p-2 rounded-2xl transition-all duration-300 hover:bg-white/60 dark:hover:bg-stone-900/40"
+                className="group relative flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 p-3 sm:p-2 rounded-2xl bg-white/70 sm:bg-transparent border border-[#E8DFC9]/60 sm:border-none transition-all duration-300 hover:bg-white/80 dark:hover:bg-stone-900/40"
               >
-                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#8C6542]/10 dark:bg-[#8C6542]/20 text-[#8C6542] dark:text-[#D4A574] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#8C6542] group-hover:text-white shadow-sm">
-                  <Icon size={22} className="transition-transform duration-300 group-hover:scale-110" />
+                <div className="relative flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[#8C6542]/10 dark:bg-[#8C6542]/20 text-[#8C6542] dark:text-[#D4A574] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#8C6542] group-hover:text-white shadow-xs">
+                  <Icon size={20} className="transition-transform duration-300 group-hover:scale-110" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 mb-0.5">

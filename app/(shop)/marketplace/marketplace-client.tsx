@@ -8,7 +8,7 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import {
     Search, SliderHorizontal, ChevronLeft, ChevronRight,
-    Heart, Bag2, Star, ShieldCheck, Location, Leaf, Box, MedalStar,
+    Heart, ShoppingCart, Star, ShieldCheck, Location, Leaf, Box, MedalStar,
     ArrowRight, X, Eye, Sparkles, RotateLeft, MessageCircle,
     Grid, Grid2, Tag
 } from "reicon-react"
@@ -584,7 +584,7 @@ export default function MarketplaceClient({
                                                         : "bg-white dark:bg-stone-900 text-muted-foreground border border-stone-200/80 dark:border-stone-800 hover:text-foreground"
                                                 )}
                                             >
-                                                <Bag2 size={13} />
+                                                <ShoppingCart size={13} />
                                                 Tarif direct ({pricedCount})
                                             </button>
 
@@ -936,7 +936,7 @@ export default function MarketplaceClient({
                                                                                 className="flex-1 sm:flex-initial rounded-full h-9 sm:h-9 px-3.5 text-xs font-medium bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 transition-all shadow-xs cursor-pointer gap-1.5"
                                                                                 onClick={(e) => handleAddToCart(product, e)}
                                                                             >
-                                                                                <Bag2 size={13} /> <span>Ajouter</span>
+                                                                                <ShoppingCart size={13} /> <span>Ajouter</span>
                                                                             </Button>
                                                                         ) : (
                                                                             <Button
@@ -1136,7 +1136,7 @@ export default function MarketplaceClient({
                                                                 : "bg-white dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 hover:border-stone-400"
                                                         )}
                                                     >
-                                                        <Bag2 size={16} />
+                                                        <ShoppingCart size={16} />
                                                         <span className="font-semibold text-xs leading-tight">Tarifs affichés</span>
                                                         <span className="text-[10px] opacity-80">Commande directe ({pricedCount})</span>
                                                     </button>
@@ -1364,7 +1364,7 @@ export default function MarketplaceClient({
                                                                     }}
                                                                     className="w-full h-12 rounded-full bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 font-medium transition-all cursor-pointer flex items-center justify-center gap-2"
                                                                 >
-                                                                    <Bag2 size={16} /> Ajouter au panier
+                                                                    <ShoppingCart size={16} /> Ajouter au panier
                                                                 </Button>
                                                             ) : (
                                                                 <a

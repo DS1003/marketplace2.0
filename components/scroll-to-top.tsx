@@ -33,15 +33,15 @@ export function ScrollToTop() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.8, y: 16 }}
                     transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="fixed bottom-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.75rem))] lg:bottom-8 right-4 sm:right-6 lg:right-8 z-30"
+                    className="fixed bottom-[max(5.75rem,calc(env(safe-area-inset-bottom)+5rem))] lg:bottom-8 right-3.5 sm:right-6 lg:right-8 z-30"
                 >
                     <Button
                         size="icon"
                         onClick={scrollToTop}
-                        className="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-primary text-primary-foreground shadow-xl hover:bg-primary/90 transition-transform active:scale-95 border border-white/20 backdrop-blur-md cursor-pointer"
+                        className="h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-primary text-primary-foreground shadow-xl hover:bg-primary/90 transition-transform active:scale-95 border border-white/20 backdrop-blur-md cursor-pointer"
                         aria-label="Retour en haut de page"
                     >
-                        <ArrowUp className="h-5 w-5" />
+                        <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
                     </Button>
                 </motion.div>
             )}

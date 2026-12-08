@@ -6,11 +6,12 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-    Search, Heart, ShoppingBag, Star, MapPin,
+    Search, Heart, Star, MapPin,
     Package, ArrowRight, Globe, Facebook, Instagram, Twitter,
     CheckCircle2, Truck, ShieldCheck, Leaf, Quote, Award, Sparkles,
     Phone, Mail, Building2, GraduationCap
 } from "lucide-react"
+import { ShoppingCart } from "reicon-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -250,7 +251,7 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
                             </div>
                             <Button asChild size="lg" className="bg-white text-[#2D241E] hover:bg-primary hover:text-white rounded-full h-13 sm:h-14 px-6 sm:px-8 text-base sm:text-lg font-bold transition-all shadow-xl">
                                 <Link href={spotlightHref}>
-                                    <ShoppingBag className="w-5 h-5 mr-2.5 shrink-0" /> J&apos;en profite
+                                    <ShoppingCart size={18} className="mr-2.5 shrink-0" /> J&apos;en profite
                                 </Link>
                             </Button>
                         </div>

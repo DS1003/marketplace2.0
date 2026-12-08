@@ -4,7 +4,7 @@ import NextImage from "next/image"
 import Link from "next/link"
 import { motion, useInView } from "framer-motion"
 import { useRef, useState, useEffect } from "react"
-import { Star, Bag2, Heart, ArrowRight, Sparkles, Leaf } from "reicon-react"
+import { Star, ShoppingCart, Heart, ArrowRight, Sparkles, Leaf } from "reicon-react"
 import { Button } from "@/components/ui/button"
 import { useRouter } from "next/navigation"
 import { useCart } from "@/providers/cart-provider"
@@ -258,7 +258,7 @@ export function FeaturedProducts({
                           onClick={(e) => handleAddToCart(product, e)}
                           className="w-full h-11 rounded-full bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 font-medium text-xs tracking-wider uppercase shadow-xl flex items-center justify-center gap-2 cursor-pointer"
                         >
-                          <Bag2 size={15} />
+                          <ShoppingCart size={15} />
                           <span>Ajouter au Rituel</span>
                         </Button>
                       ) : (
@@ -319,7 +319,7 @@ export function FeaturedProducts({
                           variant="secondary"
                           className="w-full h-11 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
                         >
-                          <Bag2 size={15} />
+                          <ShoppingCart size={15} />
                           <span>Ajouter au Panier</span>
                         </Button>
                       ) : (

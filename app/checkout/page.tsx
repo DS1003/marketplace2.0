@@ -6,10 +6,11 @@ import NextImage from "next/image"
 import { useRouter, useSearchParams } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import {
-    ChevronRight, ChevronDown, Lock, MapPin, CreditCard, ShoppingBag,
+    ChevronRight, ChevronDown, Lock, MapPin, CreditCard,
     ArrowLeft, CheckCircle2, ShieldCheck, Truck, Package,
     Info, Sparkles, Plus, AlertCircle, Leaf, Award, Loader2, Smartphone
 } from "lucide-react"
+import { ShoppingCart } from "reicon-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -204,7 +205,7 @@ function CheckoutPageContent() {
                         className="w-full min-h-14 px-4 py-3.5 flex items-center justify-between gap-3 text-left"
                     >
                         <span className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#2D241E] min-w-0">
-                            <ShoppingBag className="w-4 h-4 text-primary shrink-0" />
+                            <ShoppingCart size={16} className="text-primary shrink-0" />
                             <span className="truncate">
                                 {mobileSummaryOpen ? "Masquer le récapitulatif" : "Voir le récapitulatif"} ({totalItems || items.length})
                             </span>

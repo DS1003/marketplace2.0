@@ -56,14 +56,14 @@ export function FeaturedCategories() {
   const isInView = useInView(ref, { once: true, amount: 0.15 })
 
   return (
-    <section ref={ref} className="py-16 md:py-28 bg-[#FAF8F5]/50 dark:bg-stone-950/40 relative overflow-hidden">
+    <section ref={ref} className="py-12 md:py-24 bg-[#FAF8F5]/50 dark:bg-stone-950/40 relative overflow-hidden">
       {/* Delicate background ambient lights */}
       <div className="absolute -right-40 top-1/4 h-[500px] w-[500px] rounded-full bg-[#8C6542]/5 blur-[120px] pointer-events-none" />
       <div className="absolute -left-40 bottom-10 h-[500px] w-[500px] rounded-full bg-[#8C6542]/5 blur-[120px] pointer-events-none" />
 
       <div className="container mx-auto px-4 lg:px-8 relative z-10 max-w-7xl">
         {/* Section Header */}
-        <div className="text-center mb-14 md:mb-20 max-w-2xl mx-auto">
+        <div className="text-center mb-9 md:mb-16 max-w-2xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}

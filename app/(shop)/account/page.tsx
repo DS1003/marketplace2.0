@@ -7,10 +7,11 @@ import NextImage from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   User, Package, MapPin, CreditCard, Settings,
-  LogOut, Heart, ShoppingBag, ChevronRight, Star,
+  LogOut, Heart, ChevronRight, Star,
   ShieldCheck, ArrowRight, MessageCircle, Clock, Award,
   LayoutDashboard, Activity, CheckCircle2, Truck, RefreshCw, X, Eye
 } from "lucide-react"
+import { ShoppingCart } from "reicon-react"
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -393,7 +394,7 @@ function AccountPageContent() {
                       <p className="text-xs text-muted-foreground mt-1">Historique de vos rituels et achats d&apos;artisanat.</p>
                     </div>
                     <Link href="/marketplace" className="min-h-11 inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline uppercase tracking-wider self-start sm:self-auto">
-                      <ShoppingBag className="w-4 h-4 shrink-0" /> Nouvelle Commande
+                      <ShoppingCart size={16} className="shrink-0" /> Nouvelle Commande
                     </Link>
                   </div>
 

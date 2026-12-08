@@ -2,7 +2,8 @@ import { getWishlist } from "@/lib/actions/wishlist"
 import { FeaturedProducts } from "@/components/featured-products"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { Heart, ShoppingBag, ArrowLeft } from "lucide-react"
+import { Heart, ArrowLeft } from "lucide-react"
+import { ShoppingCart } from "reicon-react"
 
 export default async function WishlistPage() {
   const wishlistRes = await getWishlist()
@@ -63,7 +64,7 @@ export default async function WishlistPage() {
           <Button asChild className="rounded-full px-8 h-14 bg-primary text-primary-foreground hover:scale-105 transition-transform shadow-xl shadow-primary/20">
             <Link href="/marketplace">
               Découvrir nos rituels
-              <ShoppingBag className="ml-2 h-5 w-5" />
+              <ShoppingCart size={18} className="ml-2" />
             </Link>
           </Button>
         </section>

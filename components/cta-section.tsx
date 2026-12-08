@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Bag2, Sparkles } from "reicon-react"
+import { ArrowRight, ShoppingCart, Sparkles } from "reicon-react"
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import { useScrollAnimation } from "@/hooks/use-scroll-animation"
 import { useRef } from "react"
@@ -74,7 +74,7 @@ export function CTASection() {
               className="min-h-13 md:min-h-14 h-auto py-3 w-full sm:w-auto rounded-full bg-white px-6 sm:px-8 md:px-10 text-sm md:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5] whitespace-normal text-center"
             >
               <Link href="/marketplace" className="flex items-center justify-center gap-2">
-                <Bag2 size={18} className="shrink-0" />
+                <ShoppingCart size={18} className="shrink-0" />
                 <span>Commander nos Soins</span>
                 <ArrowRight size={16} className="shrink-0" />
               </Link>

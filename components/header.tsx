@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import NextImage from "next/image"
 import Link from "next/link"
-import { Search, Bag2, User, Menu, X, Heart, Settings, Logout, Category } from "reicon-react"
+import { Search, ShoppingCart, User, Menu, X, Heart, Settings, Logout, Category } from "reicon-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useSession, signOut } from "next-auth/react"
@@ -171,7 +171,7 @@ export function Header() {
                 )}
               >
                 <Link href="/cart" aria-label="Panier de soins">
-                  <Bag2 size={18} />
+                  <ShoppingCart size={18} />
                   {totalItems > 0 && (
                     <motion.span
                       key={totalItems}

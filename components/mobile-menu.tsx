@@ -4,7 +4,7 @@ import { useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import NextImage from "next/image"
-import { X, ChevronRight, User, Bag2, Category, Heart, Instagram, Global } from "reicon-react"
+import { X, ChevronRight, User, ShoppingCart, Category, Heart, Instagram, Global } from "reicon-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useRouter } from "next/navigation"
@@ -139,7 +139,7 @@ export function MobileMenu({ isOpen, setIsOpen, pathname, session, totalItems, n
                       onClick={() => setIsOpen(false)}
                     >
                       <div className="relative">
-                        <Bag2 size={19} className="text-[#8C6542] dark:text-[#D4A574]" />
+                        <ShoppingCart size={19} className="text-[#8C6542] dark:text-[#D4A574]" />
                         {totalItems > 0 && (
                           <span className="absolute -top-1.5 -right-2.5 h-4 min-w-4 px-1 rounded-full bg-[#8C6542] text-white text-[9px] flex items-center justify-center font-bold">
                             {totalItems}

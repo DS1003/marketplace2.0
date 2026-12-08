@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import NextImage from "next/image"
-import { Bag2, Menu, User, Sparkles, Leaf } from "reicon-react"
+import { ShoppingCart, Menu, User, Sparkles, Leaf } from "reicon-react"
 import {
   CommandDialog,
   CommandEmpty,
@@ -148,7 +148,7 @@ export function SearchCommand({ isOpen, setIsOpen }: SearchCommandProps) {
         <CommandSeparator />
         <CommandGroup heading="Navigation">
           <CommandItem onSelect={() => runCommand(() => router.push("/marketplace"))} className="cursor-pointer">
-            <Bag2 size={16} className="mr-2 text-[#8C6542] dark:text-[#D4A574]" />
+            <ShoppingCart size={16} className="mr-2 text-[#8C6542] dark:text-[#D4A574]" />
             <span>Parcourir toute la boutique</span>
           </CommandItem>
           <CommandItem onSelect={() => runCommand(() => router.push("/categories"))} className="cursor-pointer">

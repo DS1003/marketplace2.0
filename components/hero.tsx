@@ -80,7 +80,7 @@ export function Hero() {
           setIsPaused(false)
         }
       }}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#151210] flex flex-col justify-between pt-20 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:pt-20 lg:pb-6 xl:pt-24 xl:pb-10"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#151210] flex flex-col justify-between pt-20 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pt-20 lg:pb-5 xl:pt-24 xl:pb-10"
     >
       {/* Cinematic Background Slides with Ken Burns Effect */}
       <AnimatePresence initial={false}>
@@ -156,135 +156,135 @@ export function Hero() {
             className="w-full max-w-4xl"
           >
             {/* Pill Badge */}
-            <div className="mb-4 lg:mb-5 xl:mb-7 flex justify-center">
-              <motion.div
-                initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, delay: prefersReducedMotion ? 0 : 0.3 }}
-                className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 sm:px-5 py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.12em] sm:tracking-[0.15em] uppercase text-white backdrop-blur-xl shadow-2xl"
-              >
-                <Sparkles size={14} className="text-[#E8DFC9] shrink-0" />
-                <span className="truncate sm:whitespace-normal">{currentSlide.badge}</span>
+              <div className="mb-3 lg:mb-4 xl:mb-7 flex justify-center">
+                <motion.div
+                  initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, delay: prefersReducedMotion ? 0 : 0.3 }}
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 sm:px-5 py-1.5 md:py-2 text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.12em] sm:tracking-[0.15em] uppercase text-white backdrop-blur-xl shadow-2xl"
+                >
+                  <Sparkles size={14} className="text-[#E8DFC9] shrink-0" />
+                  <span className="truncate sm:whitespace-normal">{currentSlide.badge}</span>
+                </motion.div>
+              </div>
+
+              {/* Editorial Title */}
+                <div className="flex flex-col mb-3 lg:mb-4 xl:mb-7">
+                  <motion.h1
+                    className="font-serif text-[clamp(1.85rem,4.4vw+0.4rem,4.75rem)] font-light tracking-tight text-white leading-[1.08]"
+                    initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.4, ease: "easeOut" }}
+                  >
+                    {currentSlide.title1} <br className="hidden sm:inline" />
+                    <span className="font-serif italic font-normal text-[#FAF8F5]">
+                      {currentSlide.title2}
+                    </span>
+                  </motion.h1>
+                </div>
+
+                {/* Description */}
+                <motion.p
+                  className="mx-auto mb-5 lg:mb-6 xl:mb-10 max-w-xl md:max-w-2xl text-sm sm:text-[15px] xl:text-lg font-light leading-relaxed text-white/85 font-sans"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.6 }}
+                >
+                  {currentSlide.description}
+                </motion.p>
+
+                {/* Call To Actions */}
+                <motion.div
+                  className="flex flex-col sm:flex-row gap-3 md:gap-5 justify-center items-center"
+                  initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.75 }}
+                >
+                  <div className="w-full sm:w-auto">
+                    <Button
+                      asChild
+                      size="lg"
+                      className="group relative min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 w-full sm:w-auto overflow-hidden rounded-full bg-white px-6 sm:px-7 xl:px-10 text-sm xl:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5] whitespace-normal text-center"
+                    >
+                      <Link href={currentSlide.primaryHref} className="relative z-10 flex items-center justify-center gap-2">
+                        <span>{currentSlide.primaryCTA}</span>
+                        <ArrowRight size={18} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                      </Link>
+                    </Button>
+                  </div>
+
+                  <div className="w-full sm:w-auto">
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="outline"
+                      className="group min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 w-full sm:w-auto rounded-full border border-white/25 bg-white/5 text-white px-6 sm:px-7 xl:px-10 text-sm xl:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950 whitespace-normal text-center"
+                    >
+                      <Link href={currentSlide.secondaryHref} className="flex items-center justify-center gap-2">
+                        <Sparkles size={16} className="shrink-0 text-[#E8DFC9] group-hover:text-stone-950 transition-colors" />
+                        <span>{currentSlide.secondaryCTA}</span>
+                      </Link>
+                    </Button>
+                  </div>
+                </motion.div>
               </motion.div>
-            </div>
-
-            {/* Editorial Title */}
-            <div className="flex flex-col mb-4 lg:mb-5 xl:mb-7">
-              <motion.h1
-                className="font-serif text-[clamp(2rem,4.8vw+0.5rem,4.75rem)] font-light tracking-tight text-white leading-[1.08]"
-                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.4, ease: "easeOut" }}
-              >
-                {currentSlide.title1} <br className="hidden sm:inline" />
-                <span className="font-serif italic font-normal text-[#FAF8F5]">
-                  {currentSlide.title2}
-                </span>
-              </motion.h1>
-            </div>
-
-            {/* Description */}
-            <motion.p
-              className="mx-auto mb-6 lg:mb-8 xl:mb-10 max-w-xl md:max-w-2xl text-sm sm:text-base xl:text-lg font-light leading-relaxed text-white/85 font-sans"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.6 }}
-            >
-              {currentSlide.description}
-            </motion.p>
-
-            {/* Call To Actions */}
-            <motion.div
-              className="flex flex-col sm:flex-row gap-3 md:gap-5 justify-center items-center"
-              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.75 }}
-            >
-              <div className="w-full sm:w-auto">
-                <Button
-                  asChild
-                  size="lg"
-                  className="group relative min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 w-full sm:w-auto overflow-hidden rounded-full bg-white px-6 sm:px-7 xl:px-10 text-sm xl:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5] whitespace-normal text-center"
-                >
-                  <Link href={currentSlide.primaryHref} className="relative z-10 flex items-center justify-center gap-2">
-                    <span>{currentSlide.primaryCTA}</span>
-                    <ArrowRight size={18} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-              </div>
-
-              <div className="w-full sm:w-auto">
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="group min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 w-full sm:w-auto rounded-full border border-white/25 bg-white/5 text-white px-6 sm:px-7 xl:px-10 text-sm xl:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950 whitespace-normal text-center"
-                >
-                  <Link href={currentSlide.secondaryHref} className="flex items-center justify-center gap-2">
-                    <Sparkles size={16} className="shrink-0 text-[#E8DFC9] group-hover:text-stone-950 transition-colors" />
-                    <span>{currentSlide.secondaryCTA}</span>
-                  </Link>
-                </Button>
-              </div>
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* Ergonomic Navigation Controls in Normal Flow */}
-      <div className="relative z-30 mt-4 lg:mt-6 xl:mt-8 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Minimalist Slide Progress Indicator */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
-          {slides.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => jumpToSlide(idx)}
-              className="min-h-11 px-1 flex items-center cursor-pointer group"
-              aria-label={`Aller au rituel ${idx + 1}`}
-              aria-current={current === idx ? "true" : undefined}
-            >
-              <motion.div
-                animate={{
-                  width: current === idx ? 48 : 14,
-                  backgroundColor: current === idx ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.3)"
-                }}
-                transition={{ duration: prefersReducedMotion ? 0.15 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="h-[2px] rounded-full group-hover:bg-white/80 transition-colors"
-                layout={!prefersReducedMotion}
-              />
-            </button>
-          ))}
-        </div>
-
-        {/* Counter & Arrows */}
-        <div className="flex items-center gap-4 sm:gap-5">
-          <div className="hidden sm:flex items-center text-white/60 font-mono text-xs tracking-widest">
-            <span className="text-white font-semibold">0{current + 1}</span>
-            <span className="mx-2 text-white/30">/</span>
-            <span>0{slides.length}</span>
+            </AnimatePresence>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={prevSlide}
-              className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/25 backdrop-blur-xl text-white transition-all duration-300 hover:bg-white hover:text-stone-950 hover:scale-105 active:scale-95"
-              aria-label="Rituel précédent"
-            >
-              <ChevronLeft size={20} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
-            </button>
-            <button
-              type="button"
-              onClick={nextSlide}
-              className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/25 backdrop-blur-xl text-white transition-all duration-300 hover:bg-white hover:text-stone-950 hover:scale-105 active:scale-95"
-              aria-label="Rituel suivant"
-            >
-              <ChevronRight size={20} className="transition-transform duration-300 group-hover:translate-x-0.5" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+          {/* Ergonomic Navigation Controls in Normal Flow */}
+            <div className="relative z-30 mt-3 lg:mt-4 xl:mt-8 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+              {/* Minimalist Slide Progress Indicator */}
+              <div className="flex items-center gap-1.5 sm:gap-2.5">
+                {slides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => jumpToSlide(idx)}
+                    className="min-h-11 px-1 flex items-center cursor-pointer group"
+                    aria-label={`Aller au rituel ${idx + 1}`}
+                    aria-current={current === idx ? "true" : undefined}
+                  >
+                    <motion.div
+                      animate={{
+                        width: current === idx ? 48 : 14,
+                        backgroundColor: current === idx ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.3)"
+                      }}
+                      transition={{ duration: prefersReducedMotion ? 0.15 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-[2px] rounded-full group-hover:bg-white/80 transition-colors"
+                      layout={!prefersReducedMotion}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              {/* Counter & Arrows */}
+              <div className="flex items-center gap-4 sm:gap-5">
+                <div className="hidden sm:flex items-center text-white/60 font-mono text-xs tracking-widest">
+                  <span className="text-white font-semibold">0{current + 1}</span>
+                  <span className="mx-2 text-white/30">/</span>
+                  <span>0{slides.length}</span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/25 backdrop-blur-xl text-white transition-all duration-300 hover:bg-white hover:text-stone-950 hover:scale-105 active:scale-95"
+                    aria-label="Rituel précédent"
+                  >
+                    <ChevronLeft size={20} className="transition-transform duration-300 group-hover:-translate-x-0.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    className="group flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/25 backdrop-blur-xl text-white transition-all duration-300 hover:bg-white hover:text-stone-950 hover:scale-105 active:scale-95"
+                    aria-label="Rituel suivant"
+                  >
+                    <ChevronRight size={20} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          )
 }

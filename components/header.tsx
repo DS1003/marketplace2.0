@@ -91,7 +91,7 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "relative px-3.5 xl:px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors duration-200",
+                      "relative px-3 xl:px-4 py-1.5 rounded-full text-xs xl:text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors duration-200",
                       isActive
                         ? "text-[#2D241E] dark:text-stone-950 font-semibold"
                         : !shouldBeTransparent
@@ -235,7 +235,7 @@ export function Header() {
                         </div>
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator className="bg-stone-200/50 dark:bg-stone-800/50 my-1.5" />
-                      
+
                       <div className="space-y-1">
                         <DropdownMenuItem asChild className="rounded-xl cursor-pointer py-2.5 px-3 focus:bg-[#8C6542]/10 transition-colors">
                           <Link href="/account" className="flex items-center gap-3 w-full">
@@ -288,7 +288,7 @@ export function Header() {
                       </div>
 
                       <DropdownMenuSeparator className="bg-stone-200/50 dark:bg-stone-800/50 my-1.5" />
-                      <DropdownMenuItem 
+                      <DropdownMenuItem
                         onClick={() => signOut({ callbackUrl: "/", redirect: true })}
                         className="rounded-xl cursor-pointer py-2.5 px-3 focus:bg-red-500/10 text-red-600 dark:text-red-400 transition-colors"
                       >
@@ -306,8 +306,8 @@ export function Header() {
                     asChild
                     className={cn(
                       "rounded-full px-4 xl:px-5 h-9 text-[11px] xl:text-xs font-medium tracking-wider uppercase transition-all shadow-xs whitespace-nowrap",
-                      !shouldBeTransparent 
-                        ? "bg-[#2D241E] text-white hover:bg-[#3F3127] dark:bg-white dark:text-stone-950 dark:hover:bg-stone-100" 
+                      !shouldBeTransparent
+                        ? "bg-[#2D241E] text-white hover:bg-[#3F3127] dark:bg-white dark:text-stone-950 dark:hover:bg-stone-100"
                         : "bg-white text-stone-950 hover:bg-white/90"
                     )}
                   >
@@ -341,7 +341,7 @@ export function Header() {
                   aria-expanded={isMenuOpen}
                   aria-controls="mobile-navigation-drawer"
                   className={cn(
-                    "rounded-full h-11 w-11", 
+                    "rounded-full h-11 w-11",
                     !shouldBeTransparent || isMenuOpen ? "text-foreground" : "text-white"
                   )}
                   onClick={() => setIsMenuOpen(!isMenuOpen)}

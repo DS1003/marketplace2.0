@@ -434,317 +434,296 @@ export default function MarketplaceClient({
     return (
         <div className="min-h-dvh bg-[#FAF8F5] text-stone-900 selection:bg-amber-100 selection:text-amber-900 transition-colors">
 
-            {/* 1️⃣ Editorial Header Section — Mobile-First & 11"/13" Laptop Optimized */}
-            <header className="pt-22 pb-5 sm:pt-24 lg:pt-[92px] lg:pb-6 xl:pt-28 xl:pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                <FadeContent blur={true} duration={0.6}>
-                    <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-                        <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#8C6542] dark:text-[#D4A574] mb-2.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20 max-w-full">
-                            <Sparkles size={13} className="text-[#8C6542] shrink-0" />
-                            <span className="truncate">Haute Cosmétique Botanique • Casamance</span>
-                        </span>
+            {/* 1️⃣ 2026 E-Commerce Compact Header Bar (Breadcrumb + Title left, Search right) */}
+            <header className="pt-20 pb-4 lg:pt-[86px] lg:pb-5 border-b border-[#E8DFC9]/70 bg-[#FDFBF7]">
+                <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8">
+                    <nav
+                        aria-label="Fil d'Ariane"
+                        className="flex items-center gap-1.5 text-xs text-[#7A6452] mb-2.5"
+                    >
+                        <Link href="/" className="hover:text-[#2D241E] transition-colors">Accueil</Link>
+                        <ChevronRight size={13} className="text-[#CBBBA4]" />
+                        <span className="text-[#2D241E] font-semibold">La Boutique</span>
+                    </nav>
 
-                        <h1 className="text-[clamp(1.9rem,3.6vw+0.7rem,3.4rem)] font-light tracking-tight text-foreground mb-2.5 font-serif leading-[1.12] text-balance">
-                            {pageTitle} <span className="italic font-normal text-[#8C6542] dark:text-[#D4A574]">{pageHighlight}</span>
-                        </h1>
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                        <div>
+                            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight text-[#2D241E] leading-tight">
+                                {pageTitle} <span className="italic font-normal text-[#8C6542]">{pageHighlight}</span>
+                            </h1>
+                            <p className="text-xs sm:text-sm text-[#5C493C] font-light mt-1 max-w-xl">
+                                {pageSubtitle}
+                            </p>
+                        </div>
 
-                        <p className="text-muted-foreground text-xs sm:text-sm md:text-base max-w-xl font-light leading-relaxed mb-5 lg:mb-6">
-                            {pageSubtitle}
-                        </p>
+                        {/* Search Bar */}
+                        <div className="relative w-full lg:w-96 shrink-0">
+                            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground/60 pointer-events-none" />
+                            <Input
+                                type="search"
+                                inputMode="search"
+                                aria-label="Rechercher un soin ou un actif"
+                                placeholder="Rechercher un soin, un actif (baobab, hibiscus...)"
+                                className="w-full pl-10 pr-10 h-10 sm:h-11 rounded-full border-[#E8DFC9] bg-white text-sm placeholder:text-muted-foreground/60 focus:border-[#2D241E] focus:ring-0 shadow-2xs"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                            {searchQuery && (
+                                <button
+                                    type="button"
+                                    onClick={() => setSearchQuery("")}
+                                    className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer"
+                                    aria-label="Effacer la recherche"
+                                >
+                                    <X size={15} />
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </header>
 
-                                        {/* Minimalist Search Capsule (16px on mobile to prevent iOS Safari zoom) */}
-                                        <div className="relative w-full max-w-xl">
-                                            <Search size={18} className="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-muted-foreground/60 pointer-events-none" />
-                                            <Input
-                                                type="search"
-                                                inputMode="search"
-                                                aria-label="Rechercher un soin ou un actif"
-                                                placeholder="Rechercher un soin, un actif (baobab, hibiscus...)"
-                                                className="w-full pl-11 sm:pl-12 pr-12 h-12 md:h-13 rounded-full border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 text-base sm:text-sm placeholder:text-muted-foreground/60 focus:border-stone-950 dark:focus:border-stone-100 focus:ring-0 transition-colors shadow-xs"
-                                                value={searchQuery}
-                                                onChange={(e) => setSearchQuery(e.target.value)}
-                                            />
-                                            {searchQuery && (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setSearchQuery("")}
-                                                    className="absolute right-1.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
-                                                    aria-label="Effacer la recherche"
-                                                >
-                                                    <X size={16} />
-                                                </button>
-                                            )}
-                                        </div>
-                                    </div>
+            {/* 2️⃣ Mobile Sticky Quick Bar (< lg only) */}
+            <div className="lg:hidden sticky top-16 z-30 bg-[#FDFBF7]/95 backdrop-blur-xl border-b border-[#E8DFC9]/75 py-2 px-3.5 sm:px-6 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                    <div
+                        ref={categoryScrollRef}
+                        onScroll={checkScrollability}
+                        className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar flex-1 py-0.5"
+                    >
+                        {categories.map((category) => {
+                            const count = categoryCounts[category] || 0
+                            const isActive = activeCategory === category || (activeCategory === "Tous les produits" && category === "Tous les soins")
+                            return (
+                                <button
+                                    key={category}
+                                    type="button"
+                                    onClick={() => setActiveCategory(category)}
+                                    className={cn(
+                                        "inline-flex items-center gap-1.5 rounded-full px-3 min-h-9 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors",
+                                        isActive
+                                            ? "bg-[#2D241E] text-white"
+                                            : "bg-white text-[#5C493C] border border-[#E8DFC9]"
+                                    )}
+                                >
+                                    <span>{category}</span>
+                                    <span className="text-[10px] opacity-75">({count})</span>
+                                </button>
+                            )
+                        })}
+                    </div>
 
-                                    {/* Smooth Horizontal Category Ribbon */}
-                                    <div className="relative mt-5 lg:mt-6 max-w-6xl mx-auto px-1 sm:px-4">
-                                            <button
-                                                type="button"
-                                                onClick={() => scrollCategories("left")}
-                                                className={cn(
-                                                    "hidden sm:flex absolute -left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md items-center justify-center text-foreground hover:bg-stone-950 hover:text-white dark:hover:bg-white dark:hover:text-stone-950 transition-all cursor-pointer",
-                                                    !canScrollLeft && "opacity-0 pointer-events-none"
-                                                )}
-                                                aria-label="Faire défiler à gauche"
-                                            >
-                                                <ChevronLeft size={16} />
-                                            </button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setIsFilterSheetOpen(true)}
+                        className="h-9 rounded-full border-[#E8DFC9] bg-white text-xs font-semibold px-3 shrink-0 gap-1.5 cursor-pointer"
+                    >
+                        <SliderHorizontal size={14} className="text-[#8C6542]" />
+                        <span>Filtres</span>
+                        {activeFiltersCount > 0 && (
+                            <span className="w-4 h-4 rounded-full bg-[#2D241E] text-white text-[10px] font-bold flex items-center justify-center">
+                                {activeFiltersCount}
+                            </span>
+                        )}
+                    </Button>
+                </div>
+            </div>
 
-                                            <div className={cn(
-                                                "pointer-events-none absolute left-1 sm:left-3 top-0 bottom-0 w-6 sm:w-12 z-10 bg-gradient-to-r from-[#FAF8F5] dark:from-stone-950 to-transparent transition-opacity duration-300",
-                                                canScrollLeft ? "opacity-100" : "opacity-0"
-                                            )} />
+            {/* 3️⃣ 2026 Two-Column Storefront (Left Sticky Filter Sidebar + Right Product Grid) */}
+            <section aria-label="Catalogue des soins" className="py-5 lg:py-7 px-3.5 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
 
-                                            <div
-                                                ref={categoryScrollRef}
-                                                onScroll={checkScrollability}
-                                                className="flex overflow-x-auto pb-1.5 gap-2 hide-scrollbar scroll-smooth w-full px-1 sm:px-2"
-                                                style={{
-                                                    scrollbarWidth: "none",
-                                                    msOverflowStyle: "none",
-                                                }}
-                                            >
-                                                <div className="flex items-center gap-2 w-max shrink-0 py-0.5">
-                                                    {categories.map((category) => {
-                                                        const count = categoryCounts[category] || 0
-                                                        const isActive = activeCategory === category || (activeCategory === "Tous les produits" && category === "Tous les soins")
-                                                        return (
-                                                            <button
-                                                                key={category}
-                                                                type="button"
-                                                                onClick={() => setActiveCategory(category)}
-                                                                className={cn(
-                                                                    "group inline-flex items-center gap-2 rounded-full px-4 min-h-11 text-xs md:text-sm font-medium transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer",
-                                                                    isActive
-                                                                        ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950 shadow-sm"
-                                                                        : "bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-800 hover:border-stone-400"
-                                                                )}
-                                                            >
-                                                                <span>{category}</span>
-                                                                <span className={cn(
-                                                                    "text-[10px] font-bold px-1.5 py-0.5 rounded-full transition-colors",
-                                                                    isActive
-                                                                        ? "bg-white/20 text-white dark:bg-stone-900/20 dark:text-stone-950"
-                                                                        : "bg-stone-100 dark:bg-stone-800 text-muted-foreground"
-                                                                )}>
-                                                                    {count}
-                                                                </span>
-                                                            </button>
-                                                        )
-                                                    })}
-                                                </div>
-                                            </div>
-
-                                            <div className={cn(
-                                                "pointer-events-none absolute right-1 sm:right-3 top-0 bottom-0 w-6 sm:w-12 z-10 bg-gradient-to-l from-[#FAF8F5] dark:from-stone-950 to-transparent transition-opacity duration-300",
-                                                canScrollRight ? "opacity-100" : "opacity-0"
-                                            )} />
-
-                                            <button
-                                                type="button"
-                                                onClick={() => scrollCategories("right")}
-                                                className={cn(
-                                                    "hidden sm:flex absolute -right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md items-center justify-center text-foreground hover:bg-stone-950 hover:text-white dark:hover:bg-white dark:hover:text-stone-950 transition-all cursor-pointer",
-                                                    !canScrollRight && "opacity-0 pointer-events-none"
-                                                )}
-                                                aria-label="Faire défiler à droite"
-                                            >
-                                                <ChevronRight size={16} />
-                                            </button>
-                                        </div>
-                                    </FadeContent>
-                                </header>
-
-                                {/* 2️⃣ Ergonomic Sticky Action Toolbar (exact header height offset: top-16 on <lg, top-[68px] on lg+) */}
-                                <div className="sticky top-16 lg:top-[68px] z-30 bg-[#FDFBF7]/95 dark:bg-stone-950/95 backdrop-blur-xl border-b border-[#E8DFC9]/75 dark:border-stone-800/60 py-2.5 px-4 sm:px-6 lg:px-8 space-y-2">
-                                    <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
-
-                                        {/* Left: Scrollable Quick chips */}
-                                        <div className="flex items-center gap-2 overflow-x-auto hide-scrollbar py-0.5 min-w-0 flex-1">
-                                            <button
-                                                type="button"
-                                                onClick={() => setQuickFilter("all")}
-                                                className={cn(
-                                                    "px-3.5 min-h-10 rounded-full text-xs font-medium transition-all shrink-0 cursor-pointer",
-                                                    quickFilter === "all"
-                                                        ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950"
-                                                        : "bg-white dark:bg-stone-900 text-muted-foreground border border-stone-200/80 dark:border-stone-800 hover:text-foreground"
-                                                )}
-                                            >
-                                                Tous ({productsList.length})
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                onClick={() => setQuickFilter("priced")}
-                                                className={cn(
-                                                    "px-3.5 min-h-10 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
-                                                    quickFilter === "priced"
-                                                        ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950"
-                                                        : "bg-white dark:bg-stone-900 text-muted-foreground border border-stone-200/80 dark:border-stone-800 hover:text-foreground"
-                                                )}
-                                            >
-                                                <ShoppingCart size={13} />
-                                                Tarif direct ({pricedCount})
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                onClick={() => setQuickFilter("quote")}
-                                                className={cn(
-                                                    "px-3.5 min-h-10 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
-                                                    quickFilter === "quote"
-                                                        ? "bg-[#8C6542] text-white"
-                                                        : "bg-[#8C6542]/10 text-[#8C6542] dark:text-[#D4A574] border border-[#8C6542]/20 hover:bg-[#8C6542]/20"
-                                                )}
-                                            >
-                                                <Sparkles size={13} />
-                                                Sur devis ({quoteCount})
-                                            </button>
-                                        </div>
-
-                                        {/* Right: Filter Drawer Trigger, Sort Dropdown & Density Toggle */}
-                                        <div className="flex items-center gap-2 shrink-0">
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={() => setIsFilterSheetOpen(true)}
-                                                className="h-10 rounded-full border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 text-xs font-semibold px-3.5 hover:border-foreground transition-all cursor-pointer gap-1.5"
-                                            >
-                                                <SliderHorizontal size={14} className="text-[#8C6542] dark:text-[#D4A574]" />
-                                                <span>Filtres</span>
-                                                {activeFiltersCount > 0 && (
-                                                    <span className="w-5 h-5 rounded-full bg-stone-950 text-white dark:bg-white dark:text-stone-950 text-[10px] font-bold flex items-center justify-center -mr-1">
-                                                        {activeFiltersCount}
-                                                    </span>
-                                                )}
-                                            </Button>
-
-                                            <div className="hidden sm:block">
-                                                <Select value={sortBy} onValueChange={setSortBy}>
-                                                    <SelectTrigger aria-label="Trier les soins" className="w-[160px] h-10 border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-full px-3.5 text-xs font-medium">
-                                                        <SelectValue placeholder="Trier" />
-                                                    </SelectTrigger>
-                                                    <SelectContent className="rounded-2xl border-stone-200 dark:border-stone-800">
-                                                        <SelectItem value="preserve">Sélection Maison</SelectItem>
-                                                        <SelectItem value="popular">Plus commentés</SelectItem>
-                                                        <SelectItem value="rating">Mieux notés</SelectItem>
-                                                        <SelectItem value="name-asc">Nom (A - Z)</SelectItem>
-                                                        <SelectItem value="price-asc">Prix : Croissant</SelectItem>
-                                                        <SelectItem value="price-desc">Prix : Décroissant</SelectItem>
-                                                    </SelectContent>
-                                                </Select>
-                                            </div>
-
-                                            <div className="hidden xl:flex items-center border border-stone-200/80 dark:border-stone-800 rounded-full p-0.5 bg-white dark:bg-stone-900">
-                                                <button
-                                                    type="button"
-                                                    aria-label="Grille 3 colonnes"
-                                                    aria-pressed={gridCols === 3}
-                                                    onClick={() => setGridCols(3)}
-                                                    className={cn(
-                                                        "p-2 rounded-full transition-colors cursor-pointer",
-                                                        gridCols === 3 ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950" : "text-muted-foreground hover:text-foreground"
-                                                    )}
-                                                    title="Grille aérée (3 colonnes)"
-                                                >
-                                                    <Grid2 size={15} />
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    aria-label="Grille 4 colonnes"
-                                                    aria-pressed={gridCols === 4}
-                                                    onClick={() => setGridCols(4)}
-                                                    className={cn(
-                                                        "p-2 rounded-full transition-colors cursor-pointer",
-                                                        gridCols === 4 ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950" : "text-muted-foreground hover:text-foreground"
-                                                    )}
-                                                    title="Grille dense (4 colonnes)"
-                                                >
-                                                    <Grid size={15} />
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Botanical Tags Row (visible from md+ so mobile sticky bar stays sleek; accessible inside Filter Sheet on mobile) */}
-                                    <div className="hidden md:flex max-w-7xl mx-auto pt-2 border-t border-stone-200/50 dark:border-stone-800/50 items-center gap-2 overflow-x-auto hide-scrollbar py-0.5">
-                                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#8C6542] dark:text-[#D4A574] uppercase tracking-wider shrink-0 mr-1">
-                                            <Tag size={13} />
-                                            <span>Actifs :</span>
-                                        </div>
-
+                    {/* Left Sticky Faceted Sidebar (Desktop lg+) */}
+                    <aside className="hidden lg:block lg:col-span-3 sticky top-22 space-y-4">
+                        {/* Catégories */}
+                        <div className="rounded-2xl bg-white border border-[#E8DFC9] p-4 space-y-2.5 shadow-2xs">
+                            <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6542] pb-2 border-b border-[#E8DFC9]/60">
+                                Catégories
+                            </h2>
+                            <div className="space-y-1">
+                                {categories.map((category) => {
+                                    const count = categoryCounts[category] || 0
+                                    const isActive = activeCategory === category || (activeCategory === "Tous les produits" && category === "Tous les soins")
+                                    return (
                                         <button
+                                            key={category}
                                             type="button"
-                                            onClick={() => setSelectedTags([])}
+                                            onClick={() => setActiveCategory(category)}
                                             className={cn(
-                                                "px-3 min-h-8 rounded-full text-[11px] font-medium transition-all shrink-0 cursor-pointer",
-                                                selectedTags.length === 0
-                                                    ? "bg-stone-950 text-white dark:bg-white dark:text-stone-950"
-                                                    : "bg-white dark:bg-stone-900 text-muted-foreground border border-stone-200/80 dark:border-stone-800 hover:text-foreground"
+                                                "w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer",
+                                                isActive
+                                                    ? "bg-[#2D241E] text-white font-semibold"
+                                                    : "text-[#5C493C] hover:bg-[#FAF8F5] hover:text-[#2D241E]"
                                             )}
                                         >
-                                            Tous les actifs
+                                            <span className="truncate">{category}</span>
+                                            <span className={cn("text-[10px] font-bold", isActive ? "text-white/80" : "text-[#8C6542]")}>
+                                                {count}
+                                            </span>
                                         </button>
+                                    )
+                                })}
+                            </div>
+                        </div>
 
-                                        {BOTANICAL_TAGS.map(tag => {
-                                            const isSelected = selectedTags.includes(tag.id)
-                                            const count = tagCounts[tag.id] || 0
-                                            if (count === 0) return null
-                                            return (
-                                                <button
-                                                    key={tag.id}
-                                                    type="button"
-                                                    onClick={() => toggleTag(tag.id)}
-                                                    className={cn(
-                                                        "px-3 min-h-8 rounded-full text-[11px] font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1.5",
-                                                        isSelected
-                                                            ? "bg-[#8C6542] text-white shadow-xs"
-                                                            : "bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-800 hover:border-[#8C6542]"
-                                                    )}
-                                                >
-                                                    <span>{tag.emoji}</span>
-                                                    <span>{tag.label}</span>
-                                                    <span className={cn(
-                                                        "text-[9px] font-bold px-1.5 py-0.2 rounded-full",
-                                                        isSelected ? "bg-white/20 text-white" : "bg-stone-100 dark:bg-stone-800 text-muted-foreground"
-                                                    )}>
-                                                        {count}
-                                                    </span>
-                                                </button>
-                                            )
-                                        })}
-                                    </div>
-                                </div>
+                        {/* Tarification */}
+                        <div className="rounded-2xl bg-white border border-[#E8DFC9] p-4 space-y-2.5 shadow-2xs">
+                            <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6542] pb-2 border-b border-[#E8DFC9]/60">
+                                Tarification
+                            </h2>
+                            <div className="flex flex-wrap gap-1.5">
+                                <button
+                                    type="button"
+                                    onClick={() => setQuickFilter("all")}
+                                    className={cn(
+                                        "px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors",
+                                        quickFilter === "all" ? "bg-[#2D241E] text-white" : "bg-[#FAF8F5] text-[#5C493C] border border-[#E8DFC9]"
+                                    )}
+                                >
+                                    Tous ({productsList.length})
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setQuickFilter("priced")}
+                                    className={cn(
+                                        "px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors",
+                                        quickFilter === "priced" ? "bg-[#2D241E] text-white" : "bg-[#FAF8F5] text-[#5C493C] border border-[#E8DFC9]"
+                                    )}
+                                >
+                                    Tarif direct ({pricedCount})
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setQuickFilter("quote")}
+                                    className={cn(
+                                        "px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors",
+                                        quickFilter === "quote" ? "bg-[#8C6542] text-white" : "bg-[#FAF8F5] text-[#5C493C] border border-[#E8DFC9]"
+                                    )}
+                                >
+                                    Sur devis ({quoteCount})
+                                </button>
+                            </div>
+                        </div>
 
-                                {/* 3️⃣ Main Product Canvas */}
-                                <section aria-label="Catalogue des soins" className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-[1550px] mx-auto">
-                                    <h2 className="sr-only">Catalogue des soins botaniques</h2>
-
-                                    {/* Result header line with active tags */}
-                                    <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-3 border-b border-stone-200/60 dark:border-stone-800/60 text-xs text-muted-foreground">
-                                        <div className="flex flex-wrap items-center gap-2">
-                                            <span className="font-semibold text-foreground">{filteredProducts.length}</span> soin{filteredProducts.length > 1 ? "s" : ""} disponible{filteredProducts.length > 1 ? "s" : ""}
-                                            {activeCategory !== "Tous les soins" && activeCategory !== "Tous les produits" && (
-                                                <span className="text-[#8C6542] dark:text-[#D4A574] font-medium">dans « {activeCategory} »</span>
+                        {/* Actifs Botaniques */}
+                        <div className="rounded-2xl bg-white border border-[#E8DFC9] p-4 space-y-2.5 shadow-2xs">
+                            <div className="flex items-center justify-between pb-2 border-b border-[#E8DFC9]/60">
+                                <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C6542]">
+                                    Actifs Botaniques
+                                </h2>
+                                {selectedTags.length > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedTags([])}
+                                        className="text-[10px] font-semibold text-[#8C6542] hover:underline cursor-pointer"
+                                    >
+                                        Effacer
+                                    </button>
+                                )}
+                            </div>
+                            <div className="flex flex-wrap gap-1.5">
+                                {BOTANICAL_TAGS.map((tag) => {
+                                    const isSelected = selectedTags.includes(tag.id)
+                                    const count = tagCounts[tag.id] || 0
+                                    if (count === 0) return null
+                                    return (
+                                        <button
+                                            key={tag.id}
+                                            type="button"
+                                            onClick={() => toggleTag(tag.id)}
+                                            className={cn(
+                                                "px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer flex items-center gap-1 transition-colors",
+                                                isSelected
+                                                    ? "bg-[#8C6542] text-white"
+                                                    : "bg-[#FAF8F5] text-[#2D241E] border border-[#E8DFC9] hover:border-[#8C6542]"
                                             )}
-                                            {selectedTags.length > 0 && (
-                                                <span className="inline-flex items-center gap-1 ml-1 text-[#8C6542] dark:text-[#D4A574] font-medium bg-[#8C6542]/10 border border-[#8C6542]/20 px-2.5 py-0.5 rounded-full text-[11px]">
-                                                    <Sparkles size={11} />
-                                                    {selectedTags.length} actif{selectedTags.length > 1 ? "s" : ""} sélectionné{selectedTags.length > 1 ? "s" : ""}
-                                                </span>
-                                            )}
-                                        </div>
+                                        >
+                                            <span>{tag.emoji}</span>
+                                            <span>{tag.label}</span>
+                                            <span className="text-[9px] opacity-75">({count})</span>
+                                        </button>
+                                    )
+                                })}
+                            </div>
+                        </div>
 
-                                        {activeFiltersCount > 0 && (
-                                            <button
-                                                onClick={resetFilters}
-                                                className="inline-flex items-center gap-1.5 text-[#8C6542] dark:text-[#D4A574] hover:underline font-medium cursor-pointer"
-                                            >
-                                                <RotateLeft size={13} /> Réinitialiser les filtres ({activeFiltersCount})
-                                            </button>
+                        {activeFiltersCount > 0 && (
+                            <Button
+                                variant="outline"
+                                onClick={resetFilters}
+                                className="w-full h-10 rounded-full border-[#E8DFC9] bg-white text-xs font-semibold text-[#8C6542] hover:text-[#2D241E] gap-2 cursor-pointer"
+                            >
+                                <RotateLeft size={13} /> Réinitialiser ({activeFiltersCount})
+                            </Button>
+                        )}
+                    </aside>
+
+                    {/* Right Main Catalog Grid */}
+                    <div className="lg:col-span-9 min-w-0">
+                        <h2 className="sr-only">Catalogue des soins botaniques</h2>
+
+                        {/* Single Slim Sort & Results Toolbar */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-[#E8DFC9]/70 text-xs text-[#5C493C]">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-bold text-[#2D241E]">{filteredProducts.length}</span>
+                                <span>soin{filteredProducts.length > 1 ? "s" : ""} disponible{filteredProducts.length > 1 ? "s" : ""}</span>
+                                {activeCategory !== "Tous les soins" && activeCategory !== "Tous les produits" && (
+                                    <span className="text-[#8C6542] font-semibold">• {activeCategory}</span>
+                                )}
+                                {activeFiltersCount > 0 && (
+                                    <button
+                                        onClick={resetFilters}
+                                        className="lg:hidden inline-flex items-center gap-1 text-[#8C6542] hover:underline font-medium cursor-pointer ml-1"
+                                    >
+                                        <RotateLeft size={12} /> Réinitialiser
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                                <Select value={sortBy} onValueChange={setSortBy}>
+                                    <SelectTrigger aria-label="Trier les soins" className="w-[155px] sm:w-[170px] h-9 border-[#E8DFC9] bg-white rounded-full px-3.5 text-xs font-medium">
+                                        <SelectValue placeholder="Trier" />
+                                    </SelectTrigger>
+                                    <SelectContent className="rounded-2xl border-[#E8DFC9]">
+                                        <SelectItem value="preserve">Sélection Maison</SelectItem>
+                                        <SelectItem value="popular">Plus commentés</SelectItem>
+                                        <SelectItem value="rating">Mieux notés</SelectItem>
+                                        <SelectItem value="name-asc">Nom (A - Z)</SelectItem>
+                                        <SelectItem value="price-asc">Prix : Croissant</SelectItem>
+                                        <SelectItem value="price-desc">Prix : Décroissant</SelectItem>
+                                    </SelectContent>
+                                </Select>
+
+                                <div className="hidden xl:flex items-center border border-[#E8DFC9] rounded-full p-0.5 bg-white">
+                                    <button
+                                        type="button"
+                                        aria-label="Grille 3 colonnes"
+                                        aria-pressed={gridCols === 3}
+                                        onClick={() => setGridCols(3)}
+                                        className={cn(
+                                            "p-1.5 rounded-full transition-colors cursor-pointer",
+                                            gridCols === 3 ? "bg-[#2D241E] text-white" : "text-muted-foreground hover:text-foreground"
                                         )}
-                                    </div>
+                                    >
+                                        <Grid2 size={14} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        aria-label="Grille 4 colonnes"
+                                        aria-pressed={gridCols === 4}
+                                        onClick={() => setGridCols(4)}
+                                        className={cn(
+                                            "p-1.5 rounded-full transition-colors cursor-pointer",
+                                            gridCols === 4 ? "bg-[#2D241E] text-white" : "text-muted-foreground hover:text-foreground"
+                                        )}
+                                    >
+                                        <Grid size={14} />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
                                     {/* Empty State */}
                                     {filteredProducts.length === 0 ? (
@@ -781,21 +760,21 @@ export default function MarketplaceClient({
                                                         transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.3) }}
                                                         className="h-full flex flex-col"
                                                     >
-                                                        <div className="h-full overflow-hidden border border-stone-200/80 dark:border-stone-800/80 bg-white dark:bg-stone-900/60 hover:border-stone-400 dark:hover:border-stone-600 hover:shadow-xl transition-all duration-500 rounded-3xl flex flex-col group/card relative">
+                                                        <div className="h-full overflow-hidden border border-[#E8DFC9]/80 dark:border-stone-800/80 bg-white dark:bg-stone-900/70 hover:border-[#8C6542]/45 dark:hover:border-stone-600 hover:shadow-[0_14px_34px_-12px_rgba(45,36,30,0.12)] transition-all duration-500 rounded-2xl sm:rounded-3xl flex flex-col group/card relative">
 
                                                             {/* Top Card Visual Area (Strict 4:5 Portrait) */}
-                                                            <div className="relative aspect-[4/5] overflow-hidden bg-[#FAF8F5] dark:bg-stone-950 border-b border-stone-100 dark:border-stone-800/60">
+                                                            <div className="relative aspect-[4/5] overflow-hidden bg-[#FAF8F5] dark:bg-stone-950">
 
-                                                                {/* Wishlist Button (44x44 touch target) */}
+                                                                {/* Wishlist Button */}
                                                                 <button
                                                                     type="button"
                                                                     onClick={(e) => toggleFavorite(product.id, e)}
-                                                                    className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 dark:bg-stone-900/90 backdrop-blur-md flex items-center justify-center text-stone-500 hover:text-red-500 shadow-xs transition-all duration-300 cursor-pointer border border-stone-200/40"
+                                                                    className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 dark:bg-stone-900/90 backdrop-blur-md flex items-center justify-center text-[#5C493C] hover:text-red-500 shadow-xs transition-all duration-300 cursor-pointer border border-[#E8DFC9]/60"
                                                                     title={isFavorited ? "Retirer des favoris" : "Ajouter aux favoris"}
                                                                     aria-label={isFavorited ? "Retirer des favoris" : "Ajouter aux favoris"}
                                                                 >
                                                                     <Heart
-                                                                        size={17}
+                                                                        size={15}
                                                                         weight={isFavorited ? "Filled" : "Outline"}
                                                                         className={cn("transition-transform active:scale-125", isFavorited && "text-red-500 fill-red-500")}
                                                                     />
@@ -811,11 +790,11 @@ export default function MarketplaceClient({
                                                                             src={product.image}
                                                                             alt={product.name}
                                                                             fill
-                                                                            className="object-cover object-center transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
+                                                                            className="object-cover object-center transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
                                                                             sizes={
                                                                                 gridCols === 3
-                                                                                    ? "(max-width: 379px) 92vw, (max-width: 1023px) 46vw, 31vw"
-                                                                                    : "(max-width: 379px) 92vw, (max-width: 1023px) 46vw, (max-width: 1279px) 31vw, 23vw"
+                                                                                    ? "(max-width: 1023px) 46vw, 31vw"
+                                                                                    : "(max-width: 1023px) 46vw, (max-width: 1279px) 31vw, 23vw"
                                                                             }
                                                                         />
                                                                     ) : (
@@ -866,99 +845,72 @@ export default function MarketplaceClient({
                                                                 </Link>
 
                                                                 {/* Hover Quick View Trigger button */}
-                                                                <div className="absolute inset-x-3.5 bottom-3.5 translate-y-2 opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100 transition-all duration-300 ease-out z-10 hidden lg:flex gap-1.5">
+                                                                <div className="absolute inset-x-3 bottom-3 translate-y-2 opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-within/card:translate-y-0 group-focus-within/card:opacity-100 transition-all duration-300 ease-out z-10 hidden lg:flex">
                                                                     <Button
                                                                         type="button"
                                                                         onClick={() => setSelectedProduct(product)}
-                                                                        className="w-full bg-white/95 dark:bg-stone-900/95 hover:bg-white text-stone-900 dark:text-stone-100 backdrop-blur-md shadow-md rounded-full h-10 text-xs font-medium gap-1.5 cursor-pointer border border-stone-200/60 dark:border-stone-700"
+                                                                        className="w-full bg-white/95 dark:bg-stone-900/95 hover:bg-white text-[#2D241E] dark:text-stone-100 backdrop-blur-md shadow-md rounded-full h-9 text-xs font-medium gap-1.5 cursor-pointer border border-[#E8DFC9]/80 dark:border-stone-700"
                                                                     >
                                                                         <Eye size={14} /> Aperçu rapide
                                                                     </Button>
                                                                 </div>
                                                             </div>
 
-                                                            {/* Card Info & Details */}
-                                                            <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-3 bg-white dark:bg-stone-900">
+                                                            {/* Card Info & Details (2027 Clean Editorial Structure) */}
+                                                            <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 bg-white dark:bg-stone-900">
                                                                 <div className="space-y-1.5">
-                                                                    <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
-                                                                        <span className="font-semibold text-[#8C6542] dark:text-[#D4A574] uppercase tracking-wider text-[9px] sm:text-[10px] truncate">
+                                                                    <div className="flex items-center justify-between gap-1.5">
+                                                                        <span className="font-semibold text-[#8C6542] dark:text-[#D4A574] uppercase tracking-[0.14em] text-[9px] sm:text-[10px] truncate">
                                                                             {product.category}
                                                                         </span>
-                                                                        <span className="hidden sm:flex text-muted-foreground items-center gap-0.5 text-[9px] shrink-0">
+                                                                        <span className="hidden sm:inline-flex items-center gap-0.5 text-[10px] text-[#5C493C]/70 dark:text-stone-400 shrink-0">
                                                                             <Location size={11} className="text-[#8C6542]/70" /> Casamance
                                                                         </span>
                                                                     </div>
 
                                                                     <Link href={`/product/${product.id}`} className="block">
-                                                                        <h3 className="font-serif text-sm sm:text-base font-normal text-foreground line-clamp-2 min-h-[2.5em] leading-snug hover:text-[#8C6542] transition-colors cursor-pointer">
+                                                                        <h3 className="font-serif text-[13px] sm:text-[15px] font-medium text-[#2D241E] dark:text-stone-100 line-clamp-2 min-h-[2.5em] leading-snug group-hover/card:text-[#8C6542] transition-colors cursor-pointer">
                                                                             {product.name}
                                                                         </h3>
                                                                     </Link>
 
-                                                                    <p className="text-[11px] sm:text-xs text-muted-foreground line-clamp-2 font-light leading-relaxed">
+                                                                    <p className="hidden sm:line-clamp-2 text-[11px] sm:text-xs text-[#5C493C]/80 dark:text-stone-400 font-light leading-relaxed">
                                                                         {product.description}
                                                                     </p>
-
-                                                                    {/* Mini Botanical Tag Chips on Card */}
-                                                                    {product.tags && product.tags.length > 0 && (
-                                                                        <div className="hidden sm:flex flex-wrap gap-1 pt-1">
-                                                                            {product.tags.slice(0, 3).map((tag: string) => (
-                                                                                <span
-                                                                                    key={tag}
-                                                                                    className="text-[9px] font-medium px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300"
-                                                                                >
-                                                                                    #{tag}
-                                                                                </span>
-                                                                            ))}
-                                                                        </div>
-                                                                    )}
                                                                 </div>
 
-                                                                {/* Footer Price & CTAs (stacks cleanly on narrow cards, side-by-side when spacious) */}
-                                                                <div className="pt-3 border-t border-stone-100 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                                                                    <div>
-                                                                        {product.price ? (
-                                                                            <span className="text-sm md:text-base font-semibold text-foreground whitespace-nowrap">
-                                                                                {formatPrice(product.price)}
-                                                                            </span>
-                                                                        ) : (
-                                                                            <span className="text-[10px] font-semibold text-[#8C6542] bg-[#8C6542]/10 px-2.5 py-0.5 rounded-full inline-block">
-                                                                                Sur devis
-                                                                            </span>
-                                                                        )}
-                                                                    </div>
+                                                                {/* Zero-Overflow Footer */}
+                                                                <div className="pt-2.5 border-t border-[#E8DFC9]/60 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2">
+                                                                    {product.price ? (
+                                                                        <span className="text-sm sm:text-base font-bold font-serif text-[#2D241E] dark:text-stone-100 whitespace-nowrap">
+                                                                            {formatPrice(product.price)}
+                                                                        </span>
+                                                                    ) : (
+                                                                        <span className="text-[10px] font-semibold text-[#8C6542] bg-[#8C6542]/10 px-2.5 py-0.5 rounded-full inline-block whitespace-nowrap">
+                                                                            Sur devis
+                                                                        </span>
+                                                                    )}
 
-                                                                    <div className="flex items-center gap-1.5 w-full sm:w-auto">
-                                                                        {product.price ? (
-                                                                            <Button
-                                                                                size="sm"
-                                                                                aria-label={`Ajouter ${product.name} au panier`}
-                                                                                className="flex-1 sm:flex-initial rounded-full h-9 sm:h-9 px-3.5 text-xs font-medium bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 transition-all shadow-xs cursor-pointer gap-1.5"
-                                                                                onClick={(e) => handleAddToCart(product, e)}
-                                                                            >
-                                                                                <ShoppingCart size={13} /> <span>Ajouter</span>
-                                                                            </Button>
-                                                                        ) : (
-                                                                            <Button
-                                                                                size="sm"
-                                                                                variant="outline"
-                                                                                aria-label={`Voir l'aperçu de ${product.name}`}
-                                                                                className="flex-1 sm:flex-initial rounded-full h-9 sm:h-9 px-3.5 text-xs font-medium border-stone-200 dark:border-stone-700 hover:border-foreground transition-all cursor-pointer gap-1.5"
-                                                                                onClick={() => setSelectedProduct(product)}
-                                                                            >
-                                                                                <Sparkles size={13} className="text-[#8C6542]" /> <span>Rituel</span>
-                                                                            </Button>
-                                                                        )}
-
-                                                                        <Link
-                                                                            href={`/product/${product.id}`}
-                                                                            aria-label={`Consulter la fiche de ${product.name}`}
-                                                                            className="h-9 w-9 rounded-full border border-stone-200 dark:border-stone-800 text-foreground hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-center transition-colors shrink-0"
-                                                                            title="Consulter le soin"
+                                                                    {product.price ? (
+                                                                        <Button
+                                                                            size="sm"
+                                                                            aria-label={`Ajouter ${product.name} au panier`}
+                                                                            className="h-8 sm:h-9 px-3 sm:px-3.5 rounded-full bg-[#2D241E] hover:bg-[#8C6542] dark:bg-white dark:text-stone-950 text-white text-[11px] sm:text-xs font-semibold transition-all shadow-xs cursor-pointer gap-1.5 shrink-0"
+                                                                            onClick={(e) => handleAddToCart(product, e)}
                                                                         >
-                                                                            <ArrowRight size={14} />
-                                                                        </Link>
-                                                                    </div>
+                                                                            <ShoppingCart size={13} /> <span>Ajouter</span>
+                                                                        </Button>
+                                                                    ) : (
+                                                                        <Button
+                                                                            size="sm"
+                                                                            variant="outline"
+                                                                            aria-label={`Découvrir ${product.name}`}
+                                                                            className="h-8 sm:h-9 px-3 sm:px-3.5 rounded-full border-[#E8DFC9] dark:border-stone-700 hover:border-[#8C6542] text-[#2D241E] dark:text-stone-100 text-[11px] sm:text-xs font-semibold transition-all cursor-pointer gap-1.5 shrink-0"
+                                                                            onClick={() => setSelectedProduct(product)}
+                                                                        >
+                                                                            <Sparkles size={13} className="text-[#8C6542]" /> <span>Découvrir</span>
+                                                                        </Button>
+                                                                    )}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -982,6 +934,8 @@ export default function MarketplaceClient({
                                                 <RotateLeft size={14} className="mr-1.5" /> Afficher tout le catalogue ({productsList.length})
                                             </Button>
                                         )}
+                                    </div>
+                                    </div>
                                     </div>
                                 </section>
 

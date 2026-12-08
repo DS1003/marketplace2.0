@@ -173,8 +173,8 @@ export function FeaturedProducts({
           </div>
         )}
 
-        {/* Mobile-First Products Grid */}
-        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+        {/* Mobile-First Products Grid (Always 2 cards per row on mobile) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 lg:gap-6">
           {products.map((product, idx) => {
             const isWishlisted = wishlistIds.includes(product.id)
             return (
@@ -189,7 +189,7 @@ export function FeaturedProducts({
                 }}
                 className="group flex flex-col h-full"
               >
-                <div className="relative flex flex-col h-full rounded-3xl border border-stone-200/70 dark:border-stone-800/70 bg-white dark:bg-stone-900/60 overflow-hidden shadow-xs transition-all duration-500 hover:shadow-xl hover:border-stone-400/50">
+                <div className="relative flex flex-col h-full rounded-2xl sm:rounded-3xl border border-stone-200/70 dark:border-stone-800/70 bg-white dark:bg-stone-900/60 overflow-hidden shadow-xs transition-all duration-500 hover:shadow-xl hover:border-stone-400/50">
                   {/* Product Image Area (Strict 4:5 Portrait) */}
                   <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#FAF8F5] dark:bg-stone-950/60">
                     <Link href={`/product/${product.id}`} className="block w-full h-full">
@@ -224,30 +224,30 @@ export function FeaturedProducts({
 
                     {/* Tag badge */}
                     {product.badge && (
-                      <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 pointer-events-none">
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/92 dark:bg-stone-900/90 backdrop-blur-md text-foreground text-[10px] font-semibold tracking-widest uppercase border border-stone-200/50 shadow-xs">
+                      <div className="absolute top-2 left-2 sm:top-4 sm:left-4 z-10 pointer-events-none">
+                        <span className="inline-block px-2 sm:px-2.5 py-0.5 rounded-full bg-white/92 dark:bg-stone-900/90 backdrop-blur-md text-foreground text-[8.5px] sm:text-[10px] font-semibold tracking-wider sm:tracking-widest uppercase border border-stone-200/50 shadow-xs">
                           {product.badge}
                         </span>
                       </div>
                     )}
 
-                    {/* Wishlist Button (44x44 touch target) */}
+                    {/* Wishlist Button */}
                     <button
                       type="button"
                       aria-label={isWishlisted ? "Retirer des favoris" : "Ajouter aux favoris"}
                       disabled={isLoadingWishlist === product.id}
                       onClick={(e) => handleToggleWishlist(product.id, e)}
                       className={cn(
-                        "absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md transition-all duration-300 shadow-xs cursor-pointer",
+                        "absolute top-2 right-2 sm:top-3.5 sm:right-3.5 z-20 flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-full backdrop-blur-md transition-all duration-300 shadow-xs cursor-pointer",
                         isWishlisted
                           ? "bg-red-500 text-white"
                           : "bg-white/85 dark:bg-stone-900/85 text-stone-700 dark:text-stone-300 hover:bg-white hover:text-red-500 border border-stone-200/40"
                       )}
                     >
                       <Heart 
-                        size={18} 
+                        size={15} 
                         weight={isWishlisted ? "Filled" : "Outline"}
-                        className={cn("transition-transform", isWishlisted && "scale-110")}
+                        className={cn("transition-transform sm:w-[18px] sm:h-[18px]", isWishlisted && "scale-110")}
                       />
                     </button>
 
@@ -276,27 +276,27 @@ export function FeaturedProducts({
                   </div>
 
                   {/* Product Details */}
-                  <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between">
+                  <div className="p-2.5 sm:p-5 flex flex-col flex-1 justify-between">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8C6542] dark:text-[#D4A574] mb-1 truncate">
+                      <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#8C6542] dark:text-[#D4A574] mb-0.5 sm:mb-1 truncate">
                         {product.category}
                       </p>
 
                       <Link href={`/product/${product.id}`}>
-                        <h3 className="font-serif text-base sm:text-lg font-normal text-foreground hover:text-[#8C6542] transition-colors line-clamp-2 min-h-[2.5em] leading-snug tracking-tight">
+                        <h3 className="font-serif text-[13px] sm:text-lg font-normal text-foreground hover:text-[#8C6542] transition-colors line-clamp-2 min-h-[2.5em] leading-snug tracking-tight">
                           {product.name}
                         </h3>
                       </Link>
                     </div>
 
-                    <div className="pt-3.5 mt-2 border-t border-stone-100 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-2">
+                    <div className="pt-2 sm:pt-3.5 mt-1.5 sm:mt-2 border-t border-stone-100 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
                       <div>
                         {product.price ? (
-                          <p className="text-sm sm:text-base font-semibold text-foreground tracking-tight whitespace-nowrap">
+                          <p className="text-xs sm:text-base font-bold sm:font-semibold text-foreground tracking-tight whitespace-nowrap">
                             {formatPrice(product.price)}
                           </p>
                         ) : (
-                          <span className="inline-block text-[11px] font-semibold text-[#8C6542] bg-[#8C6542]/10 px-2.5 py-0.5 rounded-full">
+                          <span className="inline-block text-[10px] sm:text-[11px] font-semibold text-[#8C6542] bg-[#8C6542]/10 px-2 sm:px-2.5 py-0.5 rounded-full">
                             Sur devis
                           </span>
                         )}
@@ -304,33 +304,32 @@ export function FeaturedProducts({
 
                       {product.reviews > 0 && (
                         <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <Star size={13} weight="Filled" className="text-amber-500 fill-amber-500" />
-                          <span className="font-medium text-foreground text-[11px]">{product.rating.toFixed(1)}</span>
-                          <span className="text-[10px] text-muted-foreground">({product.reviews})</span>
+                          <Star size={12} weight="Filled" className="text-amber-500 fill-amber-500" />
+                          <span className="font-medium text-foreground text-[10px] sm:text-[11px]">{product.rating.toFixed(1)}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Mobile & Tablet Touch Quick Action (< 1024px) */}
-                    <div className="mt-3.5 lg:hidden">
+                    <div className="mt-2.5 sm:mt-3.5 lg:hidden">
                       {product.price ? (
                         <Button
                           onClick={(e) => handleAddToCart(product, e)}
                           variant="secondary"
-                          className="w-full h-11 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="w-full h-9 sm:h-11 rounded-full text-[11px] sm:text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer px-2 sm:px-4"
                         >
-                          <ShoppingCart size={15} />
-                          <span>Ajouter au Panier</span>
+                          <ShoppingCart size={14} className="shrink-0" />
+                          <span className="truncate">Ajouter</span>
                         </Button>
                       ) : (
                         <Button
                           asChild
                           variant="outline"
-                          className="w-full h-11 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 border-stone-200"
+                          className="w-full h-9 sm:h-11 rounded-full text-[11px] sm:text-xs font-medium flex items-center justify-center gap-1.5 border-stone-200 px-2 sm:px-4"
                         >
                           <Link href={`/product/${product.id}`}>
-                            <Sparkles size={14} className="text-[#8C6542]" />
-                            <span>Découvrir le Soin</span>
+                            <Sparkles size={13} className="text-[#8C6542] shrink-0" />
+                            <span className="truncate">Découvrir</span>
                           </Link>
                         </Button>
                       )}

@@ -766,7 +766,7 @@ export default function MarketplaceClient({
                                     ) : (
                                         /* Dynamic Mobile-First Responsive Grid */
                                         <div className={cn(
-                                            "grid grid-cols-1 min-[380px]:grid-cols-2 gap-4 sm:gap-6 md:gap-7",
+                                            "grid grid-cols-2 gap-2.5 sm:gap-5 md:gap-6",
                                             gridCols === 4
                                                 ? "lg:grid-cols-3 xl:grid-cols-4"
                                                 : "lg:grid-cols-3 xl:grid-cols-3"

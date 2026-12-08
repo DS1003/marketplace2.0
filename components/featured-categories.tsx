@@ -4,7 +4,7 @@ import NextImage from "next/image"
 import Link from "next/link"
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
-import { ArrowRight, Sparkles } from "reicon-react"
+import { ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "reicon-react"
 
 const collections = [
   {
@@ -53,7 +53,12 @@ const collections = [
 
 export function FeaturedCategories() {
   const ref = useRef<HTMLDivElement>(null)
+  const carouselRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, amount: 0.15 })
+
+  const scrollCarousel = (dir: -1 | 1) => {
+    carouselRef.current?.scrollBy({ left: dir * 290, behavior: "smooth" })
+  }
 
   return (
     <section ref={ref} className="py-12 md:py-24 bg-[#FAF8F5]/50 dark:bg-stone-950/40 relative overflow-hidden">
@@ -95,8 +100,36 @@ export function FeaturedCategories() {
           </motion.p>
         </div>
 
-        {/* Collections Grid — Balanced Bento (no orphan slots on md or lg) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
+        {/* Mobile Carousel Controls */}
+        <div className="flex md:hidden items-center justify-between mb-3 px-0.5">
+          <span className="text-[11px] font-medium uppercase tracking-widest text-[#8C6542]">
+            Glisser pour explorer
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => scrollCarousel(-1)}
+              aria-label="Collection précédente"
+              className="h-9 w-9 rounded-full bg-white border border-[#E8DFC9] flex items-center justify-center text-[#2D241E] shadow-2xs active:scale-95 cursor-pointer"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollCarousel(1)}
+              aria-label="Collection suivante"
+              className="h-9 w-9 rounded-full bg-white border border-[#E8DFC9] flex items-center justify-center text-[#2D241E] shadow-2xs active:scale-95 cursor-pointer"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Carousel (< md) + Balanced Bento Grid (md+) */}
+        <div
+          ref={carouselRef}
+          className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0 hide-scrollbar"
+        >
           {collections.map((item, index) => {
             const spanClass =
               index === 0
@@ -117,7 +150,7 @@ export function FeaturedCategories() {
                   delay: index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={spanClass}
+                className={`w-[78vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none ${spanClass}`}
               >
                 <Link href={item.href} className="group block relative w-full h-full">
                   <div className="relative overflow-hidden rounded-3xl border border-stone-200/70 dark:border-stone-800/70 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-stone-400/50 bg-stone-900 min-h-[280px] sm:min-h-[320px] md:min-h-[360px] flex flex-col justify-end">

@@ -434,27 +434,22 @@ export default function MarketplaceClient({
     return (
         <div className="min-h-dvh bg-[#FAF8F5] text-stone-900 selection:bg-amber-100 selection:text-amber-900 transition-colors">
 
-            {/* 1️⃣ Editorial Header Section — Mobile-First Luxury */}
-            <header className="pt-22 pb-6 sm:pt-28 md:pt-32 md:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                {/* 1️⃣ Editorial Header Section — Mobile-First & 11"/13" Laptop Optimized */}
-                <header className="pt-22 pb-5 sm:pt-24 lg:pt-[92px] lg:pb-6 xl:pt-28 xl:pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                    <FadeContent blur={true} duration={0.6}>
-                        <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-                            <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#8C6542] dark:text-[#D4A574] mb-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20 max-w-full">
-                                <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#8C6542] dark:text-[#D4A574] mb-2.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20 max-w-full">
-                                    <Sparkles size={13} className="text-[#8C6542] shrink-0" />
-                                    <span className="truncate">Haute Cosmétique Botanique • Casamance</span>
-                                </span>
+            {/* 1️⃣ Editorial Header Section — Mobile-First & 11"/13" Laptop Optimized */}
+            <header className="pt-22 pb-5 sm:pt-24 lg:pt-[92px] lg:pb-6 xl:pt-28 xl:pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                <FadeContent blur={true} duration={0.6}>
+                    <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+                        <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#8C6542] dark:text-[#D4A574] mb-2.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8C6542]/10 border border-[#8C6542]/20 max-w-full">
+                            <Sparkles size={13} className="text-[#8C6542] shrink-0" />
+                            <span className="truncate">Haute Cosmétique Botanique • Casamance</span>
+                        </span>
 
-                                <h1 className="text-[clamp(2.1rem,4.5vw+0.9rem,3.75rem)] font-light tracking-tight text-foreground mb-3.5 font-serif leading-[1.12] text-balance">
-                                    <h1 className="text-[clamp(1.9rem,3.6vw+0.7rem,3.4rem)] font-light tracking-tight text-foreground mb-2.5 font-serif leading-[1.12] text-balance">
-                                        {pageTitle} <span className="italic font-normal text-[#8C6542] dark:text-[#D4A574]">{pageHighlight}</span>
-                                    </h1>
+                        <h1 className="text-[clamp(1.9rem,3.6vw+0.7rem,3.4rem)] font-light tracking-tight text-foreground mb-2.5 font-serif leading-[1.12] text-balance">
+                            {pageTitle} <span className="italic font-normal text-[#8C6542] dark:text-[#D4A574]">{pageHighlight}</span>
+                        </h1>
 
-                                    <p className="text-muted-foreground text-xs sm:text-sm md:text-base max-w-xl font-light leading-relaxed mb-7">
-                                        <p className="text-muted-foreground text-xs sm:text-sm md:text-base max-w-xl font-light leading-relaxed mb-5 lg:mb-6">
-                                            {pageSubtitle}
-                                        </p>
+                        <p className="text-muted-foreground text-xs sm:text-sm md:text-base max-w-xl font-light leading-relaxed mb-5 lg:mb-6">
+                            {pageSubtitle}
+                        </p>
 
                                         {/* Minimalist Search Capsule (16px on mobile to prevent iOS Safari zoom) */}
                                         <div className="relative w-full max-w-xl">
@@ -482,8 +477,7 @@ export default function MarketplaceClient({
                                     </div>
 
                                     {/* Smooth Horizontal Category Ribbon */}
-                                    <div className="relative mt-7 max-w-6xl mx-auto px-1 sm:px-4">
-                                        <div className="relative mt-5 lg:mt-6 max-w-6xl mx-auto px-1 sm:px-4">
+                                    <div className="relative mt-5 lg:mt-6 max-w-6xl mx-auto px-1 sm:px-4">
                                             <button
                                                 type="button"
                                                 onClick={() => scrollCategories("left")}

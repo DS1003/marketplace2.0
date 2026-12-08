@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 import { FadeContent } from "@/components/ui/fade-content"
+import { ProductCard } from "@/components/product-card"
 import { LoginForm } from "@/components/auth/login-form"
 import { RegisterForm } from "@/components/auth/register-form"
 import { useSession, signOut } from "next-auth/react"
@@ -523,41 +524,22 @@ function AccountPageContent() {
                       </Button>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
                       {wishlist.map((item: any) => (
-                        <Card key={item.id} className="border-none shadow-sm hover:shadow-xl bg-white rounded-[2rem] overflow-hidden p-5 space-y-4 group flex flex-col">
-                          <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-stone-100">
-                            <Link href={`/product/${item.id}`} className="block w-full h-full">
-                              <NextImage
-                                src={item.images?.[0] || "/placeholder.jpg"}
-                                alt={item.name}
-                                fill
-                                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                                className="object-cover group-hover:scale-105 transition-transform duration-500"
-                              />
-                            </Link>
-                            <button
-                              type="button"
-                              aria-label={`Retirer ${item.name} des favoris`}
-                              onClick={() => handleRemoveWishlist(item.id)}
-                              className="absolute top-3 right-3 h-11 w-11 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-rose-500 hover:bg-rose-500 hover:text-white transition-colors"
-                            >
-                              <X className="w-4 h-4" />
-                            </button>
-                          </div>
-                          <div className="space-y-1 flex-1">
-                            <p className="text-[10px] font-bold text-primary uppercase tracking-widest truncate">{item.shop?.name}</p>
-                            <Link href={`/product/${item.id}`}>
-                              <h4 className="text-base font-bold text-[#2D241E] hover:text-primary transition-colors line-clamp-1">{item.name}</h4>
-                            </Link>
-                            <p className="text-sm font-bold text-[#2D241E]">{formatPrice(item.price)}</p>
-                          </div>
-                          <Button asChild className="w-full rounded-full bg-[#2D241E] text-white hover:bg-black h-11 font-bold uppercase tracking-widest text-[10px]">
-                            <Link href={`/product/${item.id}`}>
-                              Commander
-                            </Link>
-                          </Button>
-                        </Card>
+                        <ProductCard
+                          key={item.id}
+                          product={{
+                            id: item.id,
+                            name: item.name,
+                            price: item.price,
+                            images: item.images,
+                            category: item.category?.name || item.shop?.name || "Soin Botanique",
+                            seller: item.shop?.name || "NatureCasamance",
+                            description: item.description,
+                          }}
+                          onRemoveWishlist={() => handleRemoveWishlist(item.id)}
+                          imageSizes="(max-width: 1279px) 46vw, 31vw"
+                        />
                       ))}
                     </div>
                   )}

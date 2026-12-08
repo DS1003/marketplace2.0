@@ -19,6 +19,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { FadeContent } from "@/components/ui/fade-content"
+import { ProductCard } from "@/components/product-card"
 import { getProductReviews, addReview } from "@/lib/actions/reviews"
 import { useCart } from "@/providers/cart-provider"
 import { toast } from "sonner"
@@ -1464,58 +1465,24 @@ export default function ProductClient({
                         </Button>
                     </div>
 
-                    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                        {relatedProducts.slice(0, 4).map((p: any) => {
-                            const isRelatedNC = (p.shop?.name || "").includes("NatureCasamance")
-                            const hasRealRelImage = Array.isArray(p.images) && p.images.length > 0 && !!p.images[0]
-                            return (
-                                <Link
-                                    key={p.id}
-                                    href={`/product/${p.id}`}
-                                    className="group/card block h-full"
-                                >
-                                    <Card className="h-full border border-[#E8DFC9] bg-white rounded-2xl sm:rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-[#2D241E]/5 transition-all duration-500 flex flex-col justify-between">
-                                        <div className="relative aspect-[4/5] bg-[#FAF8F5] overflow-hidden border-b border-[#E8DFC9]/70">
-                                            {hasRealRelImage ? (
-                                                <NextImage
-                                                    src={p.images[0]}
-                                                    alt={p.name}
-                                                    fill
-                                                    className="object-cover object-center transition-transform duration-500 group-hover/card:scale-[1.02]"
-                                                    sizes="(max-width: 359px) 92vw, (max-width: 1023px) 46vw, 24vw"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full p-4 flex flex-col justify-between items-center text-center bg-gradient-to-b from-[#FAF8F5] via-[#F4EFEA] to-[#EAE2D5] select-none">
-                                                    <span className="text-[8px] font-bold uppercase tracking-wider text-[#7A6452]">Édition 2026-2027</span>
-                                                    <div className="w-12 h-12 rounded-full bg-white shadow-md border border-[#D4AF37]/50 flex items-center justify-center p-2">
-                                                        {isRelatedNC ? (
-                                                            <NextImage src="/images/naturecasamance-logo.png" alt="NC" width={32} height={32} className="object-contain" />
-                                                        ) : (
-                                                            <Leaf className="w-5 h-5 text-[#9E653A]" />
-                                                        )}
-                                                    </div>
-                                                    <span className="text-[9px] font-bold text-[#5C4533] uppercase tracking-wider">{p.shop?.name || "NatureCasamance"}</span>
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        <div className="p-4 space-y-1.5 flex-1 flex flex-col justify-between">
-                                            <div>
-                                                <span className="text-[9px] font-bold uppercase tracking-wider text-primary/80 block mb-0.5 truncate">
-                                                    {isRelatedNC ? "NatureCasamance" : (p.shop?.name || "Boutique Officielle")}
-                                                </span>
-                                                <h3 className="font-bold text-xs sm:text-sm text-[#2D241E] line-clamp-2 min-h-[2.5em] leading-snug group-hover/card:text-primary transition-colors">
-                                                    {p.name}
-                                                </h3>
-                                            </div>
-                                            <div className="text-xs sm:text-sm font-bold text-[#2D241E] pt-1">
-                                                {p.price ? formatPrice(p.price) : <span className="text-[10px] text-amber-900 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">Sur devis</span>}
-                                            </div>
-                                        </div>
-                                    </Card>
-                                </Link>
-                            )
-                        })}
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+                        {relatedProducts.slice(0, 4).map((p: any) => (
+                            <ProductCard
+                                key={p.id}
+                                product={{
+                                    id: p.id,
+                                    name: p.name,
+                                    price: p.price,
+                                    images: p.images,
+                                    category: p.category?.name || "Soin Botanique",
+                                    seller: p.shop?.name || "NatureCasamance",
+                                    description: p.description,
+                                    rating: p.avgRating,
+                                    reviews: p.reviewCount,
+                                }}
+                                imageSizes="(max-width: 1023px) 46vw, 24vw"
+                            />
+                        ))}
                     </div>
                 </section>
             </div>

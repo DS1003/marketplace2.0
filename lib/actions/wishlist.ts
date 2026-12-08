@@ -77,6 +77,9 @@ export async function getWishlist() {
       include: {
         wishlist: {
           include: {
+            category: {
+              select: { name: true }
+            },
             shop: {
               select: { name: true }
             },

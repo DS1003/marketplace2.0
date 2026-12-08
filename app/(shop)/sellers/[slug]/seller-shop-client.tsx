@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { FadeContent } from "@/components/ui/fade-content"
+import { ProductCard } from "@/components/product-card"
 import { formatPrice } from "@/lib/utils"
 
 export default function SellerShopClient({ initialSeller }: { initialSeller: any }) {
@@ -301,124 +302,34 @@ export default function SellerShopClient({ initialSeller }: { initialSeller: any
                 </div>
 
                 {/* Boutique Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
                     <AnimatePresence mode="popLayout">
                         {filteredProducts.map((product: any, index: number) => (
                             <motion.div
                                 key={product.id}
                                 layout
-                                initial={{ opacity: 0, y: 30 }}
+                                initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.5, delay: index * 0.05 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.25) }}
+                                className="h-full"
                             >
-                                <Card className="h-full group overflow-hidden border-primary/5 bg-white hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 rounded-3xl flex flex-col">
-                                    <div className="relative aspect-[4/5] overflow-hidden bg-stone-100">
-                                        {product.organic && (
-                                            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex items-center gap-1.5 px-3 py-1 bg-white/90 backdrop-blur-md text-[#2D5A27] text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm border border-white/50 pointer-events-none">
-                                                <Leaf className="w-3.5 h-3.5 shrink-0" /> Bio &amp; Botanique
-                                            </div>
-                                        )}
-                                        <Link href={`/product/${product.id}`} className="block w-full h-full">
-                                            {product.hasRealImage ? (
-                                                <NextImage
-                                                    src={product.image}
-                                                    alt={product.name}
-                                                    fill
-                                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full bg-gradient-to-b from-[#FAF8F5] via-[#F4EFEA] to-[#EAE2D5] text-[#2D241E] flex flex-col items-center justify-between p-6 text-center relative overflow-hidden group-hover:scale-105 transition-transform duration-700 select-none">
-                                                    <div className="absolute inset-3 border border-[#D9CDBA]/70 rounded-2xl pointer-events-none" />
-                                                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(212,175,55,0.15),transparent_65%)] pointer-events-none" />
-                                                    
-                                                    <div className="relative z-10 w-full flex items-center justify-between text-[9px] font-bold text-[#7A6452] uppercase tracking-wider">
-                                                        <span>{product.category?.name || "Botanique"}</span>
-                                                        <span className="text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full">Bio</span>
-                                                    </div>
-
-                                                    <div className="relative z-10 flex flex-col items-center my-auto py-2">
-                                                        <div className="w-16 h-16 rounded-full bg-white shadow-md border-2 border-[#D4AF37]/50 flex items-center justify-center mb-3 p-2.5 overflow-hidden group-hover:scale-110 transition-transform duration-500">
-                                                            {isNatureCasamance ? (
-                                                                <NextImage
-                                                                    src="/images/naturecasamance-logo.png"
-                                                                    alt="NatureCasamance"
-                                                                    width={44}
-                                                                    height={44}
-                                                                    className="object-contain"
-                                                                />
-                                                            ) : (
-                                                                <Leaf className="w-8 h-8 text-[#9E653A]" />
-                                                            )}
-                                                        </div>
-                                                        <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-[#5C4533] mb-1 font-serif">
-                                                            {seller.brand}
-                                                        </span>
-                                                        <h4 className="text-xs font-semibold text-[#2D241E] line-clamp-2 px-1 max-w-[200px]">
-                                                            {product.name}
-                                                        </h4>
-                                                    </div>
-
-                                                    <div className="relative z-10 w-full pt-2 border-t border-[#D9CDBA]/50 flex items-center justify-between text-[9px] text-[#7A6452]">
-                                                        <span className="italic font-light">Collection 2026-2027</span>
-                                                        <span className="font-semibold text-amber-900 bg-amber-500/15 px-2 py-0.5 rounded-full">
-                                                            Casamance
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </Link>
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 lg:group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-                                        <button
-                                            type="button"
-                                            aria-label={`Ajouter ${product.name} aux favoris`}
-                                            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 h-11 w-11 rounded-full bg-white/90 backdrop-blur-md shadow-sm flex items-center justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:translate-x-2 lg:group-hover:translate-x-0 transition-all duration-300"
-                                        >
-                                            <Heart className="w-5 h-5 text-muted-foreground hover:text-red-500 transition-colors" />
-                                        </button>
-
-                                        <div className="hidden lg:block absolute inset-x-4 bottom-4 z-20 translate-y-[120%] group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                                            <Button asChild className="w-full bg-white text-primary hover:bg-primary hover:text-white rounded-xl h-11 shadow-xl backdrop-blur-md font-semibold text-xs">
-                                                <Link href={`/product/${product.id}`}>
-                                                    <Sparkles className="w-4 h-4 mr-2 shrink-0" /> Découvrir le rituel
-                                                </Link>
-                                            </Button>
-                                        </div>
-                                    </div>
-
-                                    <CardContent className="p-5 flex flex-col flex-grow space-y-2">
-                                        <div className="flex items-center justify-between gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-                                            <span className="truncate">{product.category}</span>
-                                            <div className="flex items-center gap-1 text-amber-500 shrink-0">
-                                                <Star className="w-3 h-3 fill-current" /> {Number(product.rating).toFixed(1)}
-                                            </div>
-                                        </div>
-                                        <Link href={`/product/${product.id}`}>
-                                            <h3 className="text-base font-bold group-hover:text-primary transition-colors line-clamp-2 leading-tight">
-                                                {product.name}
-                                            </h3>
-                                        </Link>
-                                        <div className="mt-auto pt-3 flex items-center justify-between gap-2">
-                                            <span className="text-base font-bold text-primary whitespace-nowrap">
-                                                {product.price ? formatPrice(product.price) : "Prix sur demande"}
-                                            </span>
-                                            {product.price ? (
-                                                <Badge variant="outline" className="text-[9px] font-bold border-primary/10 px-1.5 shrink-0">{product.reviews} avis</Badge>
-                                            ) : (
-                                                <Badge variant="outline" className="text-[9px] font-bold bg-amber-50 text-amber-700 border-amber-200 px-2 py-0.5 shrink-0">Collection 2026-2027</Badge>
-                                            )}
-                                        </div>
-                                        <div className="pt-2 lg:hidden">
-                                            <Button asChild variant="secondary" className="w-full h-11 rounded-full font-semibold text-xs gap-1.5">
-                                                <Link href={`/product/${product.id}`}>
-                                                    <Sparkles className="w-3.5 h-3.5 shrink-0" /> Découvrir le rituel
-                                                </Link>
-                                            </Button>
-                                        </div>
-                                    </CardContent>
-                                </Card>
+                                <ProductCard
+                                    product={{
+                                        id: product.id,
+                                        name: product.name,
+                                        price: product.price,
+                                        image: product.image,
+                                        hasRealImage: product.hasRealImage,
+                                        category: product.category,
+                                        seller: seller.brand,
+                                        description: product.description,
+                                        badge: product.organic ? "Bio & Botanique" : undefined,
+                                        rating: product.rating,
+                                        reviews: product.reviews,
+                                    }}
+                                    imageSizes="(max-width: 1023px) 46vw, (max-width: 1279px) 31vw, 24vw"
+                                />
                             </motion.div>
                         ))}
                     </AnimatePresence>

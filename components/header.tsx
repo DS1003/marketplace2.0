@@ -55,64 +55,65 @@ export function Header() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500 pt-[env(safe-area-inset-top)]",
           !shouldBeTransparent
-            ? "bg-[#FAF8F5]/92 dark:bg-[#151210]/92 backdrop-blur-xl shadow-sm border-b border-stone-200/60 dark:border-stone-800/60"
-            : "bg-transparent"
+            ? "bg-[#FDFBF7]/92 dark:bg-[#151210]/92 backdrop-blur-xl border-b border-[#E8DFC9]/75 dark:border-stone-800/60 shadow-[0_1px_12px_rgba(45,36,30,0.04)]"
+            : "bg-gradient-to-b from-black/25 to-transparent"
         )}
       >
         <nav aria-label="Navigation principale" className="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] lg:px-6 xl:px-8 max-w-7xl">
-          <div className="flex items-center justify-between gap-2 h-18 lg:h-20">
+          <div className="flex items-center justify-between gap-3 h-16 lg:h-[68px]">
             {/* Logo */}
             <div className="flex items-center justify-start shrink-0 xl:flex-1">
-              <Link href="/" className="flex items-center gap-2 z-10 group py-1">
+              <Link href="/" className="flex items-center gap-2 z-10 group py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6542]/40">
                 <NextImage
                   src="/images/logo.png"
                   alt="Moomel - Cosmétique Botanique"
                   width={120}
                   height={38}
-                  className="h-7 sm:h-8 lg:h-8 xl:h-9 w-auto transition-transform duration-300 group-hover:scale-102"
+                  className="h-7 lg:h-8 w-auto transition-transform duration-300 group-hover:scale-[1.02]"
                   priority
                 />
               </Link>
             </div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-4 xl:gap-8 shrink-0">
-              {navLinks.map((link, index) => {
+            {/* Desktop Navigation — Centered Pill Bar */}
+            <div
+              className={cn(
+                "hidden lg:flex items-center gap-0.5 p-1 rounded-full shrink-0 transition-colors duration-300",
+                !shouldBeTransparent
+                  ? "bg-[#F5EFE4]/80 dark:bg-stone-900/80 border border-[#E8DFC9]/80 dark:border-stone-800"
+                  : "bg-white/12 border border-white/20 backdrop-blur-md"
+              )}
+            >
+              {navLinks.map((link) => {
                 const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href))
                 return (
-                  <motion.div
+                  <Link
                     key={link.href}
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 + index * 0.04, duration: 0.4 }}
+                    href={link.href}
+                    className={cn(
+                      "relative px-3.5 xl:px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors duration-200",
+                      isActive
+                        ? "text-[#2D241E] dark:text-stone-950 font-semibold"
+                        : !shouldBeTransparent
+                          ? "text-[#5C493C] hover:text-[#2D241E] dark:text-stone-300 dark:hover:text-white"
+                          : "text-white/85 hover:text-white"
+                    )}
                   >
-                    <Link
-                      href={link.href}
-                      className={cn(
-                        "text-[13px] xl:text-sm font-medium transition-colors relative py-2 tracking-wide whitespace-nowrap",
-                        isActive 
-                          ? (!shouldBeTransparent ? "text-[#8C6542] dark:text-[#D4A574]" : "text-white")
-                          : (!shouldBeTransparent ? "text-foreground/75 hover:text-[#8C6542]" : "text-white/75 hover:text-white")
-                      )}
-                    >
-                      {link.label}
-                      {isActive && (
-                        <motion.span 
-                          layoutId="nav-underline"
-                          className={cn(
-                            "absolute bottom-0 inset-x-0 h-[2px] rounded-full",
-                            !shouldBeTransparent ? "bg-[#8C6542] dark:bg-[#D4A574]" : "bg-white"
-                          )} 
-                        />
-                      )}
-                    </Link>
-                  </motion.div>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-white shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{link.label}</span>
+                  </Link>
                 )
               })}
             </div>
 
             {/* Right Section: Actions */}
-            <div className="flex items-center justify-end gap-1 sm:gap-1.5 xl:gap-2.5 shrink-0 xl:flex-1">
+            <div className="flex items-center justify-end gap-1 sm:gap-1.5 shrink-0 xl:flex-1">
               {/* Desktop Search */}
               <div className="hidden lg:flex items-center">
                 <Button
@@ -121,13 +122,13 @@ export function Header() {
                   aria-label="Rechercher un soin"
                   onClick={() => setIsSearchOpen(true)}
                   className={cn(
-                    "rounded-full h-10 w-10 transition-all",
-                    !shouldBeTransparent 
-                      ? "hover:bg-stone-200/50 text-foreground" 
-                      : "text-white hover:bg-white/20"
+                    "rounded-full h-9 w-9 transition-colors cursor-pointer",
+                    !shouldBeTransparent
+                      ? "text-[#2D241E] hover:bg-[#F5EFE4] dark:text-stone-200 dark:hover:bg-stone-800"
+                      : "text-white hover:bg-white/15"
                   )}
                 >
-                  <Search size={19} />
+                  <Search size={18} />
                 </Button>
               </div>
 
@@ -145,14 +146,14 @@ export function Header() {
                   variant="ghost"
                   size="icon"
                   className={cn(
-                    "rounded-full h-10 w-10 transition-all",
-                    !shouldBeTransparent 
-                      ? "hover:bg-stone-200/50 text-foreground" 
-                      : "text-white hover:bg-white/20"
+                    "rounded-full h-9 w-9 transition-colors",
+                    !shouldBeTransparent
+                      ? "text-[#2D241E] hover:bg-[#F5EFE4] dark:text-stone-200 dark:hover:bg-stone-800"
+                      : "text-white hover:bg-white/15"
                   )}
                 >
                   <Link href="/account/wishlist" aria-label="Soins favoris">
-                    <Heart size={19} />
+                    <Heart size={18} />
                   </Link>
                 </Button>
               </div>
@@ -163,23 +164,23 @@ export function Header() {
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  "relative rounded-full h-11 w-11 lg:h-10 lg:w-10 transition-colors",
-                  !shouldBeTransparent 
-                    ? "hover:bg-stone-200/50 text-foreground" 
-                    : "text-white hover:bg-white/20"
+                  "relative rounded-full h-10 w-10 lg:h-9 lg:w-9 transition-colors",
+                  !shouldBeTransparent
+                    ? "text-[#2D241E] hover:bg-[#F5EFE4] dark:text-stone-200 dark:hover:bg-stone-800"
+                    : "text-white hover:bg-white/15"
                 )}
               >
                 <Link href="/cart" aria-label="Panier de soins">
-                  <Bag2 size={20} />
+                  <Bag2 size={18} />
                   {totalItems > 0 && (
                     <motion.span
                       key={totalItems}
                       initial={{ scale: 0.8 }}
                       animate={{ scale: 1 }}
                       className={cn(
-                        "absolute -top-0.5 -right-0.5 h-5 min-w-5 px-1 rounded-full text-[10px] flex items-center justify-center font-bold shadow-md",
-                        !shouldBeTransparent 
-                          ? "bg-[#8C6542] text-white" 
+                        "absolute -top-0.5 -right-0.5 h-[18px] min-w-[18px] px-1 rounded-full text-[10px] flex items-center justify-center font-bold shadow-xs",
+                        !shouldBeTransparent
+                          ? "bg-[#2D241E] text-white"
                           : "bg-white text-stone-950"
                       )}
                     >
@@ -189,15 +190,33 @@ export function Header() {
                 </Link>
               </Button>
 
+              {/* Hairline Divider */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "hidden lg:block h-4 w-px mx-1.5",
+                  !shouldBeTransparent ? "bg-[#E8DFC9]" : "bg-white/25"
+                )}
+              />
+
               {/* User Account / Profile */}
               <div className="hidden lg:flex items-center">
                 {session?.user ? (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" aria-label="Menu du compte" className="relative h-10 w-10 rounded-full p-0 overflow-hidden border border-stone-300 dark:border-stone-700">
+                      <Button
+                        variant="ghost"
+                        aria-label="Menu du compte"
+                        className={cn(
+                          "relative h-9 w-9 rounded-full p-0 overflow-hidden transition-all cursor-pointer",
+                          !shouldBeTransparent
+                            ? "ring-1 ring-[#E8DFC9] hover:ring-[#8C6542]"
+                            : "ring-1 ring-white/40 hover:ring-white"
+                        )}
+                      >
                         <Avatar className="h-full w-full">
                           <AvatarImage src={session.user.image || ""} alt={session.user.name || "Client"} />
-                          <AvatarFallback className="bg-[#8C6542]/10 text-[#8C6542] uppercase font-bold text-xs">
+                          <AvatarFallback className="bg-[#F5EFE4] text-[#8C6542] uppercase font-bold text-xs">
                             {session.user.name?.charAt(0) || "M"}
                           </AvatarFallback>
                         </Avatar>
@@ -236,15 +255,24 @@ export function Header() {
                           </Link>
                         </DropdownMenuItem>
 
-                        {((session.user.role as string) === "SUPER_ADMIN" || (session.user.role as string) === "SELLER" || (session.user as any).hasShop) && (
+                        {((session.user.role as string) === "SUPER_ADMIN" || (session.user.role as string) === "ADMIN") && (
                           <DropdownMenuItem asChild className="rounded-xl cursor-pointer py-2.5 px-3 focus:bg-[#8C6542]/10 transition-colors">
-                            <Link href={(session.user.role as string) === "SUPER_ADMIN" ? "/admin" : "/seller"} className="flex items-center gap-3 w-full">
+                            <Link href="/admin" className="flex items-center gap-3 w-full">
+                              <div className="h-7 w-7 rounded-lg bg-[#8C6542]/15 flex items-center justify-center text-[#8C6542] dark:text-[#D4A574]">
+                                <Category size={15} />
+                              </div>
+                              <span className="text-xs font-semibold">Panel Admin</span>
+                            </Link>
+                          </DropdownMenuItem>
+                        )}
+
+                        {((session.user.role as string) === "SELLER" || (session.user as any).hasShop) && (
+                          <DropdownMenuItem asChild className="rounded-xl cursor-pointer py-2.5 px-3 focus:bg-[#8C6542]/10 transition-colors">
+                            <Link href="/seller" className="flex items-center gap-3 w-full">
                               <div className="h-7 w-7 rounded-lg bg-stone-200/50 dark:bg-stone-800/50 flex items-center justify-center text-[#8C6542] dark:text-[#D4A574]">
                                 <Category size={15} />
                               </div>
-                              <span className="text-xs font-medium">
-                                {(session.user.role as string) === "SUPER_ADMIN" ? "Panel Admin" : "Espace Apothicaire"}
-                              </span>
+                              <span className="text-xs font-medium">Espace Apothicaire</span>
                             </Link>
                           </DropdownMenuItem>
                         )}
@@ -277,9 +305,9 @@ export function Header() {
                   <Button
                     asChild
                     className={cn(
-                      "rounded-full px-3.5 xl:px-5 h-10 text-[11px] xl:text-xs font-medium tracking-wider uppercase transition-all shadow-sm whitespace-nowrap",
+                      "rounded-full px-4 xl:px-5 h-9 text-[11px] xl:text-xs font-medium tracking-wider uppercase transition-all shadow-xs whitespace-nowrap",
                       !shouldBeTransparent 
-                        ? "bg-stone-950 text-white hover:bg-stone-800 dark:bg-white dark:text-stone-950 dark:hover:bg-stone-100" 
+                        ? "bg-[#2D241E] text-white hover:bg-[#3F3127] dark:bg-white dark:text-stone-950 dark:hover:bg-stone-100" 
                         : "bg-white text-stone-950 hover:bg-white/90"
                     )}
                   >

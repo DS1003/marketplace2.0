@@ -27,8 +27,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       })
       
       if (dbUser) {
-        // If they have a shop, they should be treated as SELLER for dashboard access
-        token.role = dbUser.shop ? "SELLER" : dbUser.role
+        // Preserve admin roles even when the admin account owns an official shop
+        const isAdminRole = dbUser.role === "SUPER_ADMIN" || dbUser.role === "ADMIN"
+        token.role = isAdminRole ? dbUser.role : (dbUser.shop ? "SELLER" : dbUser.role)
         token.hasShop = !!dbUser.shop
       }
       

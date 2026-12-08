@@ -112,6 +112,7 @@ export async function getProductById(id: string) {
           select: {
             id: true,
             name: true,
+            ownerId: true,
             description: true,
             image: true,
             owner: {
@@ -131,14 +132,24 @@ export async function getProductById(id: string) {
         } as any
       } as any
     })
-    if (!product || (product as any).status !== "ACTIVE") return { success: false, error: "Product not found" }
+    if (!product) return { success: false, error: "Product not found" }
+
+    const session = await getSafeSession()
+    const userId = session?.user?.id
+    const userRole = session?.user?.role as string | undefined
+    const isAdminOrOwner =
+      userRole === "SUPER_ADMIN" ||
+      userRole === "ADMIN" ||
+      (userId && (product as any).shop?.ownerId === userId)
+
+    if ((product as any).status !== "ACTIVE" && !isAdminOrOwner) {
+      return { success: false, error: "Product not found" }
+    }
     
     const avgRating = (product as any).reviews.length > 0 
       ? (product as any).reviews.reduce((acc: number, r: any) => acc + r.rating, 0) / (product as any).reviews.length 
       : 0
 
-    const session = await getSafeSession()
-    const userId = session?.user?.id
     const isWishlisted = userId 
       ? (product as any).wishlistedBy?.some((u: any) => u.id === userId)
       : false

@@ -1,4 +1,5 @@
 import NextAuth from "next-auth"
+import { NextResponse } from "next/server"
 import authConfig from "./auth.config"
 
 const { auth } = NextAuth(authConfig)
@@ -27,6 +28,7 @@ const publicRoutes = [
   "/deals",
   "/cart",
   "/track",
+  "/maintenance",
 ]
 
 // Route prefixes that are always public
@@ -89,15 +91,21 @@ export default auth((req) => {
     return
   }
 
-  // Public routes: allow everyone
-  if (isPublicRoute(pathname)) return
+  // Public routes: allow everyone (forward x-pathname for maintenance layout check)
+  if (isPublicRoute(pathname)) {
+    const requestHeaders = new Headers(req.headers)
+    requestHeaders.set("x-pathname", pathname)
+    return NextResponse.next({ request: { headers: requestHeaders } })
+  }
 
   // All other routes: require authentication
   if (!isLoggedIn) {
     return Response.redirect(new URL("/account", nextUrl))
   }
 
-  return
+  const requestHeaders = new Headers(req.headers)
+  requestHeaders.set("x-pathname", pathname)
+  return NextResponse.next({ request: { headers: requestHeaders } })
 })
 
 export const config = {

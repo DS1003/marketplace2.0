@@ -555,8 +555,8 @@ export default function MarketplaceClient({
                 </FadeContent>
             </header>
 
-            {/* 2️⃣ Ergonomic Sticky Action Toolbar (exact header height offset: top-18 on <lg, top-20 on lg+) */}
-            <div className="sticky top-18 lg:top-20 z-30 bg-[#FAF8F5]/92 dark:bg-stone-950/92 backdrop-blur-xl border-y border-stone-200/60 dark:border-stone-800/60 py-2.5 px-4 sm:px-6 lg:px-8 space-y-2">
+            {/* 2️⃣ Ergonomic Sticky Action Toolbar (exact header height offset: top-16 on <lg, top-[68px] on lg+) */}
+            <div className="sticky top-16 lg:top-[68px] z-30 bg-[#FDFBF7]/95 dark:bg-stone-950/95 backdrop-blur-xl border-b border-[#E8DFC9]/75 dark:border-stone-800/60 py-2.5 px-4 sm:px-6 lg:px-8 space-y-2">
                 <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
                     
                     {/* Left: Scrollable Quick chips */}

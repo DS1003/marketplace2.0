@@ -31,7 +31,7 @@ const DEFAULT_MAINTENANCE_CONFIG: MaintenanceConfig = {
   updatedBy: "Système",
 }
 
-export const BYPASS_COOKIE_NAME = "moomel_maintenance_bypass"
+const BYPASS_COOKIE_NAME = "moomel_maintenance_bypass"
 
 /**
  * Récupère la configuration de maintenance depuis la base de données

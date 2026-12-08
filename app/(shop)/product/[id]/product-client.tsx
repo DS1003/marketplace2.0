@@ -106,7 +106,7 @@ function parseProductDescription(rawDescription?: string | null) {
 
     const lines = rawDescription.split("\n")
     let currentSection: "intro" | "specs" | "actives" | "benefits" | "provenance" = "intro"
-    
+
     const introLines: string[] = []
     const specsLines: string[] = []
     const activesLines: string[] = []
@@ -163,30 +163,30 @@ function parseProductDescription(rawDescription?: string | null) {
     }
 }
 
-export default function ProductClient({ 
-    product, 
-    relatedProducts = [], 
-    initialReviews = [] 
-}: { 
-    product: any, 
-    relatedProducts: any[], 
-    initialReviews: any[] 
+export default function ProductClient({
+    product,
+    relatedProducts = [],
+    initialReviews = []
+}: {
+    product: any,
+    relatedProducts: any[],
+    initialReviews: any[]
 }) {
     const router = useRouter()
     const { data: session } = useSession()
     const { addItem } = useCart()
-    
+
     const [selectedImage, setSelectedImage] = useState(0)
     const [quantity, setQuantity] = useState(1)
     const [isLiked, setIsLiked] = useState(!!product.isWishlisted)
     const [reviews, setReviews] = useState<any[]>(initialReviews)
     const [isZoomOpen, setIsZoomOpen] = useState(false)
-    
+
     const [newReviewRating, setNewReviewRating] = useState(5)
     const [newReviewComment, setNewReviewComment] = useState("")
     const [submittingReview, setSubmittingReview] = useState(false)
     const [togglingWishlist, setTogglingWishlist] = useState(false)
-    const [dossierTab, setDossierTab] = useState<"actifs" | "specs" | "benefices" | "rituel">("actifs")
+    const [dossierTab, setDossierTab] = useState<"rituel" | "actifs" | "expedition">("rituel")
 
     // Parse structured botanical descriptions
     const parsedData = useMemo(() => {
@@ -213,26 +213,26 @@ export default function ProductClient({
     const hasPrice = typeof product.price === "number" && product.price > 0
     const isQuoteOnly = !hasPrice || product.status === "SUSPENDED"
 
-    const isNatureCasamance = 
+    const isNatureCasamance =
         (product.shop?.name || "").toLowerCase().includes("naturecasamance") ||
         (product.shop?.name || "").toLowerCase().includes("casamance")
 
     // Comprehensive category and usage profile
     const productProfile = useMemo(() => {
         const text = ((product.name || "") + " " + (product.description || "")).toLowerCase()
-        
-        const isHair = text.includes("cheveu") || text.includes("capill") || text.includes("shamp") || 
-            text.includes("apres-shamp") || text.includes("après-shamp") || text.includes("démêl") || 
+
+        const isHair = text.includes("cheveu") || text.includes("capill") || text.includes("shamp") ||
+            text.includes("apres-shamp") || text.includes("après-shamp") || text.includes("démêl") ||
             text.includes("cuir chevelu") || text.includes("masque capillaire")
-            
+
         const isSoap = text.includes("savon") || text.includes("saponifi") || text.includes("pain de")
-        
-        const isOil = text.includes("huile") || text.includes("sérum") || text.includes("serum") || 
+
+        const isOil = text.includes("huile") || text.includes("sérum") || text.includes("serum") ||
             text.includes("élixir") || text.includes("elixir")
-            
+
         const isButter = text.includes("beurre") || text.includes("karit") || text.includes("baume")
-        
-        const isFace = text.includes("visage") || text.includes("teint") || text.includes("rides") || 
+
+        const isFace = text.includes("visage") || text.includes("teint") || text.includes("rides") ||
             text.includes("anti-âge") || text.includes("anti-age") || text.includes("yeux") || text.includes("lèvres")
 
         let categoryType: "hair" | "soap" | "oil" | "butter" | "face" | "body" = "body"
@@ -375,16 +375,38 @@ export default function ProductClient({
         return ["Extrait botanique pur", "Huiles précieuses du Sénégal", "Actifs antioxydants naturels"]
     }, [parsedData.actives, detectedTags])
 
+    // 3 concise horizontal advantages for the hero preview
+    const topAdvantages = useMemo(() => {
+        if (parsedData.benefits.length >= 3) {
+            return parsedData.benefits.slice(0, 3).map((b) =>
+                b.charAt(0).toUpperCase() + b.slice(1)
+            )
+        }
+        if (productProfile.isHair) {
+            return ["Fortifie la fibre", "Brillance naturelle", "Sans sulfates"]
+        }
+        if (productProfile.isSoap) {
+            return ["Saponifié à froid", "Surgras nourrissant", "Peaux sensibles"]
+        }
+        if (productProfile.isOil) {
+            return ["1ère pression à froid", "Fini soyeux sec", "Régénérant pur"]
+        }
+        if (productProfile.isButter) {
+            return ["Nutrition intense", "Texture fondante", "Beurre brut pur"]
+        }
+        return ["100% Botanique", "Haute tolérance", "Actifs de Casamance"]
+    }, [parsedData.benefits, productProfile])
+
     const handleAddToCart = () => {
         if (!product) return
-        
+
         if (isQuoteOnly) {
             toast.info("Tarification sur devis : contactez directement la maison via WhatsApp.", {
                 description: `Référence : ${product.name}`
             })
             return
         }
-        
+
         for (let i = 0; i < quantity; i++) {
             addItem({
                 id: product.id.toString(),
@@ -395,7 +417,7 @@ export default function ProductClient({
                 organic: true
             })
         }
-        
+
         toast.success(`${quantity} ${product.name} ajouté à votre rituel.`, {
             action: {
                 label: "Voir le panier",
@@ -447,8 +469,8 @@ export default function ProductClient({
     }
 
     const reviewsCount = reviews.length
-    const rating = reviewsCount > 0 
-        ? (reviews.reduce((acc, curr) => acc + curr.rating, 0) / reviewsCount).toFixed(1) 
+    const rating = reviewsCount > 0
+        ? (reviews.reduce((acc, curr) => acc + curr.rating, 0) / reviewsCount).toFixed(1)
         : "5.0"
 
     const whatsappMessage = encodeURIComponent(
@@ -457,48 +479,44 @@ export default function ProductClient({
 
     return (
         <div className="min-h-dvh bg-[#FDFBF7] text-[#2D241E] selection:bg-amber-100 selection:text-amber-900">
-            
-            <div className="pt-20 pb-28 sm:pt-28 lg:pt-32 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-[1550px] mx-auto">
-                
-                {/* 1️⃣ Editorial Breadcrumbs & Return Navigation */}
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8 text-xs text-muted-foreground pb-3.5 border-b border-[#E8DFC9]/60">
-                    <nav aria-label="Fil d'Ariane" className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap hide-scrollbar no-scrollbar min-w-0 max-w-full">
-                        <Link href="/" className="hover:text-primary transition-colors py-1">Accueil</Link>
-                        <ChevronRight className="w-3.5 h-3.5 text-stone-300 shrink-0" />
-                        <Link href="/marketplace" className="hover:text-primary transition-colors py-1">La Boutique</Link>
-                        {product.category?.name && (
-                            <>
-                                <ChevronRight className="w-3.5 h-3.5 text-stone-300 shrink-0" />
-                                <Link 
-                                    href={`/marketplace?category=${encodeURIComponent(product.category.name)}`}
-                                    className="hover:text-primary transition-colors py-1"
-                                >
-                                    {product.category.name}
-                                </Link>
-                            </>
-                        )}
-                        <ChevronRight className="w-3.5 h-3.5 text-stone-300 shrink-0" />
-                        <span className="text-[#2D241E] font-semibold truncate max-w-[160px] sm:max-w-[280px] md:max-w-[380px]">
-                            {product.name}
-                        </span>
-                    </nav>
 
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => router.push('/marketplace')}
-                        className="min-h-10 px-3 rounded-full text-xs text-muted-foreground hover:text-[#2D241E] hover:bg-stone-100 sm:-mr-2 cursor-pointer gap-1.5 shrink-0"
-                    >
-                        <ArrowLeft className="w-3.5 h-3.5" /> Retour à la boutique
-                    </Button>
-                </div>
+            <div className="pt-20 pb-24 sm:pt-22 lg:pt-22 lg:pb-24 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
 
-                {/* 2️⃣ Main Product Showcase (Mobile-First 2-column layout) */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16">
+                {/* 1️⃣ Fil d'Ariane */}
+                <nav
+                    aria-label="Fil d'Ariane"
+                    className="flex items-center gap-1.5 sm:gap-2 mb-4 lg:mb-5 text-xs text-[#7A6452] overflow-x-auto whitespace-nowrap hide-scrollbar no-scrollbar"
+                >
+                    <Link href="/" className="hover:text-[#2D241E] transition-colors py-1">
+                        Accueil
+                    </Link>
+                    <ChevronRight className="w-3.5 h-3.5 text-[#CBBBA4] shrink-0" />
+                    <Link href="/marketplace" className="hover:text-[#2D241E] transition-colors py-1">
+                        La Boutique
+                    </Link>
+                    {product.category?.name && (
+                        <>
+                            <ChevronRight className="w-3.5 h-3.5 text-[#CBBBA4] shrink-0" />
+                            <Link
+                                href={`/marketplace?category=${encodeURIComponent(product.category.name)}`}
+                                className="hover:text-[#2D241E] transition-colors py-1"
+                            >
+                                {product.category.name}
+                            </Link>
+                        </>
+                    )}
+                    <ChevronRight className="w-3.5 h-3.5 text-[#CBBBA4] shrink-0" />
+                    <span className="text-[#2D241E] font-semibold truncate max-w-[180px] sm:max-w-[320px]">
+                        {product.name}
+                    </span>
+                </nav>
+
+                {/* 2️⃣ Main Product Showcase (Mobile-First & 13" Laptop Optimized 2-column layout) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-14 items-start">
 
                     {/* 📸 Left Column: Packaging & Product Visual Gallery */}
-                    <div className="lg:col-span-6 xl:col-span-6 space-y-4 lg:sticky lg:top-28 lg:self-start [--media-w:min(100%,520px)] lg:[--media-w:min(100%,calc((100dvh-9rem)*0.8))]">
-                        
+                    <div className="lg:col-span-6 xl:col-span-6 space-y-3 lg:sticky lg:top-20 lg:self-start [--media-w:min(100%,480px)] lg:[--media-w:min(100%,calc((100dvh-7.5rem)*0.78))]">
+
                         <motion.div
                             initial={{ opacity: 0, scale: 0.98 }}
                             animate={{ opacity: 1, scale: 1 }}
@@ -539,7 +557,7 @@ export default function ProductClient({
                                             {/* Inset Gold Filigree Border */}
                                             <div className="absolute inset-3 sm:inset-5 border border-[#D9CDBA]/80 rounded-2xl sm:rounded-3xl pointer-events-none" />
                                             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(212,175,55,0.18),transparent_65%)] pointer-events-none" />
-                                            
+
                                             {/* Header Seal */}
                                             <div className="relative z-10 flex items-center justify-between w-full">
                                                 <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#7A6452]">
@@ -635,8 +653,8 @@ export default function ProductClient({
                                         onClick={() => setSelectedImage(idx)}
                                         className={cn(
                                             "relative w-16 sm:w-20 aspect-[4/5] rounded-2xl overflow-hidden shrink-0 border transition-all duration-300 cursor-pointer",
-                                            selectedImage === idx 
-                                                ? "border-[#2D241E] ring-2 ring-[#2D241E]/20 scale-95" 
+                                            selectedImage === idx
+                                                ? "border-[#2D241E] ring-2 ring-[#2D241E]/20 scale-95"
                                                 : "border-[#E8DFC9] opacity-70 hover:opacity-100"
                                         )}
                                     >
@@ -646,122 +664,117 @@ export default function ProductClient({
                             </div>
                         )}
 
-                        {/* Heritage & Terroir Card (Desktop) */}
-                        <div className="w-full max-w-[var(--media-w)] mx-auto p-5 sm:p-6 bg-white border border-[#E8DFC9] rounded-3xl space-y-3 shadow-xs">
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2 text-[#8C6542]">
-                                    <Award className="w-4 h-4" />
-                                    <span className="text-[11px] font-bold uppercase tracking-widest">
-                                        Maison Botanique Certifiée
-                                    </span>
-                                </div>
-                                <span className="text-[10px] text-muted-foreground uppercase font-semibold">Traçabilité directe</span>
-                            </div>
-                            <p className="text-xs text-muted-foreground leading-relaxed font-light italic">
-                                {isNatureCasamance
-                                    ? "« Chaque rituel est élaboré artisanalement en Casamance selon des méthodes de cueillette éco-responsables, soutenant directement les coopératives rurales féminines et la régénération végétale. »"
-                                    : "« Élaboré avec soin par des producteurs et artisans du Sénégal selon des méthodes éco-responsables, dans le respect des traditions botaniques et de la pureté des ingrédients. »"
-                                }
-                            </p>
-                        </div>
                     </div>
 
-                    {/* 🌿 Right Column: Product Narrative, Actives, Specs & Purchase Actions */}
-                    <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-start space-y-6">
-                        <FadeContent blur={true} duration={0.5}>
-                            
-                            {/* Maison Header & Rating */}
-                            <div className="space-y-3">
-                                <div className="flex flex-wrap items-center justify-between gap-2.5">
-                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 border border-amber-300/60 text-[10px] sm:text-xs font-bold text-amber-950 uppercase tracking-[0.14em] sm:tracking-[0.18em]">
-                                            <Sparkles className="w-3 h-3 text-amber-700 shrink-0" />
-                                            <span>{isNatureCasamance ? "NatureCasamance • Vente Directe" : (product.shop?.name || "Boutique Officielle")}</span>
-                                        </span>
-                                        <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
-                                            <MapPin className="w-3 h-3 text-primary/70 shrink-0" /> {isNatureCasamance ? "Casamance, Sénégal" : "Sénégal"}
-                                        </span>
-                                    </div>
+                    {/* 🌿 Right Column: Nom -> Courte description -> Notes (étoiles) -> Badges (actifs) -> Prix & CTA */}
+                    <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-start">
+                        <FadeContent blur={true} duration={0.5} className="space-y-3.5 lg:space-y-4 xl:space-y-5">
 
-                                    <a 
-                                        href="#avis-clients"
-                                        className="inline-flex items-center gap-1.5 px-3 py-1 min-h-8 bg-amber-50 rounded-full border border-amber-200/60 hover:bg-amber-100/80 transition-colors cursor-pointer"
-                                    >
-                                        <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500 shrink-0" />
-                                        {reviewsCount > 0 ? (
-                                            <>
-                                                <span className="text-xs font-bold text-amber-900">{rating}</span>
-                                                <span className="text-[10px] text-amber-800/80 font-medium">({reviewsCount} avis)</span>
-                                            </>
-                                        ) : (
-                                            <span className="text-[11px] font-semibold text-amber-900">Donner le 1er avis</span>
-                                        )}
-                                    </a>
-                                </div>
-
-                                <h1 className="text-[clamp(1.7rem,2.5vw+0.85rem,2.85rem)] font-bold tracking-tight text-[#2D241E] font-serif leading-[1.14] text-balance">
-                                    {product.name}
-                                </h1>
-
-                                {parsedData.intro && (
-                                    <p className="text-sm sm:text-base font-serif italic text-[#7A6452] leading-relaxed pt-0.5">
-                                        &laquo; {parsedData.intro} &raquo;
-                                    </p>
-                                )}
-
-                                {/* Botanical Active Tags */}
-                                {detectedTags.length > 0 && (
-                                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C6542] mr-1 flex items-center gap-1">
-                                            <Tag className="w-3 h-3" /> Actifs :
-                                        </span>
-                                        {detectedTags.map(tag => (
-                                            <Link 
-                                                key={tag.id}
-                                                href={`/marketplace?tag=${encodeURIComponent(tag.id)}`}
-                                                className="inline-flex items-center gap-1 px-3 py-1 min-h-8 rounded-full text-xs font-medium bg-[#FAF5EE] text-[#5C4533] border border-[#E8DFC9] hover:border-amber-700 hover:text-amber-900 transition-colors"
-                                            >
-                                                <span>{tag.emoji}</span>
-                                                <span>{tag.label}</span>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                )}
+                            {/* Maison */}
+                            <div>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 border border-amber-300/60 text-[10px] sm:text-xs font-bold text-amber-950 uppercase tracking-[0.14em] sm:tracking-[0.18em]">
+                                    <Sparkles className="w-3 h-3 text-amber-700 shrink-0" />
+                                    <span>{isNatureCasamance ? "NatureCasamance" : (product.shop?.name || "Boutique Officielle")}</span>
+                                </span>
                             </div>
 
-                            {/* Price / Quote Status Block */}
-                            <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[#E8DFC9] shadow-xs space-y-4 my-6">
-                                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            {/* 1. Nom */}
+                            <h1 className="text-[clamp(1.65rem,2vw+0.8rem,2.65rem)] font-bold tracking-tight text-[#2D241E] font-serif leading-[1.14] text-balance">
+                                {product.name}
+                            </h1>
+
+                            {/* 2. Courte description */}
+                            {parsedData.intro && (
+                                <p className="text-base sm:text-[17px] text-[#5C493C] font-normal leading-relaxed">
+                                    {parsedData.intro}
+                                </p>
+                            )}
+
+                            {/* 3. Les notes (étoiles) */}
+                            <div>
+                                <a
+                                    href="#avis-clients"
+                                    className="inline-flex items-center gap-2 group w-fit py-0.5 cursor-pointer"
+                                >
+                                    <div className="flex items-center gap-0.5" aria-hidden="true">
+                                        {[1, 2, 3, 4, 5].map((star) => (
+                                            <Star
+                                                key={star}
+                                                className={cn(
+                                                    "w-4 h-4 transition-colors",
+                                                    reviewsCount > 0 && star <= Math.round(Number(rating))
+                                                        ? "fill-amber-500 text-amber-500"
+                                                        : "fill-amber-100/70 text-amber-500/80"
+                                                )}
+                                            />
+                                        ))}
+                                    </div>
+                                    {reviewsCount > 0 ? (
+                                        <span className="text-xs sm:text-sm font-bold text-[#2D241E]">
+                                            {rating}{" "}
+                                            <span className="font-normal text-muted-foreground group-hover:text-[#2D241E] transition-colors">
+                                                ({reviewsCount} avis)
+                                            </span>
+                                        </span>
+                                    ) : (
+                                        <span className="text-xs font-semibold text-[#8C6542] group-hover:text-[#2D241E] transition-colors underline underline-offset-4 decoration-[#E8DFC9]">
+                                            Donner le 1er avis
+                                        </span>
+                                    )}
+                                </a>
+                            </div>
+
+                            {/* 4. Les badges (actifs) */}
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                {(detectedTags.length > 0
+                                    ? detectedTags.slice(0, 4).map((t) => ({ key: t.id, label: t.label, emoji: t.emoji }))
+                                    : topAdvantages.slice(0, 3).map((adv, idx) => ({
+                                        key: `adv-${idx}`,
+                                        label: adv,
+                                        emoji: idx === 0 ? "🌿" : idx === 1 ? "✨" : "💧"
+                                    }))
+                                ).map((badge) => (
+                                    <span
+                                        key={badge.key}
+                                        className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#F5EFE4] border border-[#E8DFC9] text-sm sm:text-[15px] font-medium text-[#2D241E]"
+                                    >
+                                        {badge.emoji && <span aria-hidden="true" className="text-lg leading-none">{badge.emoji}</span>}
+                                        <span>{badge.label}</span>
+                                    </span>
+                                ))}
+                            </div>
+
+                            {/* 5. Zone Prix & CTA */}
+                            <div className="p-4 sm:p-5 xl:p-6 rounded-3xl bg-white border border-[#E8DFC9] shadow-xs space-y-3.5 xl:space-y-4">
+                                <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 xl:pb-4 border-b border-[#E8DFC9]/70">
                                     <div>
                                         <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-0.5">
                                             {hasPrice ? "Prix du soin" : "Tarification"}
                                         </span>
-                                        <div className="text-2xl sm:text-4xl font-bold font-serif text-[#2D241E] whitespace-nowrap">
+                                        <div className="text-3xl sm:text-4xl xl:text-5xl font-bold font-serif text-[#2D241E] tracking-tight whitespace-nowrap">
                                             {hasPrice ? formatPrice(product.price) : "Sur devis"}
                                         </div>
                                     </div>
 
                                     {isQuoteOnly ? (
-                                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-amber-900 bg-amber-50 border border-amber-300">
+                                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-amber-900 bg-amber-50 border border-amber-300">
                                             <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" /> Collection 2026-2027
                                         </span>
                                     ) : (
-                                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-300">
+                                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-300">
                                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> {product.stock > 0 ? "En stock" : "Disponible"}
                                         </span>
                                     )}
                                 </div>
-
-                                {/* Purchase / WhatsApp Actions */}
                                 {isQuoteOnly ? (
-                                    <div className="space-y-3 pt-2 border-t border-[#E8DFC9]/60">
+                                    <div className="space-y-3">
                                         <p className="text-xs text-muted-foreground font-light leading-relaxed">
-                                            {isNatureCasamance 
+                                            {isNatureCasamance
                                                 ? "Ce soin est distribué en direct par notre boutique officielle pour NatureCasamance. Toutes les commandes et devis sont gérés sur WhatsApp (+221 77 386 43 01) avec garantie d'authenticité."
                                                 : "Ce soin est issu de notre collection officielle 2026-2027. Les tarifs sont personnalisés pour particuliers, instituts de beauté et professionnels."}
                                         </p>
 
-                                        <div className="grid grid-cols-[1fr_auto] sm:flex sm:flex-wrap gap-2.5 pt-1">
+                                        <div className="grid grid-cols-[1fr_auto] sm:flex sm:flex-wrap gap-2.5">
                                             <a
                                                 href={`https://wa.me/221773864301?text=${whatsappMessage}`}
                                                 target="_blank"
@@ -773,21 +786,21 @@ export default function ProductClient({
                                                     <span>Demander un devis WhatsApp</span>
                                                 </Button>
                                             </a>
-                                            
+
                                             <a
                                                 href={`mailto:naturecasamance@gmail.com?subject=Demande%20de%20devis%20-%20${encodeURIComponent(product.name)}`}
                                                 className="flex-1 sm:flex-initial"
                                             >
-                                                <Button 
-                                                    variant="outline" 
+                                                <Button
+                                                    variant="outline"
                                                     className="w-full sm:w-auto h-12 rounded-full border-[#E8DFC9] hover:bg-[#FDFBF7] text-xs font-semibold px-4 cursor-pointer gap-2"
                                                 >
                                                     <Mail className="w-4 h-4 text-primary shrink-0" /> Par email
                                                 </Button>
                                             </a>
 
-                                            <Button 
-                                                variant="outline" 
+                                            <Button
+                                                variant="outline"
                                                 size="icon"
                                                 onClick={handleShare}
                                                 className="w-12 h-12 rounded-full border-[#E8DFC9] hover:bg-[#FDFBF7] cursor-pointer shrink-0"
@@ -799,7 +812,7 @@ export default function ProductClient({
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="space-y-4 pt-2 border-t border-[#E8DFC9]/60">
+                                    <div className="space-y-4">
                                         <div className="flex flex-wrap items-center justify-between gap-3">
                                             <div className="flex items-center border border-[#E8DFC9] rounded-full p-1 bg-[#FDFBF7]">
                                                 <Button
@@ -827,23 +840,23 @@ export default function ProductClient({
 
                                             <div className="text-right">
                                                 <span className="text-[10px] text-muted-foreground uppercase font-bold block">Sous-total</span>
-                                                <span className="text-lg font-bold text-[#2D241E] font-serif whitespace-nowrap">
+                                                <span className="text-xl sm:text-2xl font-bold text-[#2D241E] font-serif whitespace-nowrap">
                                                     {formatPrice(Number(product.price) * quantity)}
                                                 </span>
                                             </div>
                                         </div>
 
                                         <div className="flex gap-2.5">
-                                            <Button 
+                                            <Button
                                                 onClick={handleAddToCart}
-                                                className="flex-1 h-12 rounded-full bg-[#2D241E] hover:bg-primary text-white text-xs font-bold gap-2 shadow-md cursor-pointer transition-all px-4"
+                                                className="flex-1 h-12 rounded-full bg-[#2D241E] hover:bg-primary text-white text-xs sm:text-sm font-bold gap-2 shadow-md cursor-pointer transition-all px-5"
                                             >
                                                 <ShoppingBag className="w-4 h-4 shrink-0" />
-                                                <span>Ajouter au panier rituel</span>
+                                                <span>Ajouter au panier</span>
                                             </Button>
 
-                                            <Button 
-                                                variant="outline" 
+                                            <Button
+                                                variant="outline"
                                                 size="icon"
                                                 onClick={handleShare}
                                                 className="w-12 h-12 rounded-full border-[#E8DFC9] hover:bg-[#FDFBF7] cursor-pointer shrink-0"
@@ -857,318 +870,326 @@ export default function ProductClient({
                                 )}
                             </div>
 
-                            {/* 🏛️ Les 4 Engagements de la Maison (2x2 spacious non-truncated grid) */}
-                            <div className="p-4 sm:p-5 rounded-3xl bg-[#FAF8F5] border border-[#E8DFC9] grid grid-cols-1 min-[380px]:grid-cols-2 gap-3.5 text-left">
-                                <div className="flex items-center gap-3 p-2 rounded-2xl bg-white/70 border border-[#E8DFC9]/50">
-                                    <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-900 shrink-0">
-                                        <Truck className="w-4 h-4" />
+                            {/* 6. Garanties (promesses de la marque) */}
+                            <div className="p-2.5 sm:p-3 rounded-3xl bg-white/60 border border-[#E8DFC9]">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#FDFBF7] border border-[#E8DFC9]/80">
+                                        <div className="w-8 h-8 rounded-full bg-emerald-500/12 text-emerald-800 flex items-center justify-center shrink-0">
+                                            <Leaf className="w-3.5 h-3.5" />
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] leading-tight">
+                                                Cosmétiques naturels
+                                            </p>
+                                            <p className="text-[11px] text-[#6B5B4E] mt-0.5 leading-snug">
+                                                100% végétal pur
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div className="min-w-0">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] block">Expédition</span>
-                                        <span className="text-[11px] text-muted-foreground leading-snug block">Dakar 24h & Régions</span>
+
+                                    <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#FDFBF7] border border-[#E8DFC9]/80">
+                                        <div className="w-8 h-8 rounded-full bg-[#8C6542]/12 text-[#8C6542] flex items-center justify-center shrink-0">
+                                            <Award className="w-3.5 h-3.5" />
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] leading-tight">
+                                                Made in Senegal
+                                            </p>
+                                            <p className="text-[11px] text-[#6B5B4E] mt-0.5 leading-snug">
+                                                Savoir-faire local
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div className="flex items-center gap-3 p-2 rounded-2xl bg-white/70 border border-[#E8DFC9]/50">
-                                    <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-900 shrink-0">
-                                        <Leaf className="w-4 h-4" />
+                                    <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#FDFBF7] border border-[#E8DFC9]/80">
+                                        <div className="w-8 h-8 rounded-full bg-amber-500/12 text-amber-900 flex items-center justify-center shrink-0">
+                                            <MapPin className="w-3.5 h-3.5" />
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] leading-tight">
+                                                Terroir Casamance
+                                            </p>
+                                            <p className="text-[11px] text-[#6B5B4E] mt-0.5 leading-snug">
+                                                Ferme de Bissary
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div className="min-w-0">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] block">100% Végétal</span>
-                                        <span className="text-[11px] text-muted-foreground leading-snug block">Sans actif synthétique</span>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-3 p-2 rounded-2xl bg-white/70 border border-[#E8DFC9]/50">
-                                    <div className="w-9 h-9 rounded-xl bg-stone-500/10 flex items-center justify-center text-stone-900 shrink-0">
-                                        <ShieldCheck className="w-4 h-4" />
-                                    </div>
-                                    <div className="min-w-0">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] block">Origine Garantie</span>
-                                        <span className="text-[11px] text-muted-foreground leading-snug block">100% Authentique</span>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-3 p-2 rounded-2xl bg-white/70 border border-[#E8DFC9]/50">
-                                    <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-900 shrink-0">
-                                        <Award className="w-4 h-4" />
-                                    </div>
-                                    <div className="min-w-0">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] block">
-                                            {isNatureCasamance ? "Casamance" : "Sénégal"}
-                                        </span>
-                                        <span className="text-[11px] text-muted-foreground leading-snug block">
-                                            {isNatureCasamance ? "Ferme de Bissary" : "Artisanat éthique"}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* 🌿 Le Dossier Botanique & Formulation (Accessible Mobile-First Tabs) */}
-                            <div className="space-y-4 pt-4 border-t border-[#E8DFC9]/70">
-                                <div>
-                                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8C6542] block">
-                                        Dossier Apothicaire
-                                    </span>
-                                    <h2 className="text-lg sm:text-xl font-bold font-serif text-[#2D241E]">
-                                        Formulation & Expertise
-                                    </h2>
-                                </div>
-
-                                {/* Responsive 2x2 on narrow widths, 4-column when spacious */}
-                                <div role="tablist" aria-label="Dossier botanique" className="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-1 p-1.5 bg-[#FAF8F5] rounded-2xl xl:rounded-full border border-[#E8DFC9]">
-                                    <button
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={dossierTab === "actifs"}
-                                        onClick={() => setDossierTab("actifs")}
-                                        className={cn(
-                                            "min-h-11 px-2.5 rounded-xl xl:rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
-                                            dossierTab === "actifs" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
-                                        )}
-                                    >
-                                        <Leaf className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                                        <span>Actifs</span>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={dossierTab === "specs"}
-                                        onClick={() => setDossierTab("specs")}
-                                        className={cn(
-                                            "min-h-11 px-2.5 rounded-xl xl:rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
-                                            dossierTab === "specs" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
-                                        )}
-                                    >
-                                        <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                                        <span>Diagnostic</span>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={dossierTab === "benefices"}
-                                        onClick={() => setDossierTab("benefices")}
-                                        className={cn(
-                                            "min-h-11 px-2.5 rounded-xl xl:rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
-                                            dossierTab === "benefices" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
-                                        )}
-                                    >
-                                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                                        <span>Bénéfices</span>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={dossierTab === "rituel"}
-                                        onClick={() => setDossierTab("rituel")}
-                                        className={cn(
-                                            "min-h-11 px-2.5 rounded-xl xl:rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
-                                            dossierTab === "rituel" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
-                                        )}
-                                    >
-                                        <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                                        <span>Rituel</span>
-                                    </button>
-                                </div>
-
-                                {/* Tab Panels with Framer Motion AnimatePresence */}
-                                <div role="tabpanel" className="bg-white rounded-3xl border border-[#E8DFC9] p-5 sm:p-8 shadow-xs min-h-[220px]">
-                                    <AnimatePresence mode="wait">
-                                        {dossierTab === "actifs" && (
-                                            <motion.div
-                                                key="actifs"
-                                                initial={{ opacity: 0, y: 6 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                exit={{ opacity: 0, y: -6 }}
-                                                transition={{ duration: 0.2 }}
-                                                className="space-y-5"
-                                            >
-                                                <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
-                                                    <div className="flex items-center gap-2 text-[#8C6542]">
-                                                        <Leaf className="w-4 h-4 text-emerald-700" />
-                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
-                                                            Actifs Majeurs & Cueillette
-                                                        </span>
-                                                    </div>
-                                                    <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">
-                                                        100% Végétal Pur
-                                                    </span>
-                                                </div>
-
-                                                {detectedTags.length > 0 ? (
-                                                    <div className="space-y-4">
-                                                        {detectedTags.map((tag) => {
-                                                            const passport = BOTANICAL_PASSPORTS[tag.id]
-                                                            return (
-                                                                <div 
-                                                                    key={tag.id}
-                                                                    className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] flex flex-col sm:flex-row items-start gap-4 hover:border-amber-700/40 transition-colors"
-                                                                >
-                                                                    <div className="w-14 h-14 rounded-2xl bg-white border border-[#E8DFC9] flex items-center justify-center text-3xl shrink-0 shadow-xs">
-                                                                        {tag.emoji}
-                                                                    </div>
-                                                                    <div className="space-y-1.5 flex-1 min-w-0">
-                                                                        <div className="flex items-center justify-between gap-2">
-                                                                            <h4 className="text-sm font-bold font-serif text-[#2D241E]">
-                                                                                {passport?.title || tag.label}
-                                                                            </h4>
-                                                                            <span className="text-[9px] font-bold uppercase tracking-wider text-amber-900 bg-amber-500/15 px-2.5 py-0.5 rounded-full border border-amber-600/20 shrink-0">
-                                                                                Actif Star
-                                                                            </span>
-                                                                        </div>
-                                                                        <p className="text-xs text-[#8C6542] font-semibold italic">
-                                                                            {passport?.latin || "Extrait Botanique Pur"} • {passport?.origin || (isNatureCasamance ? "Casamance" : "Sénégal")}
-                                                                        </p>
-                                                                        <p className="text-xs text-muted-foreground font-light leading-relaxed">
-                                                                            {passport?.property || "Riche en nutriments essentiels et principes actifs précieux pour nourrir, sublimer et fortifier naturellement."}
-                                                                        </p>
-                                                                    </div>
-                                                                </div>
-                                                            )
-                                                        })}
-                                                    </div>
-                                                ) : (
-                                                    <div className="flex flex-wrap gap-2.5 pt-2">
-                                                        {effectiveActives.map((active, i) => (
-                                                            <span 
-                                                                key={i}
-                                                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] text-xs font-medium text-[#2D241E]"
-                                                            >
-                                                                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                                                                <span>{active}</span>
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                )}
-                                            </motion.div>
-                                        )}
-
-                                        {dossierTab === "specs" && (
-                                            <motion.div
-                                                key="specs"
-                                                initial={{ opacity: 0, y: 6 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                exit={{ opacity: 0, y: -6 }}
-                                                transition={{ duration: 0.2 }}
-                                                className="space-y-6"
-                                            >
-                                                <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
-                                                    <div className="flex items-center gap-2 text-[#8C6542]">
-                                                        <Award className="w-4 h-4 text-primary" />
-                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
-                                                            Fiche Technique & Diagnostic
-                                                        </span>
-                                                    </div>
-                                                    <span className="text-[10px] text-stone-600 bg-stone-100 px-2.5 py-0.5 rounded-full font-semibold uppercase">
-                                                        {productProfile.isHair ? "Capillaire" : productProfile.isSoap ? "Savonnerie" : "Cosmétique"}
-                                                    </span>
-                                                </div>
-
-                                                {/* Spacious 2-column layout (no more squished 3-column spreadsheet) */}
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
-                                                    {effectiveSpecs.map((spec, i) => (
-                                                        <div key={i} className="space-y-1.5 pb-3 border-b border-[#E8DFC9]/40">
-                                                            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#8C6542]">
-                                                                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
-                                                                <span>{spec.label}</span>
-                                                            </div>
-                                                            <p className="text-xs font-medium text-[#2D241E] leading-relaxed">
-                                                                {spec.value}
-                                                            </p>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </motion.div>
-                                        )}
-
-                                        {dossierTab === "benefices" && (
-                                            <motion.div
-                                                key="benefices"
-                                                initial={{ opacity: 0, y: 6 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                exit={{ opacity: 0, y: -6 }}
-                                                transition={{ duration: 0.2 }}
-                                                className="space-y-5"
-                                            >
-                                                <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
-                                                    <div className="flex items-center gap-2 text-[#8C6542]">
-                                                        <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
-                                                            Bénéfices & Vertus Observées
-                                                        </span>
-                                                    </div>
-                                                    <span className="text-[10px] text-emerald-900 bg-emerald-50 border border-emerald-300 px-2.5 py-0.5 rounded-full font-bold">
-                                                        Efficacité Végétale
-                                                    </span>
-                                                </div>
-
-                                                <div className="space-y-3">
-                                                    {effectiveBenefits.map((b, i) => (
-                                                        <div 
-                                                            key={i} 
-                                                            className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] hover:border-emerald-600/40 transition-colors"
-                                                        >
-                                                            <div className="w-6 h-6 rounded-full bg-emerald-600/10 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-600/20 mt-0.5">
-                                                                <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                                                            </div>
-                                                            <span className="font-medium text-xs sm:text-sm text-[#2D241E] leading-relaxed">{b}</span>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </motion.div>
-                                        )}
-
-                                        {dossierTab === "rituel" && (
-                                            <motion.div
-                                                key="rituel"
-                                                initial={{ opacity: 0, y: 6 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                exit={{ opacity: 0, y: -6 }}
-                                                transition={{ duration: 0.2 }}
-                                                className="space-y-5"
-                                            >
-                                                <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
-                                                    <div className="flex items-center gap-2 text-[#8C6542]">
-                                                        <Sparkles className="w-4 h-4 text-amber-600" />
-                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
-                                                            Rituel d&apos;Application & Terroir
-                                                        </span>
-                                                    </div>
-                                                    <span className="text-[10px] text-amber-900 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-full font-bold">
-                                                        Conseils Maison
-                                                    </span>
-                                                </div>
-
-                                                <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2.5">
-                                                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
-                                                        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                                                        Gestuelle d&apos;Application
-                                                    </h4>
-                                                    <p className="text-xs text-muted-foreground font-light leading-relaxed">
-                                                        {applicationRitual}
-                                                    </p>
-                                                </div>
-
-                                                <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
-                                                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
-                                                        <MapPin className="w-3.5 h-3.5 text-primary" />
-                                                        {isNatureCasamance ? "Terroir & Traçabilité Casamance" : "Traçabilité & Origine Sénégal"}
-                                                    </h4>
-                                                    <p className="text-xs text-muted-foreground font-light leading-relaxed">
-                                                        {isNatureCasamance 
-                                                            ? "Formulé dans les ateliers de Ziguinchor et récolté dans la ferme botanique de Bissary. Toutes les plantes sont récoltées manuellement dans le respect des cycles saisonniers, sans pesticides ni engrais chimiques."
-                                                            : "Soigneusement sélectionné auprès de producteurs sénégalais engagés dans la préservation de la biodiversité locale et la traçabilité intégrale des matières premières."}
-                                                    </p>
-                                                </div>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
                                 </div>
                             </div>
 
                         </FadeContent>
                     </div>
                 </div>
+
+                {/* 2️⃣ Partie d'informations complémentaires */}
+                <section aria-label="Informations complémentaires" className="mt-12 md:mt-16 pt-10 md:pt-12 border-t border-[#E8DFC9]/70 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                        <div>
+                            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8C6542] block mb-1">
+                                Dossier Apothicaire
+                            </span>
+                            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#2D241E]">
+                                Informations complémentaires
+                            </h2>
+                        </div>
+                    </div>
+
+                    {/* 3 Interactive Tabs: Rituel / Actifs / Expédition */}
+                    <div
+                        role="tablist"
+                        aria-label="Informations complémentaires"
+                        className="w-full grid grid-cols-1 min-[360px]:grid-cols-3 gap-1.5 p-1.5 bg-[#FAF8F5] rounded-2xl sm:rounded-full border border-[#E8DFC9]"
+                    >
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={dossierTab === "rituel"}
+                            onClick={() => setDossierTab("rituel")}
+                            className={cn(
+                                "min-h-11 px-3 rounded-xl sm:rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2",
+                                dossierTab === "rituel" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
+                            )}
+                        >
+                            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                            <span>Rituel</span>
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={dossierTab === "actifs"}
+                            onClick={() => setDossierTab("actifs")}
+                            className={cn(
+                                "min-h-11 px-3 rounded-xl sm:rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2",
+                                dossierTab === "actifs" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
+                            )}
+                        >
+                            <Leaf className="w-3.5 h-3.5 shrink-0" />
+                            <span>Actifs</span>
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={dossierTab === "expedition"}
+                            onClick={() => setDossierTab("expedition")}
+                            className={cn(
+                                "min-h-11 px-3 rounded-xl sm:rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2",
+                                dossierTab === "expedition" ? "bg-[#2D241E] text-white shadow-xs" : "text-[#7A6452] hover:text-[#2D241E] hover:bg-white/80"
+                            )}
+                        >
+                            <Truck className="w-3.5 h-3.5 shrink-0" />
+                            <span>Expédition</span>
+                        </button>
+                    </div>
+
+                    {/* Tab Panel Content */}
+                    <div role="tabpanel" className="bg-white rounded-3xl border border-[#E8DFC9] p-5 sm:p-8 shadow-xs">
+                        <AnimatePresence mode="wait">
+                            {dossierTab === "rituel" && (
+                                <motion.div
+                                    key="rituel"
+                                    initial={{ opacity: 0, y: 6 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -6 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="space-y-5"
+                                >
+                                    <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
+                                        <div className="flex items-center gap-2 text-[#8C6542]">
+                                            <Sparkles className="w-4 h-4 text-amber-600" />
+                                            <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                Conseils d&apos;utilisation &amp; Gestuelle
+                                            </span>
+                                        </div>
+                                        <span className="text-[10px] text-amber-900 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-full font-bold">
+                                            Rituel Maison
+                                        </span>
+                                    </div>
+
+                                    <div className="flex flex-col items-center justify-center text-center gap-2.5 py-2">
+                                        <div className="relative w-16 h-16 sm:w-20 sm:h-20">
+                                            <NextImage
+                                                src={
+                                                    isNatureCasamance
+                                                        ? "/images/naturecasamance-logo.png"
+                                                        : (product.shop?.image || "/images/logo.png")
+                                                }
+                                                alt={isNatureCasamance ? "Logo NatureCasamance" : (product.shop?.name || "Logo Moomel")}
+                                                fill
+                                                className="object-contain"
+                                                sizes="80px"
+                                            />
+                                        </div>
+                                        <h3 className="text-lg sm:text-xl font-bold font-serif text-[#2D241E]">
+                                            {isNatureCasamance ? "NatureCasamance" : (product.shop?.name || "Moomel")}
+                                        </h3>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
+                                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
+                                                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                                                Application recommandée
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-[#3F3127] font-light leading-relaxed">
+                                                {applicationRitual}
+                                            </p>
+                                        </div>
+
+                                        <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
+                                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
+                                                <MapPin className="w-3.5 h-3.5 text-primary" />
+                                                Précautions &amp; Conservation
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-[#3F3127] font-light leading-relaxed">
+                                                Conserver à l&apos;abri de la chaleur directe et de l&apos;humidité pour préserver l&apos;intégrité des actifs végétaux pressés à froid. Usage externe uniquement.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            )}
+
+                            {dossierTab === "actifs" && (
+                                <motion.div
+                                    key="actifs"
+                                    initial={{ opacity: 0, y: 6 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -6 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="space-y-6"
+                                >
+                                    <div className="space-y-3">
+                                        <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
+                                            <div className="flex items-center gap-2 text-[#8C6542]">
+                                                <Leaf className="w-4 h-4 text-emerald-700" />
+                                                <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                    Ingrédients &amp; Actifs Botaniques
+                                                </span>
+                                            </div>
+                                            <span className="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full font-bold">
+                                                100% Végétal Pur
+                                            </span>
+                                        </div>
+
+                                        {detectedTags.length > 0 ? (
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                {detectedTags.map((tag) => {
+                                                    const passport = BOTANICAL_PASSPORTS[tag.id]
+                                                    return (
+                                                        <div
+                                                            key={tag.id}
+                                                            className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] flex items-start gap-4"
+                                                        >
+                                                            <div className="w-12 h-12 rounded-2xl bg-white border border-[#E8DFC9] flex items-center justify-center text-2xl shrink-0 shadow-xs">
+                                                                {tag.emoji}
+                                                            </div>
+                                                            <div className="space-y-1 flex-1 min-w-0">
+                                                                <h3 className="text-sm font-bold font-serif text-[#2D241E]">
+                                                                    {passport?.title || tag.label}
+                                                                </h3>
+                                                                <p className="text-xs text-[#8C6542] font-semibold italic">
+                                                                    {passport?.latin || "Extrait Botanique Pur"} • {passport?.origin || (isNatureCasamance ? "Casamance" : "Sénégal")}
+                                                                </p>
+                                                                <p className="text-xs text-muted-foreground font-light leading-relaxed">
+                                                                    {passport?.property || "Riche en nutriments essentiels et principes actifs précieux."}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    )
+                                                })}
+                                            </div>
+                                        ) : (
+                                            <div className="flex flex-wrap gap-2.5">
+                                                {effectiveActives.map((active, i) => (
+                                                    <span
+                                                        key={i}
+                                                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] text-xs font-medium text-[#2D241E]"
+                                                    >
+                                                        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                                                        <span>{active}</span>
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="space-y-4 pt-2 border-t border-[#E8DFC9]/60">
+                                        <div className="flex items-center gap-2 text-[#8C6542]">
+                                            <Award className="w-4 h-4 text-primary" />
+                                            <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                Fiches Techniques
+                                            </span>
+                                        </div>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+                                            {effectiveSpecs.map((spec, i) => (
+                                                <div key={i} className="space-y-1 pb-3 border-b border-[#E8DFC9]/40">
+                                                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#8C6542]">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
+                                                        <span>{spec.label}</span>
+                                                    </div>
+                                                    <p className="text-xs font-medium text-[#2D241E] leading-relaxed">
+                                                        {spec.value}
+                                                    </p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            )}
+
+                            {dossierTab === "expedition" && (
+                                <motion.div
+                                    key="expedition"
+                                    initial={{ opacity: 0, y: 6 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -6 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="space-y-5"
+                                >
+                                    <div className="flex items-center justify-between border-b border-[#E8DFC9]/60 pb-3">
+                                        <div className="flex items-center gap-2 text-[#8C6542]">
+                                            <Truck className="w-4 h-4 text-amber-700" />
+                                            <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                                                Commandes, Paiement &amp; Livraison
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
+                                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
+                                                <Truck className="w-4 h-4 text-[#8C6542]" />
+                                                Livraison Express
+                                            </h3>
+                                            <p className="text-xs text-[#3F3127] leading-relaxed">
+                                                Expédition en <strong>24h à Dakar</strong> et sous <strong>48h à 72h</strong> dans les autres régions du Sénégal (Thiès, Saint-Louis, Ziguinchor, Saly...).
+                                            </p>
+                                        </div>
+
+                                        <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
+                                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
+                                                <ShieldCheck className="w-4 h-4 text-emerald-700" />
+                                                Paiement Sécurisé
+                                            </h3>
+                                            <p className="text-xs text-[#3F3127] leading-relaxed">
+                                                Réglez en toute confiance par <strong>Wave, Orange Money, Free Money</strong> via PayDunya ou en <strong>espèces à la livraison</strong>.
+                                            </p>
+                                        </div>
+
+                                        <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#E8DFC9] space-y-2">
+                                            <h3 className="text-xs font-bold uppercase tracking-wider text-[#2D241E] flex items-center gap-2">
+                                                <RotateCcw className="w-4 h-4 text-[#8C6542]" />
+                                                Suivi &amp; Retours
+                                            </h3>
+                                            <p className="text-xs text-[#3F3127] leading-relaxed">
+                                                Colis préparés avec soin. Retours acceptés sous 7 jours pour tout produit non ouvert. Service client réactif sur WhatsApp.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                </section>
 
                 {/* 3️⃣ Reviews Section */}
                 <section id="avis-clients" className="mt-12 md:mt-16 pt-10 md:pt-12 border-t border-[#E8DFC9]/70 scroll-mt-24">
@@ -1188,9 +1209,9 @@ export default function ProductClient({
                                 <div>
                                     <div className="flex items-center text-amber-500 mb-0.5">
                                         {[1, 2, 3, 4, 5].map(s => (
-                                            <Star 
-                                                key={s} 
-                                                className={cn("w-3.5 h-3.5", s <= Math.round(Number(rating)) ? "fill-amber-500 text-amber-500" : "text-stone-300")} 
+                                            <Star
+                                                key={s}
+                                                className={cn("w-3.5 h-3.5", s <= Math.round(Number(rating)) ? "fill-amber-500 text-amber-500" : "text-stone-300")}
                                             />
                                         ))}
                                     </div>
@@ -1215,8 +1236,8 @@ export default function ProductClient({
                                 <span className="text-xs text-muted-foreground">Votre note :</span>
                                 <div className="flex items-center">
                                     {[1, 2, 3, 4, 5].map((star) => (
-                                        <button 
-                                            key={star} 
+                                        <button
+                                            key={star}
                                             type="button"
                                             aria-label={`Noter ${star} sur 5`}
                                             onClick={() => setNewReviewRating(star)}
@@ -1233,7 +1254,7 @@ export default function ProductClient({
                                 value={newReviewComment}
                                 onChange={(e) => setNewReviewComment(e.target.value)}
                             />
-                            <Button 
+                            <Button
                                 onClick={async () => {
                                     if (!newReviewComment.trim()) { toast.error("Veuillez rédiger un commentaire."); return; }
                                     setSubmittingReview(true);
@@ -1266,9 +1287,9 @@ export default function ProductClient({
                                     <div className="flex justify-between items-center">
                                         <div className="flex items-center text-amber-500">
                                             {[1, 2, 3, 4, 5].map(s => (
-                                                <Star 
-                                                    key={s} 
-                                                    className={cn("w-3 h-3", s <= review.rating ? "fill-amber-500 text-amber-500" : "text-stone-300")} 
+                                                <Star
+                                                    key={s}
+                                                    className={cn("w-3 h-3", s <= review.rating ? "fill-amber-500 text-amber-500" : "text-stone-300")}
                                                 />
                                             ))}
                                         </div>
@@ -1313,9 +1334,9 @@ export default function ProductClient({
                                 Complétez votre rituel
                             </h2>
                         </div>
-                        <Button 
-                            variant="link" 
-                            className="text-primary font-bold text-xs p-0 group cursor-pointer" 
+                        <Button
+                            variant="link"
+                            className="text-primary font-bold text-xs p-0 group cursor-pointer"
                             onClick={() => router.push('/marketplace')}
                         >
                             Explorer toute la collection <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-1" />
@@ -1335,12 +1356,12 @@ export default function ProductClient({
                                     <Card className="h-full border border-[#E8DFC9] bg-white rounded-2xl sm:rounded-3xl overflow-hidden hover:shadow-xl hover:shadow-[#2D241E]/5 transition-all duration-500 flex flex-col justify-between">
                                         <div className="relative aspect-[4/5] bg-[#FAF8F5] overflow-hidden border-b border-[#E8DFC9]/70">
                                             {hasRealRelImage ? (
-                                                <NextImage 
-                                                    src={p.images[0]} 
-                                                    alt={p.name} 
-                                                    fill 
-                                                    className="object-cover object-center transition-transform duration-500 group-hover/card:scale-[1.02]" 
-                                                    sizes="(max-width: 359px) 92vw, (max-width: 1023px) 46vw, 24vw" 
+                                                <NextImage
+                                                    src={p.images[0]}
+                                                    alt={p.name}
+                                                    fill
+                                                    className="object-cover object-center transition-transform duration-500 group-hover/card:scale-[1.02]"
+                                                    sizes="(max-width: 359px) 92vw, (max-width: 1023px) 46vw, 24vw"
                                                 />
                                             ) : (
                                                 <div className="w-full h-full p-4 flex flex-col justify-between items-center text-center bg-gradient-to-b from-[#FAF8F5] via-[#F4EFEA] to-[#EAE2D5] select-none">

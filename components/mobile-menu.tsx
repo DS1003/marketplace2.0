@@ -153,17 +153,26 @@ export function MobileMenu({ isOpen, setIsOpen, pathname, session, totalItems, n
               </div>
 
               <div className="mt-6 pt-5 px-5 border-t border-stone-200/60 dark:border-stone-800/60 space-y-3">
-                {((session?.user?.role as string) === "SUPER_ADMIN" || (session?.user?.role as string) === "SELLER" || session?.user?.hasShop) && (
+                {((session?.user?.role as string) === "SUPER_ADMIN" || (session?.user?.role as string) === "ADMIN") && (
+                  <Button
+                    asChild
+                    className="w-full h-12 rounded-xl bg-[#2D241E] text-white hover:bg-[#3F3127] font-medium tracking-wider uppercase text-[11px] flex items-center justify-center gap-2 shadow-md"
+                  >
+                    <Link href="/admin" onClick={() => setIsOpen(false)}>
+                      <Category size={16} />
+                      Panel Admin
+                    </Link>
+                  </Button>
+                )}
+
+                {((session?.user?.role as string) === "SELLER" || session?.user?.hasShop) && (
                   <Button
                     asChild
                     className="w-full h-12 rounded-xl bg-[#8C6542] text-white hover:bg-[#8C6542]/90 font-medium tracking-wider uppercase text-[11px] flex items-center justify-center gap-2 shadow-md"
                   >
-                    <Link 
-                      href={(session?.user?.role as string) === "SUPER_ADMIN" ? "/admin" : "/seller"} 
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <Category size={16} /> 
-                      {(session?.user?.role as string) === "SUPER_ADMIN" ? "Panel Admin" : "Espace Apothicaire"}
+                    <Link href="/seller" onClick={() => setIsOpen(false)}>
+                      <Category size={16} />
+                      Espace Apothicaire
                     </Link>
                   </Button>
                 )}

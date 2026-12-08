@@ -10,11 +10,12 @@ import { ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "reicon-react"
 const slides = [
   {
     id: 1,
-    image: "/images/hero-products.jpg",
-    badge: "Haute Cosmétique Botanique",
-    title1: "Pureté Végétale &",
-    title2: "Rituels Visage",
-    description: "Soins apothicaires d'exception nés de la flore de Casamance. Des formulations botaniques vivantes pour magnifier l'éclat originel de votre peau.",
+    image: "/images/hero-beaute-naturelle.jpg",
+    imageClass: "object-cover object-[70%_25%] md:object-center",
+    badge: "Beauté Naturelle",
+    title1: "Beauté Naturelle &",
+    title2: "Savoir-Faire Local",
+    description: "Valoriser les ingrédients bruts, les rituels botaniques et les savoir-faire locaux du Sénégal pour révéler l'éclat authentique de votre peau.",
     primaryCTA: "Découvrir la Boutique",
     primaryHref: "/marketplace",
     secondaryCTA: "Notre Maison",
@@ -22,11 +23,13 @@ const slides = [
   },
   {
     id: 2,
-    image: "/images/senegal-story.jpg",
-    badge: "Terroir de Casamance",
-    title1: "Savoir-Faire",
-    title2: "Apothicaire",
-    description: "Savons surgras saponifiés à froid, huiles rares de baobab et touloucouna, élaborés avec patience dans le respect absolu des cycles vivants.",
+    image: "/images/hero-identite-femme.jpg",
+    secondaryImage: "/images/hero-identite-homme.jpg",
+    imageClass: "object-cover object-[50%_20%]",
+    badge: "Identité Authentique",
+    title1: "Identité",
+    title2: "Authentique",
+    description: "Aider les femmes et les hommes à prendre soin de leur peau avec des soins botaniques purs, formulés et adaptés à chacun de leurs besoins.",
     primaryCTA: "Explorer les Rituels",
     primaryHref: "/categories",
     secondaryCTA: "Notre Philosophie",
@@ -34,15 +37,16 @@ const slides = [
   },
   {
     id: 3,
-    image: "/images/category-skincare.jpg",
-    badge: "Cosmétique Vivante & Pure",
-    title1: "Élixirs Précieux &",
-    title2: "Soins Sublimes",
-    description: "Des actifs sauvages récoltés éthiquement au Sénégal. Une cosmétique saine, authentique et délicate pour l'équilibre de toute la famille.",
+    image: "/images/hero-engagement-local-v2.jpg",
+    imageClass: "object-cover object-center",
+    badge: "Engagement Local",
+    title1: "Engagement Local &",
+    title2: "Terroir Vivant",
+    description: "Raconter l'histoire de nos ingrédients précieux et des femmes et artisans qui contribuent chaque jour à leur valorisation en Casamance.",
     primaryCTA: "Visiter la Boutique",
     primaryHref: "/marketplace",
-    secondaryCTA: "Nos Collections",
-    secondaryHref: "/categories",
+    secondaryCTA: "Notre Terroir",
+    secondaryHref: "/about#terroir",
   },
 ]
 
@@ -76,7 +80,7 @@ export function Hero() {
           setIsPaused(false)
         }
       }}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#151210] flex flex-col justify-between pt-24 pb-[max(2rem,env(safe-area-inset-bottom))] lg:pt-28 lg:pb-12"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#151210] flex flex-col justify-between pt-20 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:pt-20 lg:pb-6 xl:pt-24 xl:pb-10"
     >
       {/* Cinematic Background Slides with Ken Burns Effect */}
       <AnimatePresence initial={false}>
@@ -88,18 +92,55 @@ export function Hero() {
           transition={{ duration: prefersReducedMotion ? 0.35 : 1.6, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
-          <NextImage
-            src={currentSlide.image}
-            alt={`${currentSlide.title1} ${currentSlide.title2}`}
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw"
-          />
-          {/* Subtle multi-layer cinematic vignette for editorial elegance */}
-          <div className="absolute inset-0 bg-black/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(0,0,0,0.5)_100%)]" />
+          {"secondaryImage" in currentSlide && currentSlide.secondaryImage ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 h-full w-full">
+              {/* Left: Femme */}
+              <div className="relative h-full w-full overflow-hidden">
+                <NextImage
+                  src={currentSlide.image}
+                  alt={`${currentSlide.title1} ${currentSlide.title2} - Femme`}
+                  fill
+                  priority
+                  unoptimized
+                  className="object-cover object-[50%_20%]"
+                  sizes="33vw"
+                />
+                <div className="hidden md:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#96582D] to-transparent" />
+              </div>
+
+              {/* Center: Warm Terracotta Backdrop for Typography */}
+              <div className="hidden md:block relative h-full w-full bg-gradient-to-br from-[#A66536] via-[#8E5229] to-[#743F1C]">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,220,170,0.16),transparent_70%)]" />
+              </div>
+
+              {/* Right: Homme */}
+              <div className="relative h-full w-full overflow-hidden">
+                <NextImage
+                  src={currentSlide.secondaryImage}
+                  alt={`${currentSlide.title1} ${currentSlide.title2} - Homme`}
+                  fill
+                  priority
+                  unoptimized
+                  className="object-cover object-[50%_20%]"
+                  sizes="33vw"
+                />
+                <div className="hidden md:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#804822] to-transparent" />
+              </div>
+            </div>
+          ) : (
+            <NextImage
+              src={currentSlide.image}
+              alt={`${currentSlide.title1} ${currentSlide.title2}`}
+              fill
+              priority
+              unoptimized
+              className={currentSlide.imageClass}
+              sizes="100vw"
+            />
+          )}
+          {/* Light vignette preserving luminous warm tones while keeping white text legible */}
+          <div className="absolute inset-0 bg-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/15 to-transparent" />
         </motion.div>
       </AnimatePresence>
 
@@ -115,7 +156,7 @@ export function Hero() {
             className="w-full max-w-4xl"
           >
             {/* Pill Badge */}
-            <div className="mb-5 md:mb-8 flex justify-center">
+            <div className="mb-4 lg:mb-5 xl:mb-7 flex justify-center">
               <motion.div
                 initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -128,9 +169,9 @@ export function Hero() {
             </div>
 
             {/* Editorial Title */}
-            <div className="flex flex-col mb-5 md:mb-8">
+            <div className="flex flex-col mb-4 lg:mb-5 xl:mb-7">
               <motion.h1
-                className="font-serif text-[clamp(2rem,8vw,5.5rem)] font-light tracking-tight text-white leading-[1.08]"
+                className="font-serif text-[clamp(2rem,4.8vw+0.5rem,4.75rem)] font-light tracking-tight text-white leading-[1.08]"
                 initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.4, ease: "easeOut" }}
@@ -144,7 +185,7 @@ export function Hero() {
 
             {/* Description */}
             <motion.p
-              className="mx-auto mb-8 md:mb-12 max-w-xl md:max-w-2xl text-sm sm:text-base md:text-lg font-light leading-relaxed text-white/85 font-sans"
+              className="mx-auto mb-6 lg:mb-8 xl:mb-10 max-w-xl md:max-w-2xl text-sm sm:text-base xl:text-lg font-light leading-relaxed text-white/85 font-sans"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: prefersReducedMotion ? 0.25 : 0.8, delay: prefersReducedMotion ? 0 : 0.6 }}
@@ -163,7 +204,7 @@ export function Hero() {
                 <Button
                   asChild
                   size="lg"
-                  className="group relative min-h-13 md:min-h-14 h-auto py-3 w-full sm:w-auto overflow-hidden rounded-full bg-white px-6 sm:px-8 md:px-10 text-sm md:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5] whitespace-normal text-center"
+                  className="group relative min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 w-full sm:w-auto overflow-hidden rounded-full bg-white px-6 sm:px-7 xl:px-10 text-sm xl:text-base font-medium text-stone-950 shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-[#FAF8F5] whitespace-normal text-center"
                 >
                   <Link href={currentSlide.primaryHref} className="relative z-10 flex items-center justify-center gap-2">
                     <span>{currentSlide.primaryCTA}</span>
@@ -177,7 +218,7 @@ export function Hero() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="group min-h-13 md:min-h-14 h-auto py-3 w-full sm:w-auto rounded-full border border-white/25 bg-white/5 text-white px-6 sm:px-8 md:px-10 text-sm md:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950 whitespace-normal text-center"
+                  className="group min-h-12 xl:min-h-14 h-auto py-2.5 xl:py-3 w-full sm:w-auto rounded-full border border-white/25 bg-white/5 text-white px-6 sm:px-7 xl:px-10 text-sm xl:text-base font-medium backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-stone-950 whitespace-normal text-center"
                 >
                   <Link href={currentSlide.secondaryHref} className="flex items-center justify-center gap-2">
                     <Sparkles size={16} className="shrink-0 text-[#E8DFC9] group-hover:text-stone-950 transition-colors" />
@@ -191,7 +232,7 @@ export function Hero() {
       </div>
 
       {/* Ergonomic Navigation Controls in Normal Flow */}
-      <div className="relative z-30 mt-8 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="relative z-30 mt-4 lg:mt-6 xl:mt-8 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Minimalist Slide Progress Indicator */}
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           {slides.map((_, idx) => (

@@ -6,16 +6,14 @@ import NextImage from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import {
     Trash2, Plus, Minus, ArrowRight, Heart,
-    ShieldCheck, Truck, CornerDownLeft, ArrowLeft, Info, HelpCircle, Leaf
+    ShieldCheck, Truck, CornerDownLeft, ArrowLeft, Lock,
+    ChevronRight, Sparkles, Leaf
 } from "lucide-react"
 import { ShoppingCart } from "reicon-react"
 
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 import { Input } from "@/components/ui/input"
-import { FadeContent } from "@/components/ui/fade-content"
+import { Separator } from "@/components/ui/separator"
 import { useCart } from "@/providers/cart-provider"
 import { formatPrice } from "@/lib/utils"
 import { toggleWishlist } from "@/lib/actions/wishlist"
@@ -61,115 +59,175 @@ export default function CartPage() {
 
     if (cartItems.length === 0) {
         return (
-            <div className="min-h-dvh bg-[#FDFBF7]">
-                <section className="pt-24 sm:pt-32 lg:pt-36 pb-24 px-4 flex flex-col items-center justify-center text-center space-y-8">
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-2">
-                        <ShoppingCart size={36} className="w-9 h-9 sm:w-10 sm:h-10" />
+            <div className="min-h-dvh bg-[#FDFBF7] text-[#2D241E]">
+                <section className="pt-28 sm:pt-36 pb-24 px-4 flex flex-col items-center justify-center text-center">
+                    <div className="max-w-md w-full bg-white rounded-3xl border border-[#E8DFC9] p-8 sm:p-10 shadow-xs space-y-6">
+                        <div className="w-16 h-16 bg-[#F5EFE4] border border-[#E8DFC9] rounded-full flex items-center justify-center text-[#8C6542] mx-auto">
+                            <ShoppingCart size={28} />
+                        </div>
+                        <div className="space-y-2">
+                            <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#2D241E]">
+                                Votre panier est vide
+                            </h1>
+                            <p className="text-sm text-[#5C493C] font-light leading-relaxed">
+                                Découvrez nos soins botaniques formulés au Sénégal et composez votre routine naturelle.
+                            </p>
+                        </div>
+                        <Button
+                            asChild
+                            className="w-full sm:w-auto rounded-full px-8 h-12 text-xs sm:text-sm font-bold bg-[#2D241E] hover:bg-primary text-white shadow-md transition-all group"
+                        >
+                            <Link href="/marketplace">
+                                Découvrir la Boutique
+                                <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                            </Link>
+                        </Button>
                     </div>
-                    <h1 className="text-3xl sm:text-4xl font-bold text-[#2D241E]">Votre panier est vide</h1>
-                    <p className="text-sm sm:text-base text-muted-foreground max-w-md italic">
-                        Découvrez notre sélection premium de rituels de beauté sénégalais bio et commencez votre voyage dès aujourd&apos;hui.
-                    </p>
-                    <Button asChild size="lg" className="rounded-full px-8 sm:px-12 h-13 sm:h-14 text-base sm:text-lg bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 transition-all active:scale-95 group">
-                        <Link href="/marketplace">
-                            Découvrir la Boutique <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                    </Button>
                 </section>
             </div>
         )
     }
 
     return (
-        <div className="min-h-dvh bg-[#FDFBF7]">
+        <div className="min-h-dvh bg-[#FDFBF7] text-[#2D241E] selection:bg-amber-100 selection:text-amber-900">
+            <div className="pt-20 pb-28 sm:pt-24 lg:pt-[92px] lg:pb-24 px-3.5 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
 
-            <section className="pt-24 sm:pt-32 lg:pt-36 pb-28 lg:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                <div className="flex flex-col lg:flex-row items-start gap-8 xl:gap-14">
+                {/* 1️⃣ Fil d'Ariane (aligné sur la page produit) */}
+                <nav
+                    aria-label="Fil d'Ariane"
+                    className="flex items-center gap-1.5 sm:gap-2 mb-5 lg:mb-6 text-xs text-[#7A6452] overflow-x-auto whitespace-nowrap hide-scrollbar no-scrollbar"
+                >
+                    <Link href="/" className="hover:text-[#2D241E] transition-colors py-1">
+                        Accueil
+                    </Link>
+                    <ChevronRight className="w-3.5 h-3.5 text-[#CBBBA4] shrink-0" />
+                    <Link href="/marketplace" className="hover:text-[#2D241E] transition-colors py-1">
+                        La Boutique
+                    </Link>
+                    <ChevronRight className="w-3.5 h-3.5 text-[#CBBBA4] shrink-0" />
+                    <span className="text-[#2D241E] font-semibold">Mon Panier</span>
+                </nav>
 
-                    {/* Left Side: Cart Items */}
-                    <div className="w-full lg:w-[62%] xl:w-[65%] min-w-0 space-y-10 sm:space-y-12">
-                        <div className="flex items-center justify-between gap-4 pb-6 border-b border-border/40">
-                            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#2D241E]">Panier Ritual</h1>
-                            <span className="text-xs sm:text-sm font-bold text-muted-foreground uppercase tracking-widest shrink-0">{cartItems.length} article{cartItems.length > 1 ? 's' : ''}</span>
-                        </div>
+                {/* Page Title Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6 lg:mb-8 pb-4 border-b border-[#E8DFC9]/70">
+                    <div>
+                        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8C6542] block mb-1">
+                            Sélection Botanique
+                        </span>
+                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif tracking-tight text-[#2D241E]">
+                            Mon Panier
+                        </h1>
+                    </div>
+                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5EFE4] border border-[#E8DFC9] text-xs font-semibold text-[#2D241E]">
+                        <ShoppingCart size={14} className="text-[#8C6542]" />
+                        {cartItems.length} article{cartItems.length > 1 ? "s" : ""}
+                    </span>
+                </div>
 
-                        <div className="space-y-6 sm:space-y-8">
+                {/* 2️⃣ Two-Column Cart Layout */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-12 items-start">
+
+                    {/* Left Column: Cart Items + Guarantees */}
+                    <div className="lg:col-span-7 xl:col-span-8 space-y-5">
+                        <div className="space-y-3.5">
                             <AnimatePresence>
                                 {cartItems.map((item) => (
                                     <motion.div
                                         key={item.id}
                                         layout
-                                        initial={{ opacity: 0, y: 20 }}
+                                        initial={{ opacity: 0, y: 12 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, scale: 0.95 }}
-                                        className="group py-6 sm:py-8 first:pt-0 border-b border-border/40 last:border-none flex items-start gap-4 sm:gap-6 md:gap-8"
+                                        exit={{ opacity: 0, scale: 0.96 }}
+                                        className="rounded-3xl bg-white border border-[#E8DFC9] p-3.5 sm:p-5 shadow-2xs flex items-start gap-3.5 sm:gap-5"
                                     >
-                                        <Link href={`/product/${item.id}`} className="relative w-20 sm:w-24 md:w-32 aspect-[4/5] shrink-0 rounded-2xl overflow-hidden bg-muted shadow-sm hover:shadow-xl transition-shadow duration-500">
+                                        <Link
+                                            href={`/product/${item.id}`}
+                                            className="relative w-20 sm:w-24 md:w-28 aspect-[4/5] shrink-0 rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#E8DFC9]/80"
+                                        >
                                             {item.image ? (
-                                                <NextImage src={item.image} alt={item.name} fill className="object-cover object-center" sizes="(max-width: 640px) 80px, (max-width: 768px) 96px, 128px" />
+                                                <NextImage
+                                                    src={item.image}
+                                                    alt={item.name}
+                                                    fill
+                                                    className="object-cover object-center"
+                                                    sizes="(max-width: 640px) 80px, 112px"
+                                                />
                                             ) : (
-                                                <div className="w-full h-full flex items-center justify-center text-[10px] font-serif italic text-stone-400">Moomel</div>
+                                                <div className="w-full h-full flex items-center justify-center text-[10px] font-serif italic text-[#8C6542]">
+                                                    Moomel
+                                                </div>
                                             )}
                                         </Link>
 
-                                        <div className="min-w-0 flex-1 space-y-3 sm:space-y-4">
-                                            <div className="flex flex-col sm:flex-row sm:justify-between items-start gap-1.5 sm:gap-4">
+                                        <div className="min-w-0 flex-1 space-y-3">
+                                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-4">
                                                 <div className="min-w-0 space-y-1">
-                                                    <span className="text-[10px] font-bold uppercase tracking-widest text-primary italic block truncate">{item.seller}</span>
-                                                    <Link href={`/product/${item.id}`} className="text-base sm:text-xl font-bold text-[#2D241E] hover:text-primary transition-colors block break-words">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100/80 border border-amber-300/60 text-[10px] font-bold text-amber-950 uppercase tracking-wider">
+                                                        <Sparkles className="w-2.5 h-2.5 text-amber-700 shrink-0" />
+                                                        <span className="truncate max-w-[160px]">{item.seller}</span>
+                                                    </span>
+                                                    <Link
+                                                        href={`/product/${item.id}`}
+                                                        className="block text-base sm:text-lg font-bold font-serif text-[#2D241E] hover:text-[#8C6542] transition-colors leading-snug"
+                                                    >
                                                         {item.name}
                                                     </Link>
                                                     {item.organic && (
-                                                        <div className="flex items-center gap-1 text-[10px] font-bold text-green-700 grayscale hover:grayscale-0 transition-all">
-                                                            <Leaf className="w-3 h-3 shrink-0" /> 100% Bio
-                                                        </div>
+                                                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-800">
+                                                            <Leaf className="w-3 h-3 shrink-0" /> 100% Botanique
+                                                        </span>
                                                     )}
                                                 </div>
-                                                <div className="text-base sm:text-xl font-semibold sm:font-light text-[#2D241E] underline decoration-primary/20 decoration-2 underline-offset-4 whitespace-nowrap shrink-0">
+
+                                                <div className="text-lg sm:text-xl font-bold font-serif text-[#2D241E] whitespace-nowrap shrink-0">
                                                     {formatPrice(item.price * item.quantity)}
                                                 </div>
                                             </div>
 
-                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-1 sm:pt-2 gap-3 sm:gap-4">
-                                                <div className="flex self-start sm:self-auto items-center border border-border/60 rounded-full p-0.5 bg-stone-50 group-hover:bg-white group-hover:border-primary/20 transition-all duration-500 shadow-sm">
+                                            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#E8DFC9]/50">
+                                                <div className="inline-flex items-center border border-[#E8DFC9] rounded-full p-0.5 bg-[#FDFBF7]">
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
                                                         aria-label={`Diminuer la quantité de ${item.name}`}
-                                                        className="w-11 h-11 rounded-full hover:bg-white"
+                                                        className="w-9 h-9 rounded-full hover:bg-white text-[#2D241E] cursor-pointer"
                                                         onClick={() => updateQuantity(item.id, -1)}
                                                     >
                                                         <Minus className="w-3.5 h-3.5" />
                                                     </Button>
-                                                    <span className="w-9 text-center text-sm font-bold">{item.quantity}</span>
+                                                    <span className="w-8 text-center text-sm font-bold text-[#2D241E]">
+                                                        {item.quantity}
+                                                    </span>
                                                     <Button
                                                         variant="ghost"
                                                         size="icon"
                                                         aria-label={`Augmenter la quantité de ${item.name}`}
-                                                        className="w-11 h-11 rounded-full hover:bg-white"
+                                                        className="w-9 h-9 rounded-full hover:bg-white text-[#2D241E] cursor-pointer"
                                                         onClick={() => updateQuantity(item.id, 1)}
                                                     >
                                                         <Plus className="w-3.5 h-3.5" />
                                                     </Button>
                                                 </div>
 
-                                                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="sm"
-                                                        className="min-h-11 px-3 sm:px-4 text-muted-foreground hover:text-red-500 rounded-full text-xs font-bold uppercase tracking-widest gap-2"
-                                                        onClick={() => removeItem(item.id)}
-                                                    >
-                                                        <Trash2 className="w-4 h-4 shrink-0" /> Supprimer
-                                                    </Button>
+                                                <div className="flex items-center gap-1">
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
                                                         disabled={savingId === item.id}
                                                         onClick={() => handleSaveToWishlist(item.id)}
-                                                        className="min-h-11 px-3 sm:px-4 text-primary hover:bg-primary/10 rounded-full text-xs font-bold uppercase tracking-widest gap-2"
+                                                        className="h-9 px-3 rounded-full text-xs font-medium text-[#7A6452] hover:text-[#2D241E] hover:bg-[#F5EFE4] gap-1.5 cursor-pointer"
                                                     >
-                                                        <Heart className="w-4 h-4 shrink-0" /> Sauvegarder
+                                                        <Heart className="w-3.5 h-3.5 shrink-0" />
+                                                        <span className="hidden min-[380px]:inline">Favoris</span>
+                                                    </Button>
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="sm"
+                                                        onClick={() => removeItem(item.id)}
+                                                        className="h-9 px-3 rounded-full text-xs font-medium text-[#7A6452] hover:text-rose-600 hover:bg-rose-50 gap-1.5 cursor-pointer"
+                                                    >
+                                                        <Trash2 className="w-3.5 h-3.5 shrink-0" />
+                                                        <span className="hidden min-[380px]:inline">Supprimer</span>
                                                     </Button>
                                                 </div>
                                             </div>
@@ -179,135 +237,176 @@ export default function CartPage() {
                             </AnimatePresence>
                         </div>
 
-                        <div className="pt-6 sm:pt-10 space-y-6">
-                            <Link href="/marketplace" className="min-h-11 inline-flex items-center gap-2 text-sm font-bold text-[#2D241E] hover:text-primary transition-colors">
+                        <div className="pt-1">
+                            <Link
+                                href="/marketplace"
+                                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#8C6542] hover:text-[#2D241E] transition-colors py-1"
+                            >
                                 <ArrowLeft className="w-4 h-4 shrink-0" /> Continuer mes achats
                             </Link>
+                        </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 pt-6 sm:pt-10">
-                                <div className="flex items-center gap-4 p-4 sm:p-5 bg-white border border-[#E9E1D6] rounded-2xl md:rounded-3xl shadow-sm hover:shadow-xl transition-all h-full">
-                                    <div className="w-10 h-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary"><ShieldCheck className="w-5 h-5" /></div>
-                                    <span className="text-xs font-bold uppercase tracking-widest text-[#2D241E] leading-tight">Paiement Sécurisé</span>
+                        {/* Garanties Moomel (alignées sur le style de la page produit) */}
+                        <div className="p-2.5 sm:p-3 rounded-3xl bg-white/60 border border-[#E8DFC9]">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#FDFBF7] border border-[#E8DFC9]/80">
+                                    <div className="w-8 h-8 rounded-full bg-emerald-500/12 text-emerald-800 flex items-center justify-center shrink-0">
+                                        <ShieldCheck className="w-4 h-4" />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] leading-tight">
+                                            Paiement sécurisé
+                                        </p>
+                                        <p className="text-[11px] text-[#6B5B4E] mt-0.5 leading-snug">
+                                            Wave, Orange Money, Espèces
+                                        </p>
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-4 p-4 sm:p-5 bg-white border border-[#E9E1D6] rounded-2xl md:rounded-3xl shadow-sm hover:shadow-xl transition-all h-full">
-                                    <div className="w-10 h-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary"><Truck className="w-5 h-5" /></div>
-                                    <span className="text-xs font-bold uppercase tracking-widest text-[#2D241E] leading-tight">Logistique Rapide</span>
+
+                                <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#FDFBF7] border border-[#E8DFC9]/80">
+                                    <div className="w-8 h-8 rounded-full bg-[#8C6542]/12 text-[#8C6542] flex items-center justify-center shrink-0">
+                                        <Truck className="w-4 h-4" />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] leading-tight">
+                                            Expédition soignée
+                                        </p>
+                                        <p className="text-[11px] text-[#6B5B4E] mt-0.5 leading-snug">
+                                            Dakar 24h &amp; Régions
+                                        </p>
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-4 p-4 sm:p-5 bg-white border border-[#E9E1D6] rounded-2xl md:rounded-3xl shadow-sm hover:shadow-xl transition-all h-full">
-                                    <div className="w-10 h-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary"><CornerDownLeft className="w-5 h-5" /></div>
-                                    <span className="text-xs font-bold uppercase tracking-widest text-[#2D241E] leading-tight">Retours Faciles</span>
+
+                                <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#FDFBF7] border border-[#E8DFC9]/80">
+                                    <div className="w-8 h-8 rounded-full bg-amber-500/12 text-amber-900 flex items-center justify-center shrink-0">
+                                        <CornerDownLeft className="w-4 h-4" />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#2D241E] leading-tight">
+                                            Retours faciles
+                                        </p>
+                                        <p className="text-[11px] text-[#6B5B4E] mt-0.5 leading-snug">
+                                            Sous 7 jours (non ouvert)
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Right Side: Order Summary */}
-                    <aside className="w-full lg:w-[38%] xl:w-[35%] shrink-0 lg:sticky lg:top-28">
-                        <Card className="border-none shadow-2xl rounded-[2rem] md:rounded-[3rem] overflow-hidden bg-white">
-                            <div className="p-5 sm:p-8 xl:p-10 space-y-6 sm:space-y-8">
-                                <h2 className="text-2xl font-bold text-[#2D241E]">Résumé Ritual</h2>
+                    {/* Right Column: Summary Card */}
+                    <aside className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24">
+                        <div className="rounded-3xl bg-white border border-[#E8DFC9] shadow-xs p-5 sm:p-7 space-y-5">
+                            <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#2D241E]">
+                                Récapitulatif
+                            </h2>
 
-                                <div className="space-y-5 sm:space-y-6">
-                                    <div className="flex justify-between gap-3 text-muted-foreground text-sm font-medium">
-                                        <span>Sous-total</span>
-                                        <span className="text-[#2D241E] italic underline decoration-primary/10 decoration-2 underline-offset-4 whitespace-nowrap">{formatPrice(subtotal)}</span>
-                                    </div>
-                                    <div className="flex justify-between gap-3 text-muted-foreground text-sm font-medium">
-                                        <div className="flex items-center gap-1.5">Livraison <HelpCircle className="w-3.5 h-3.5 opacity-50 shrink-0" /></div>
-                                        <span className="text-[#2D241E] italic decoration-primary/10 underline-offset-4 decoration-2 underline whitespace-nowrap">{formatPrice(shipping)}</span>
-                                    </div>
-                                    <div className="flex justify-between gap-3 text-muted-foreground text-sm font-medium">
-                                        <span>Taxes (5%)</span>
-                                        <span className="text-[#2D241E] italic decoration-primary/10 underline-offset-4 decoration-2 underline whitespace-nowrap">{formatPrice(tax)}</span>
-                                    </div>
-                                    <Separator className="bg-border/40" />
-                                    <div className="flex justify-between items-baseline gap-3 text-[#2D241E]">
-                                        <span className="text-base sm:text-lg font-bold italic tracking-tighter uppercase">Montant Total</span>
-                                        <span className="text-2xl sm:text-3xl xl:text-4xl font-light tracking-tighter decoration-primary/20 underline underline-offset-8 whitespace-nowrap">{formatPrice(total)}</span>
-                                    </div>
+                            <div className="space-y-3 text-sm">
+                                <div className="flex justify-between gap-3 text-[#5C493C]">
+                                    <span>Sous-total</span>
+                                    <span className="font-semibold text-[#2D241E] whitespace-nowrap">
+                                        {formatPrice(subtotal)}
+                                    </span>
+                                </div>
+                                <div className="flex justify-between gap-3 text-[#5C493C]">
+                                    <span>Livraison estimée</span>
+                                    <span className="font-semibold text-[#2D241E] whitespace-nowrap">
+                                        {formatPrice(shipping)}
+                                    </span>
+                                </div>
+                                <div className="flex justify-between gap-3 text-[#5C493C]">
+                                    <span>Taxes (5%)</span>
+                                    <span className="font-semibold text-[#2D241E] whitespace-nowrap">
+                                        {formatPrice(tax)}
+                                    </span>
                                 </div>
 
-                                <div className="space-y-4">
-                                    <div className="relative group">
-                                        <Input
-                                            aria-label="Code promotionnel"
-                                            placeholder="Code Promo"
-                                            value={promoCode}
-                                            onChange={(e) => setPromoCode(e.target.value)}
-                                            className="h-14 rounded-2xl bg-[#FDFBF7] border-[#E9E1D6] pr-28 text-base sm:text-sm font-medium focus:ring-primary/20 transition-all duration-500 group-hover:bg-white"
-                                        />
-                                        <Button
-                                            type="button"
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={handleApplyPromo}
-                                            className="absolute right-1.5 top-1/2 -translate-y-1/2 h-11 px-3 rounded-xl text-xs font-bold uppercase tracking-widest text-primary hover:bg-primary/5 transition-all"
-                                        >
-                                            Appliquer
-                                        </Button>
-                                    </div>
-                                </div>
+                                <Separator className="bg-[#E8DFC9]/70 my-2" />
 
-                                <div className="space-y-4 pt-4 sm:pt-6">
-                                    <Button asChild className="w-full h-14 sm:h-16 rounded-2xl bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 text-base sm:text-lg font-bold gap-3 transition-transform active:scale-95 group">
-                                        <Link href="/checkout">
-                                            Valider la commande <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                                        </Link>
-                                    </Button>
-                                    <div className="flex items-center justify-center gap-2 text-[10px] text-muted-foreground font-bold tracking-widest uppercase text-center">
-                                        <Info className="w-3 h-3 shrink-0" /> Ritual Sécurisé protégé par SSL
-                                    </div>
+                                <div className="flex justify-between items-baseline gap-3 pt-1">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-[#8C6542]">
+                                        Total TTC
+                                    </span>
+                                    <span className="text-2xl sm:text-3xl font-bold font-serif text-[#2D241E] whitespace-nowrap">
+                                        {formatPrice(total)}
+                                    </span>
                                 </div>
                             </div>
 
-                            <div className="p-6 sm:p-8 bg-stone-50 border-t border-border/40 flex justify-center gap-6 opacity-30">
-                                <div className="w-10 h-6 bg-stone-600 rounded grayscale-0" />
-                                <div className="w-10 h-6 bg-stone-500 rounded grayscale-0" />
-                                <div className="w-10 h-6 bg-stone-400 rounded grayscale-0" />
-                            </div>
-                        </Card>
-
-                        {/* Recommendation Card */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.5 }}
-                            className="mt-6 sm:mt-8 p-6 sm:p-8 xl:p-10 bg-[#2D241E] rounded-[2rem] sm:rounded-[2.5rem] text-white shadow-xl relative overflow-hidden group border border-[#2D241E] hover:border-primary/50 transition-all duration-700"
-                        >
-                            <div className="relative z-10 space-y-4">
-                                <h3 className="text-xl font-bold italic">Parfait pour vous</h3>
-                                <p className="text-white/60 text-sm leading-relaxed">
-                                    Notre <span className="text-primary italic">Sérum Baobab</span> est le compagnon idéal de votre rituel au Beurre de Karité. Ajoutez-le maintenant et profitez de <strong>10% de réduction</strong> sur l&apos;ensemble de votre panier.
-                                </p>
-                                <Button asChild variant="outline" className="rounded-full border-white/20 text-white hover:bg-white hover:text-black mt-4 h-11 px-6 text-xs uppercase tracking-widest font-bold">
-                                    <Link href="/marketplace">
-                                        Découvrir + {formatPrice(15000)}
-                                    </Link>
+                            {/* Promo Code */}
+                            <div className="relative">
+                                <Input
+                                    aria-label="Code promotionnel"
+                                    placeholder="Code promo"
+                                    value={promoCode}
+                                    onChange={(e) => setPromoCode(e.target.value)}
+                                    className="h-11 rounded-full bg-[#FAF8F5] border-[#E8DFC9] pl-4 pr-24 text-xs sm:text-sm"
+                                />
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={handleApplyPromo}
+                                    className="absolute right-1 top-1/2 -translate-y-1/2 h-9 px-3.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#8C6542] hover:bg-[#F5EFE4] cursor-pointer"
+                                >
+                                    Appliquer
                                 </Button>
                             </div>
-                            {/* Decorative Pattern */}
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                            <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-primary/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-1000" />
-                        </motion.div>
+
+                            {/* Primary CTA */}
+                            <div className="space-y-3 pt-1">
+                                <Button
+                                    asChild
+                                    className="w-full h-12 rounded-full bg-[#2D241E] hover:bg-primary text-white text-xs sm:text-sm font-bold gap-2 shadow-md transition-all group"
+                                >
+                                    <Link href="/checkout">
+                                        <span>Valider la commande</span>
+                                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                                    </Link>
+                                </Button>
+                                <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#7A6452]">
+                                    <Lock className="w-3 h-3 shrink-0" />
+                                    <span>Paiement sécurisé SSL</span>
+                                </div>
+                            </div>
+
+                            {/* Accepted Payment Pills */}
+                            <div className="pt-4 border-t border-[#E8DFC9]/60 flex flex-wrap items-center justify-center gap-1.5">
+                                {["Wave", "Orange Money", "Free Money", "Espèces"].map((method) => (
+                                    <span
+                                        key={method}
+                                        className="px-2.5 py-1 rounded-full bg-[#FAF8F5] border border-[#E8DFC9] text-[10px] font-semibold text-[#5C493C]"
+                                    >
+                                        {method}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
                     </aside>
                 </div>
-            </section>
+            </div>
 
             {/* Sticky Mobile Bottom Checkout Bar */}
-            <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E9E1D6] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(45,36,30,0.08)]">
+            <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8DFC9] px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(45,36,30,0.08)]">
                 <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
                     <div className="min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Total TTC</p>
-                        <p className="text-lg sm:text-xl font-bold text-[#2D241E] whitespace-nowrap">{formatPrice(total)}</p>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                            Total TTC
+                        </p>
+                        <p className="text-xl font-bold font-serif text-[#2D241E] whitespace-nowrap leading-tight">
+                            {formatPrice(total)}
+                        </p>
                     </div>
-                    <Button asChild className="h-12 px-6 sm:px-8 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/20 shrink-0 gap-2">
+                    <Button
+                        asChild
+                        className="h-11 px-6 rounded-full bg-[#2D241E] hover:bg-primary text-white font-bold text-xs sm:text-sm shadow-md shrink-0 gap-2"
+                    >
                         <Link href="/checkout">
                             Commander <ArrowRight className="w-4 h-4" />
                         </Link>
                     </Button>
                 </div>
             </div>
-
         </div>
     )
 }

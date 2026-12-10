@@ -66,6 +66,17 @@ function AccountPageContent() {
   useEffect(() => {
     const tab = searchParams.get("tab")
     if (tab) setActiveTab(tab)
+
+    const authError = searchParams.get("error")
+    if (authError) {
+      const errorMessages: Record<string, string> = {
+        OAuthAccountNotLinked: "Un compte existe déjà avec cet email. Connectez-vous avec votre méthode habituelle.",
+        OAuthCallbackError: "La connexion avec Google a été interrompue ou refusée.",
+        AccessDenied: "Accès refusé lors de la connexion Google.",
+        Configuration: "Erreur de configuration Google OAuth. Vérifiez vos identifiants.",
+      }
+      toast.error(errorMessages[authError] || "Impossible de finaliser la connexion Google. Veuillez réessayer.")
+    }
   }, [searchParams])
 
   useEffect(() => {

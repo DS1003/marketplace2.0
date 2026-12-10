@@ -29,42 +29,12 @@ function GoogleLogoSVG({ className = "h-5 w-5" }: { className?: string }) {
   )
 }
 
-export async function handleGoogleSignInPopup() {
-  const width = 500
-  const height = 650
-  const left = typeof window !== "undefined" ? Math.max(0, window.screen.width / 2 - width / 2) : 100
-  const top = typeof window !== "undefined" ? Math.max(0, window.screen.height / 2 - height / 2) : 100
-
+export async function handleGoogleSignInPopup(callbackUrl: string = "/account") {
   try {
-    const res = await signIn("google", {
-      callbackUrl: "/account",
-      redirect: false,
-    })
-
-    if (res?.url) {
-      const popup = window.open(
-        res.url,
-        "GoogleSignInPopup",
-        `width=${width},height=${height},top=${top},left=${left},scrollbars=yes,status=yes`
-      )
-
-      if (!popup || popup.closed || typeof popup.closed === "undefined") {
-        window.location.href = res.url
-        return
-      }
-
-      const checkPopup = setInterval(() => {
-        if (!popup || popup.closed) {
-          clearInterval(checkPopup)
-          window.location.href = "/account"
-        }
-      }, 1000)
-    } else {
-      await signIn("google", { callbackUrl: "/account" })
-    }
+    await signIn("google", { callbackUrl })
   } catch (error) {
     console.error("Google sign in error:", error)
-    await signIn("google", { callbackUrl: "/account" })
+    window.location.href = `/api/auth/signin/google?callbackUrl=${encodeURIComponent(callbackUrl)}`
   }
 }
 
